@@ -15,7 +15,7 @@ interface DashboardViewProps {
   state: DashboardState
   initializing: boolean
   initializationFailed: boolean
-  onInitialize(residualName: string): Promise<void>
+  onInitialize(residualName: string, savingsName: string): Promise<void>
   onSelectPeriod(periodKey: string): void
   onRetry(): void
 }
@@ -41,7 +41,7 @@ export function DashboardView({ state, initializing, initializationFailed, onIni
           className={styles.startButton}
           type="button"
           disabled={initializing}
-          onClick={() => { void onInitialize(t('dashboard.residualName')) }}
+          onClick={() => { void onInitialize(t('dashboard.residualName'), t('dashboard.savingsName')) }}
         >
           {initializing ? t('dashboard.initializing') : t('dashboard.start')}
         </button>

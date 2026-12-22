@@ -74,14 +74,14 @@ export function AccountsCatalogView({ state, busy, actionError, onCreate, onEdit
               {state.accounts.map((account) => (
                 <form key={account.id} onSubmit={(event) => editAccount(event, account)} className={styles.card} aria-label={account.name}>
                   <h3>{account.name}</h3>
-                  <p>{account.isResidual ? t('accountsCatalog.residual') : account.status === 'ACTIVE' ? t('accountsCatalog.active') : t('accountsCatalog.archived')}</p>
+                  <p>{account.isResidual ? t('accountsCatalog.residual') : account.isSavings ? t('accountsCatalog.savings') : account.status === 'ACTIVE' ? t('accountsCatalog.active') : t('accountsCatalog.archived')}</p>
                   <label>{t('accountsCatalog.name')}<input key={`${account.id}-${account.name}`} name="name" defaultValue={account.name} required maxLength={100} disabled={busy} /></label>
                   {account.allocation.kind === 'CAPPED' && (
                     <label>{t('accountsCatalog.limit')}<input key={`${account.id}-${account.allocation.limit.cents}`} name="limit" inputMode="decimal" defaultValue={account.allocation.limit.toDecimal()} required maxLength={20} disabled={busy} /></label>
                   )}
                   <div className={styles.actions}>
                     <button type="submit" disabled={busy}>{t('accountsCatalog.save')}</button>
-                    {!account.isResidual && (
+                    {!account.isResidual && !account.isSavings && (
                       <button type="button" className={styles.secondary} disabled={busy} onClick={() => {
                         void (account.status === 'ACTIVE' ? onArchive(account.id) : onReactivate(account.id))
                       }}>

@@ -23,18 +23,19 @@ const labels: CsvLabels = {
 function data(): BackupData {
   const residual = { id: 'other', name: 'Other', allocation: { kind: 'RESIDUAL' as const }, status: 'ACTIVE' as const }
   const current = { id: 'food', name: 'Groceries', allocation: { kind: 'CAPPED' as const, limitCents: 5000 }, status: 'ACTIVE' as const }
+  const savings = { id: 'savings', name: 'Savings', allocation: { kind: 'CAPPED' as const, limitCents: 0 }, status: 'ACTIVE' as const, role: 'SAVINGS' as const }
   const historical = { ...current, name: 'Food; "old"' }
   const income = [{ id: 'income', name: 'Income', amountCents: 100000 }]
   return {
-    accounts: [current, residual],
+    accounts: [current, residual, savings],
     budgets: [
       { periodKey: '2026-11', state: 'CLOSED', incomes: income, obligations: [
         { id: 'rent', name: 'Rent', monthlyAmountCents: 20000, schedule: { kind: 'RECURRING' }, settlementStatus: 'PAID' },
         { id: 'loan', name: 'Loan', monthlyAmountCents: 5000, schedule: { kind: 'RECURRING' }, settlementStatus: 'PENDING' },
-      ], accounts: [residual, historical], surplusCents: 72900, closedAtIso: '2026-11-30T12:00:00.000Z' },
+      ], accounts: [residual, historical, savings], surplusCents: 72900, closedAtIso: '2026-11-30T12:00:00.000Z' },
       { periodKey: '2026-12', state: 'OPEN', incomes: income, obligations: [
         { id: 'rent', name: 'Rent', monthlyAmountCents: 10000, schedule: { kind: 'RECURRING' }, settlementStatus: 'PENDING' },
-      ], accounts: [residual, current], surplusCents: 0, closedAtIso: null },
+      ], accounts: [residual, current, savings], surplusCents: 0, closedAtIso: null },
     ],
     transactions: [
       { id: 'old', amountCents: 2100, accountId: 'food', periodKey: '2026-11', bookedAtIso: '2026-11-03T00:00:00.000Z', description: '=SUM(1,2)' },

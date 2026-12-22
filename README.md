@@ -22,6 +22,14 @@ Las barras de Cuentas muestran el gasto frente a la asignación. Con asignación
 
 Account progress bars show spending against the allocation. For zero or negative allocations, amounts are shown without calculating a percentage.
 
+Cada presupuesto abierto tiene una cuenta protegida de ahorro intencional: empieza en 0 €, admite gastos y mantiene su asignación al abrir el mes siguiente. La asignación expresa una intención, no ahorro real.
+
+Each open budget has a protected intentional savings account: it starts at €0, accepts expenses, and carries its allocation into the next month. Its allocation expresses an intention, not actual savings.
+
+La evolución de ahorro V2, aún sin interfaz, usa exclusivamente el excedente cerrado; no suma la asignación de ahorro. La tasa divide ese excedente entre los ingresos del mes, conserva los déficits y no se calcula cuando los ingresos son cero.
+
+The V2 savings evolution, not yet exposed in the UI, uses only the closed surplus; it does not add the savings allocation. The rate divides that surplus by the month's income, retains deficits, and is unavailable when income is zero.
+
 Tras la primera carga online, la aplicación puede abrirse y guardar datos sin conexión. Cuando haya una actualización, guarde primero los cambios pendientes en todas las pestañas: al pulsar «Actualizar» la aplicación se recarga. El almacenamiento del navegador puede eliminarse; mantenga copias JSON externas. La instalación y el funcionamiento offline en dispositivos reales y el despliegue HTTPS siguen pendientes de verificación.
 
 After the first online load, the app can open and save data offline. When an update is available, save pending changes in all tabs first: selecting “Update” reloads the app. Browser storage can be cleared; keep external JSON backups. Installation and offline behavior on real devices, and HTTPS deployment, still need verification.

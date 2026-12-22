@@ -48,6 +48,7 @@ describe.each(implementations)('ExpenseEntryRepository ($name)', ({ create }) =>
     await fixture.budgets.initialize(OpenBudget.create(period, [], [], [
       Account.residual('other'),
       Account.capped('food', 'Food', Money.fromCents(10000)),
+      Account.savings('savings', 'Savings', Money.zero()),
       Account.capped('old', 'Old', Money.zero()).archive(),
     ]))
   })
@@ -64,6 +65,14 @@ describe.each(implementations)('ExpenseEntryRepository ($name)', ({ create }) =>
     await fixture.entries.create(transaction)
 
     expect(await fixture.expenses.listByPeriod(period)).toEqual([transaction])
+  })
+
+  it('allows expenses against the savings account even with zero allocation', async () => {
+    const transaction = expense('savings-expense', 'savings')
+
+    await fixture.entries.create(transaction)
+
+    expect(await fixture.expenses.get(transaction.id)).toEqual(transaction)
   })
 
   it('rejects unknown and archived accounts without storing expenses', async () => {

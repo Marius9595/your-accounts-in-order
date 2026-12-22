@@ -51,10 +51,17 @@ export function accountToRecord(account: Account): AccountRecord {
       ? { kind: 'CAPPED', limitCents: account.allocation.limit.cents }
       : { kind: 'RESIDUAL' },
     status: account.status,
+    ...(account.isSavings ? { role: 'SAVINGS' as const } : {}),
   }
 }
 
 export function accountFromRecord(record: AccountRecord): Account {
+  if (record.role === 'SAVINGS') {
+    if (record.allocation.kind !== 'CAPPED' || record.status !== 'ACTIVE') {
+      throw new RangeError('Invalid savings account')
+    }
+    return Account.savings(record.id, record.name, Money.fromCents(record.allocation.limitCents))
+  }
   if (record.allocation.kind === 'RESIDUAL') {
     return Account.residual(record.id, record.name)
   }

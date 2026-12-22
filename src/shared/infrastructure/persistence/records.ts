@@ -3,6 +3,7 @@ export interface AccountRecord {
   name: string
   allocation: { kind: 'CAPPED'; limitCents: number } | { kind: 'RESIDUAL' }
   status: 'ACTIVE' | 'ARCHIVED'
+  role?: 'SAVINGS'
 }
 
 export interface IncomeRecord {

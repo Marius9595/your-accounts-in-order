@@ -36,6 +36,9 @@ export class OpenBudget {
     if (residualAccounts.some((account) => account.status !== 'ACTIVE')) {
       throw new RangeError('The residual account must be active')
     }
+    if (accounts.filter((account) => account.isSavings).length > 1) {
+      throw new RangeError('A budget cannot have multiple savings accounts')
+    }
     return new OpenBudget(
       period,
       Object.freeze([...incomes]),
@@ -86,6 +89,9 @@ export class OpenBudget {
     const matches = this.accounts.filter((current) => current.id === account.id)
     if (matches.length > 1 || (isNew && matches.length !== 0)) {
       throw new Error('Duplicate account identifier')
+    }
+    if (matches.length === 1 && matches[0].isSavings !== account.isSavings) {
+      throw new Error('Account identity cannot change')
     }
     const accounts = matches.length === 0
       ? [...this.accounts, account]

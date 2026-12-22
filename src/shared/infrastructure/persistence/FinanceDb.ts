@@ -17,5 +17,3 @@ export class FinanceDb extends Dexie {
     })
   }
 }
-
-export const financeDb = new FinanceDb()

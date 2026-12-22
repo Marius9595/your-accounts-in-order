@@ -49,11 +49,11 @@ export function DashboardPage() {
     setAttempt((value) => value + 1)
   }
 
-  async function initialize(residualName: string) {
+  async function initialize(residualName: string, savingsName: string) {
     setInitializing(true)
     setInitializationFailed(false)
     try {
-      await initializeBudget.execute(residualName)
+      await initializeBudget.execute(residualName, savingsName)
       const dashboard = await getDashboard.execute()
       if (!dashboard) throw new Error('Initialized budget could not be loaded')
       setSelectedPeriod(undefined)

@@ -31,14 +31,16 @@ function list<T>(value: unknown, parse: (item: unknown) => T): T[] {
 }
 
 function account(value: unknown): AccountRecord {
-  const record = object(value, ['id', 'name', 'status', 'allocation'])
+  const record = object(value, ['id', 'name', 'status', 'allocation', 'role'])
   const allocation = object(record.allocation, ['kind', 'limitCents'])
   if (record.status !== 'ACTIVE' && record.status !== 'ARCHIVED') throw new InvalidBackupError('Invalid account status')
+  if ('role' in record && record.role !== 'SAVINGS') throw new InvalidBackupError('Invalid account role')
   if (allocation.kind !== 'CAPPED' && allocation.kind !== 'RESIDUAL') throw new InvalidBackupError('Invalid account allocation')
   if (allocation.kind === 'RESIDUAL' && 'limitCents' in allocation) throw new InvalidBackupError('Invalid residual allocation')
   return {
     id: text(record.id), name: text(record.name), status: record.status,
     allocation: allocation.kind === 'CAPPED' ? { kind: 'CAPPED', limitCents: integer(allocation.limitCents) } : { kind: 'RESIDUAL' },
+    ...(record.role === 'SAVINGS' ? { role: 'SAVINGS' as const } : {}),
   }
 }
 

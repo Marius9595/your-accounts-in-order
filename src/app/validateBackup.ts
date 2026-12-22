@@ -17,6 +17,7 @@ function validDate(value: string) {
 
 function sameAccount(left: AccountRecord, right: AccountRecord): boolean {
   return left.id === right.id && left.name === right.name && left.status === right.status
+    && left.role === right.role
     && left.allocation.kind === right.allocation.kind
     && (left.allocation.kind !== 'CAPPED' || (right.allocation.kind === 'CAPPED' && left.allocation.limitCents === right.allocation.limitCents))
 }
@@ -37,6 +38,10 @@ function validateData(data: BackupData): void {
   unique(data.settings.map((item) => item.key), 'setting')
 
   const catalog = new Map(data.accounts.map((account) => [account.id, account]))
+  const savings = data.accounts.filter((account) => account.role === 'SAVINGS')
+  if (savings.length > 1 || (data.budgets.length > 0 && savings.length !== 1)) {
+    throw new InvalidBackupError('Expected one savings account in catalog')
+  }
   for (const account of data.accounts) {
     if (account.allocation.kind === 'RESIDUAL' && account.status !== 'ACTIVE') throw new InvalidBackupError('Archived residual account')
     accountFromRecord(account)
@@ -53,9 +58,12 @@ function validateData(data: BackupData): void {
     unique(budget.incomes.map((item) => item.id), 'income')
     unique(budget.obligations.map((item) => item.id), 'obligation')
     unique(budget.accounts.map((item) => item.id), 'budget account')
+    if (budget.accounts.filter((account) => account.role === 'SAVINGS').length !== 1) {
+      throw new InvalidBackupError('Expected one savings account in budget')
+    }
     for (const account of budget.accounts) {
       const current = catalog.get(account.id)
-      if (!current || current.allocation.kind !== account.allocation.kind) throw new InvalidBackupError('Unknown budget account')
+      if (!current || current.allocation.kind !== account.allocation.kind || current.role !== account.role) throw new InvalidBackupError('Unknown budget account')
       if (account.allocation.kind === 'RESIDUAL' && account.status !== 'ACTIVE') throw new InvalidBackupError('Archived residual account')
       if (budget.state === 'OPEN' && !sameAccount(account, current)) throw new InvalidBackupError('Open account differs from catalog')
     }

@@ -3,6 +3,18 @@ import { Money } from '../../shared/domain/Money'
 import { Account } from './Account'
 
 describe('Account', () => {
+  it('keeps the savings account active while allowing its name and limit to change', () => {
+    const savings = Account.savings('savings', 'Savings', Money.zero())
+
+    const updated = savings.rename('Emergency savings').withLimit(Money.fromCents(25000))
+    const archiveSavings = () => updated.archive()
+
+    expect(updated.isSavings).toBe(true)
+    expect(updated.name).toBe('Emergency savings')
+    expect(updated.allocation).toEqual({ kind: 'CAPPED', limit: Money.fromCents(25000) })
+    expect(archiveSavings).toThrow()
+  })
+
   it('cannot archive the residual account', () => {
     const residual = Account.residual('residual')
 

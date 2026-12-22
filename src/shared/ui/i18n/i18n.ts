@@ -18,6 +18,7 @@ declare module 'i18next' {
           initializing: string
           start: string
           residualName: string
+          savingsName: string
           loading: string
           error: string
           available: string
@@ -102,6 +103,7 @@ declare module 'i18next' {
           create: string
           list: string
           residual: string
+          savings: string
           active: string
           archived: string
           save: string

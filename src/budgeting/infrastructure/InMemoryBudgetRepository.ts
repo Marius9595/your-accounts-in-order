@@ -16,7 +16,7 @@ export class InMemoryBudgetRepository implements BudgetRepository {
     const existing = this.accounts.findAccount(id)
     if (isNew && existing) throw new Error('Account already exists')
     const updated = update(existing)
-    if (updated.id !== id || (existing && updated.allocation.kind !== existing.allocation.kind)) {
+    if (updated.id !== id || (existing && (updated.allocation.kind !== existing.allocation.kind || updated.isSavings !== existing.isSavings))) {
       throw new Error('Account identity cannot change')
     }
     const budget = openBudgetFromRecord(records[0]).withAccount(updated, isNew)

@@ -25,7 +25,7 @@ export class DexieAccountBudgetRepository implements AccountBudgetRepository {
       if (isNew && stored) throw new Error('Account already exists')
       const existing = stored ? accountFromRecord(stored) : undefined
       const updated = update(existing)
-      if (updated.id !== id || (existing && updated.allocation.kind !== existing.allocation.kind)) {
+      if (updated.id !== id || (existing && (updated.allocation.kind !== existing.allocation.kind || updated.isSavings !== existing.isSavings))) {
         throw new Error('Account identity cannot change')
       }
       const budget = openBudgetFromRecord(budgets[0]).withAccount(updated, isNew)

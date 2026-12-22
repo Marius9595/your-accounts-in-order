@@ -108,6 +108,23 @@ describe.each(implementations)('AccountBudgetRepository ($name)', ({ create }) =
     expect(await fixture.budgets.getCurrent()).toEqual(budget)
   })
 
+  it('preserves the protected savings account and its allocation across months', async () => {
+    const period = FiscalMonth.of(2026, 12)
+    const savings = Account.savings('savings', 'Savings', Money.zero())
+    await fixture.budgets.initialize(OpenBudget.create(period, [], [], [Account.residual('other'), savings]))
+    await fixture.accountBudget.change('savings', (account) => account.rename('Emergency').withLimit(Money.fromCents(15000)))
+
+    const archive = fixture.accountBudget.change('savings', (account) => account.archive())
+
+    await expect(archive).rejects.toThrow()
+    const current = await fixture.budgets.getCurrent()
+    if (!current) throw new Error('Missing open budget')
+    const saved = await fixture.accounts.get('savings')
+    expect(saved?.isSavings).toBe(true)
+    expect(saved?.name).toBe('Emergency')
+    expect(current.openNextMonth(period.next()).accounts.find((account) => account.id === 'savings')).toEqual(saved)
+  })
+
   it('rejects changes without an open budget', async () => {
     const account = Account.capped('food', 'Food', Money.fromCents(10000))
 

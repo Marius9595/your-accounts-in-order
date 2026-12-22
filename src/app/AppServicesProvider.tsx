@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useState, type PropsWithChildren } from 'react'
-import { financeDb } from '../shared/infrastructure/persistence/FinanceDb'
+import { FinanceDb } from '../shared/infrastructure/persistence/FinanceDb'
 import { SystemClock } from '../shared/infrastructure/system/SystemClock'
 import { CryptoIdGenerator } from '../shared/infrastructure/system/CryptoIdGenerator'
 import { DexieBackupStore } from '../shared/infrastructure/backup/DexieBackupStore'
@@ -29,6 +29,7 @@ import { GetExpenseLedger } from '../expenses/application/GetExpenseLedger'
 import { GetAccountCalibration } from '../analytics/application/GetAccountCalibration'
 import { GetLiquidityRadar } from '../analytics/application/GetLiquidityRadar'
 import { GetBurnRate } from '../analytics/application/GetBurnRate'
+import { GetSavingsEvolution } from '../analytics/application/GetSavingsEvolution'
 import { validateBackup } from './validateBackup'
 import { FinanceCsvExporter } from './FinanceCsvExporter'
 
@@ -51,10 +52,12 @@ interface Services {
   getAccountCalibration: GetAccountCalibration
   getLiquidityRadar: GetLiquidityRadar
   getBurnRate: GetBurnRate
+  getSavingsEvolution: GetSavingsEvolution
   backup: JsonBackupService
   csv: FinanceCsvExporter
 }
 
+const financeDb = new FinanceDb()
 const ServicesContext = createContext<Services | null>(null)
 const ExpenseChangesContext = createContext<{ revision: number; notify(): void } | null>(null)
 
@@ -89,6 +92,7 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
       getAccountCalibration: new GetAccountCalibration(budgets, expenses),
       getLiquidityRadar: new GetLiquidityRadar(budgets),
       getBurnRate: new GetBurnRate(budgets, expenses, clock),
+      getSavingsEvolution: new GetSavingsEvolution(budgets),
       backup: new JsonBackupService(backupStore, validateBackup),
       csv: new FinanceCsvExporter(backupStore),
     }
