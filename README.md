@@ -26,6 +26,10 @@ Tras la primera carga online, la aplicación puede abrirse y guardar datos sin c
 
 After the first online load, the app can open and save data offline. When an update is available, save pending changes in all tabs first: selecting “Update” reloads the app. Browser storage can be cleared; keep external JSON backups. Installation and offline behavior on real devices, and HTTPS deployment, still need verification.
 
+Se ha comprobado en un navegador de escritorio aislado el cierre con datos ficticios y la recuperación íntegra de una copia JSON tras borrar la base de datos de prueba. Esto no sustituye las verificaciones pendientes en dispositivos reales.
+
+Closing with fictional data and complete JSON recovery after deleting the test database have been verified in an isolated desktop browser. This does not replace the remaining checks on real devices.
+
 En Ajustes se muestra si el navegador concedió almacenamiento persistente y se puede reintentar la solicitud. Esto no sustituye las copias de seguridad: no protege del borrado manual ni de la pérdida del dispositivo.
 
 Settings shows whether the browser granted persistent storage and allows retrying the request. This is not a substitute for backups: it does not protect against manual deletion or device loss.
