@@ -10,6 +10,8 @@
   "shell": {
     "updateAvailable": "Hay una nueva versión disponible.",
     "update": "Actualizar",
+    "updateWarning": "Guarda los cambios pendientes en todas las pestañas antes de actualizar: la aplicación se recargará.",
+    "updateError": "No se ha podido actualizar. Vuelve a intentarlo.",
     "offline": "Modo sin conexión"
   },
   "settings": {

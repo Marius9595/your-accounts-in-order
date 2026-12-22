@@ -1,0 +1,11 @@
+.notice {
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper-raised);
+  border-bottom: 1px solid var(--line);
+  font-family: system-ui, sans-serif;
+}
+
+.notice p { margin: 0 0 var(--space-2); }
+.notice button { min-height: 44px; padding: var(--space-2) var(--space-3); }

@@ -10,6 +10,8 @@
   "shell": {
     "updateAvailable": "A new version is available.",
     "update": "Update",
+    "updateWarning": "Save pending changes in all tabs before updating: the app will reload.",
+    "updateError": "Could not update. Try again.",
     "offline": "Offline mode"
   },
   "settings": {
