@@ -31,4 +31,22 @@ export class Transaction {
       description.trim(),
     )
   }
+
+  editAmount(amount: Money): Transaction {
+    if (amount.isNegative() || amount.isZero()) throw new RangeError('Transaction amount must be positive')
+    return Transaction.create(this.id, amount, this.accountId, this.period, this.bookedAt, this.description)
+  }
+
+  editAccount(accountId: string): Transaction {
+    if (!accountId.trim()) throw new RangeError('Transaction account id is required')
+    return Transaction.create(this.id, this.amount, accountId, this.period, this.bookedAt, this.description)
+  }
+
+  editDate(bookedAt: Date): Transaction {
+    return Transaction.create(this.id, this.amount, this.accountId, this.period, bookedAt, this.description)
+  }
+
+  editDescription(description: string): Transaction {
+    return Transaction.create(this.id, this.amount, this.accountId, this.period, this.bookedAt, description)
+  }
 }

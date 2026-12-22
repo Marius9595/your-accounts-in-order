@@ -1,0 +1,92 @@
+import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { FiscalMonth } from '../../shared/domain/FiscalMonth'
+import { Money } from '../../shared/domain/Money'
+import { repositoryImplementations } from '../../shared/infrastructure/persistence/repositoryTestAdapters'
+import { Account } from '../domain/Account'
+import type { BudgetRepository } from '../domain/BudgetRepository'
+import { FixedObligation } from '../domain/FixedObligation'
+import { Income } from '../domain/Income'
+import { OpenBudget } from '../domain/OpenBudget'
+import { InMemoryBudgetRepository } from './InMemoryBudgetRepository'
+
+const implementations = repositoryImplementations<BudgetRepository>(
+  () => new InMemoryBudgetRepository(),
+  async (db) => {
+    const { DexieBudgetRepository } = await import('./DexieBudgetRepository')
+    return new DexieBudgetRepository(db)
+  },
+)
+
+function createBudget(period: FiscalMonth): OpenBudget {
+  return OpenBudget.create(
+    period,
+    [Income.create('salary', 'Salary', Money.fromEuros(2000))],
+    [FixedObligation.installment('loan', 'Loan', Money.fromEuros(65), 2)],
+    [Account.residual('residual'), Account.capped('food', 'Food', Money.fromEuros(300))],
+  )
+}
+
+describe.each(implementations)('BudgetRepository ($name)', ({ create }) => {
+  let repository: BudgetRepository
+  let cleanup: () => Promise<void>
+
+  beforeEach(async () => {
+    const fixture = await create()
+    repository = fixture.repository
+    cleanup = fixture.cleanup
+  })
+
+  afterEach(async () => {
+    await cleanup?.()
+  })
+
+  it('returns null when the requested budget does not exist', async () => {
+    const period = FiscalMonth.of(2026, 12)
+
+    const open = await repository.getOpen(period)
+    const closed = await repository.getClosed(period)
+
+    expect(open).toBeNull()
+    expect(closed).toBeNull()
+  })
+
+  it('stores an open budget with its financial details', async () => {
+    const budget = createBudget(FiscalMonth.of(2026, 12))
+
+    await repository.saveOpen(budget)
+    const stored = await repository.getOpen(budget.period)
+
+    expect(stored).toEqual(budget)
+    expect(await repository.getClosed(budget.period)).toBeNull()
+  })
+
+  it('stores and lists only closed budgets', async () => {
+    const budget = createBudget(FiscalMonth.of(2026, 12))
+    const closed = budget.close([], new Date('2026-12-31T12:00:00Z')).budget
+    const next = budget.openNextMonth(budget.period.next())
+    await repository.saveOpen(next)
+
+    await repository.saveClosed(closed)
+    const stored = await repository.getClosed(budget.period)
+    const allClosed = await repository.listClosed()
+
+    expect(stored).toEqual(closed)
+    expect(allClosed).toEqual([closed])
+    expect(await repository.getOpen(budget.period)).toBeNull()
+  })
+
+  it('replaces the open month with its snapshot and opens the next month', async () => {
+    const budget = createBudget(FiscalMonth.of(2026, 12))
+    const closed = budget.close([], new Date('2026-12-31T12:00:00Z')).budget
+    const next = budget.openNextMonth(budget.period.next())
+    await repository.saveOpen(budget)
+
+    await repository.closeMonth(closed, next)
+    const storedClosed = await repository.getClosed(budget.period)
+    const storedNext = await repository.getOpen(next.period)
+
+    expect(storedClosed).toEqual(closed)
+    expect(storedNext).toEqual(next)
+    expect(await repository.getOpen(budget.period)).toBeNull()
+  })
+})

@@ -1,0 +1,40 @@
+import type { FiscalMonth } from '../../shared/domain/FiscalMonth'
+import { FinanceDb } from '../../shared/infrastructure/persistence/FinanceDb'
+import type { BudgetRepository } from '../domain/BudgetRepository'
+import type { ClosedBudget } from '../domain/ClosedBudget'
+import type { OpenBudget } from '../domain/OpenBudget'
+import { budgetToRecord, closedBudgetFromRecord, openBudgetFromRecord } from './budgetMapper'
+
+export class DexieBudgetRepository implements BudgetRepository {
+  constructor(private readonly db: FinanceDb) {}
+
+  async getOpen(month: FiscalMonth): Promise<OpenBudget | null> {
+    const record = await this.db.budgets.get(month.toKey())
+    return record?.state === 'OPEN' ? openBudgetFromRecord(record) : null
+  }
+
+  async getClosed(month: FiscalMonth): Promise<ClosedBudget | null> {
+    const record = await this.db.budgets.get(month.toKey())
+    return record?.state === 'CLOSED' ? closedBudgetFromRecord(record) : null
+  }
+
+  async saveOpen(budget: OpenBudget): Promise<void> {
+    await this.db.budgets.put(budgetToRecord(budget))
+  }
+
+  async saveClosed(budget: ClosedBudget): Promise<void> {
+    await this.db.budgets.put(budgetToRecord(budget))
+  }
+
+  async listClosed(): Promise<ClosedBudget[]> {
+    const records = await this.db.budgets.where('state').equals('CLOSED').toArray()
+    return records.map(closedBudgetFromRecord)
+  }
+
+  async closeMonth(closed: ClosedBudget, open: OpenBudget): Promise<void> {
+    await this.db.transaction('rw', this.db.budgets, async () => {
+      await this.db.budgets.put(budgetToRecord(closed))
+      await this.db.budgets.put(budgetToRecord(open))
+    })
+  }
+}

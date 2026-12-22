@@ -1,0 +1,5 @@
+export * from './domain/index'
+export { RegisterExpense } from './application/RegisterExpense'
+export { UpdateExpense } from './application/UpdateExpense'
+export { DeleteExpense } from './application/DeleteExpense'
+export { SearchExpenses } from './application/SearchExpenses'

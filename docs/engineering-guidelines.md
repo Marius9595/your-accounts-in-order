@@ -18,6 +18,12 @@ Use programmer tests for functional requirements: fast, deterministic and writte
 
 Separate Arrange, Act and Assert with blank lines in Vitest tests. Prefer fake implementations of application ports for the fast feedback loop and share role-contract suites across fakes and real adapters when infrastructure is added.
 
+Run `npm test` for fast programmer feedback using in-memory repositories. Run
+`npm run test:integration` to execute the same repository contracts against
+both in-memory and Dexie implementations. Dexie tests use `fake-indexeddb`;
+they exercise the adapter API, but do not replace tests in a real browser.
+Each contract test creates and cleans up its own isolated repository.
+
 Avoid mocks that assert internal algorithm calls. Test observable behavior and functional outcomes.
 
 References:

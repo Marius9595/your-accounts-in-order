@@ -1,11 +1,11 @@
 import { RouterProvider } from 'react-router-dom'
-import { ServicesProvider } from './ServicesContext'
+import { AppServicesProvider } from './AppServicesProvider'
 import { router } from './router'
 
 export default function App() {
   return (
-    <ServicesProvider>
+    <AppServicesProvider>
       <RouterProvider router={router} />
-    </ServicesProvider>
+    </AppServicesProvider>
   )
 }
