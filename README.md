@@ -26,9 +26,9 @@ Cada presupuesto abierto tiene una cuenta protegida de ahorro intencional: empie
 
 Each open budget has a protected intentional savings account: it starts at €0, accepts expenses, and carries its allocation into the next month. Its allocation expresses an intention, not actual savings.
 
-La evolución de ahorro V2, aún sin interfaz, usa exclusivamente el excedente cerrado; no suma la asignación de ahorro. La tasa divide ese excedente entre los ingresos del mes, conserva los déficits y no se calcula cuando los ingresos son cero.
+Histórico muestra la evolución del ahorro con un gráfico y una tabla accesible. Usa exclusivamente el excedente cerrado; no suma la asignación de ahorro. La tasa divide ese excedente entre los ingresos del mes, conserva los déficits y no se calcula cuando los ingresos son cero. Los demás indicadores V2 aún no tienen interfaz.
 
-The V2 savings evolution, not yet exposed in the UI, uses only the closed surplus; it does not add the savings allocation. The rate divides that surplus by the month's income, retains deficits, and is unavailable when income is zero.
+History shows savings evolution in a chart and an accessible table. It uses only the closed surplus; it does not add the savings allocation. The rate divides that surplus by the month's income, retains deficits, and is unavailable when income is zero. The other V2 indicators are not yet exposed in the UI.
 
 Tras la primera carga online, la aplicación puede abrirse y guardar datos sin conexión. Cuando haya una actualización, guarde primero los cambios pendientes en todas las pestañas: al pulsar «Actualizar» la aplicación se recarga. El almacenamiento del navegador puede eliminarse; mantenga copias JSON externas. La instalación y el funcionamiento offline en dispositivos reales y el despliegue HTTPS siguen pendientes de verificación.
 

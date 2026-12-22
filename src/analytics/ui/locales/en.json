@@ -1,3 +1,18 @@
 {
-  "title": "Analytics"
+  "title": "History",
+  "loading": "Loading history…",
+  "error": "Unable to load history.",
+  "retry": "Retry",
+  "savings": {
+    "title": "Savings evolution",
+    "description": "Actual surplus for each closed month. The intentional savings allocation is not added again.",
+    "noBudget": "Create a budget to start recording your history.",
+    "empty": "Your surplus will appear here after you close your first month.",
+    "tableCaption": "Surplus and savings rate by closed month",
+    "month": "Month",
+    "surplus": "Surplus",
+    "rate": "Savings rate",
+    "noRate": "Not available",
+    "rateExplanation": "The rate is the surplus divided by the month's income. It is not calculated when income is zero."
+  }
 }

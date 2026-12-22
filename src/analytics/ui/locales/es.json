@@ -1,3 +1,18 @@
 {
-  "title": "Análisis"
+  "title": "Histórico",
+  "loading": "Cargando histórico…",
+  "error": "No se ha podido cargar el histórico.",
+  "retry": "Reintentar",
+  "savings": {
+    "title": "Evolución del ahorro",
+    "description": "Excedente real de cada mes cerrado. La asignación a ahorro intencional no se suma de nuevo.",
+    "noBudget": "Crea un presupuesto para empezar a registrar tu histórico.",
+    "empty": "Cuando cierres tu primer mes, aquí aparecerá su excedente.",
+    "tableCaption": "Excedente y tasa de ahorro por mes cerrado",
+    "month": "Mes",
+    "surplus": "Excedente",
+    "rate": "Tasa de ahorro",
+    "noRate": "No disponible",
+    "rateExplanation": "La tasa es el excedente dividido entre los ingresos del mes. No se calcula si los ingresos son cero."
+  }
 }

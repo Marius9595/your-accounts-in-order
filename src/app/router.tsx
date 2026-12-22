@@ -1,3 +1,5 @@
+import { lazy, Suspense } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Navigate, createBrowserRouter } from 'react-router-dom'
 import i18n, { type Locale } from '../shared/ui/i18n/i18n'
 import { localizedPath, routeSlugs } from '../shared/ui/routing/routes'
@@ -8,8 +10,14 @@ import { CommitmentsPage } from './CommitmentsPage'
 import { AccountsCatalogPage } from './AccountsCatalogPage'
 import { MonthClosingPage } from './MonthClosingPage'
 import { ExpensesLedgerPage } from './ExpensesLedgerPage'
-import { AnalyticsView } from '../analytics/ui/views/AnalyticsView'
 import { QuickExpense } from './QuickExpense'
+
+const AnalyticsPage = lazy(() => import('./AnalyticsPage').then((module) => ({ default: module.AnalyticsPage })))
+
+function AnalyticsRoute() {
+  const { t } = useTranslation('analytics')
+  return <Suspense fallback={<p role="status">{t('loading')}</p>}><AnalyticsPage /></Suspense>
+}
 
 function LanguageLayout() {
   return <AppShell quickExpense={<QuickExpense />} />
@@ -37,8 +45,8 @@ export const router = createBrowserRouter([
       { path: routeSlugs.monthClosing.en, element: <MonthClosingPage /> },
       { path: routeSlugs.expenses.es, element: <ExpensesLedgerPage /> },
       { path: routeSlugs.expenses.en, element: <ExpensesLedgerPage /> },
-      { path: routeSlugs.analytics.es, element: <AnalyticsView /> },
-      { path: routeSlugs.analytics.en, element: <AnalyticsView /> },
+      { path: routeSlugs.analytics.es, element: <AnalyticsRoute /> },
+      { path: routeSlugs.analytics.en, element: <AnalyticsRoute /> },
       { path: routeSlugs.settings.es, element: <SettingsPage /> },
       { path: routeSlugs.settings.en, element: <SettingsPage /> },
       { path: '*', element: <Navigate to={localizedPath(i18n.language === 'en' ? 'en' : 'es', 'dashboard')} replace /> },

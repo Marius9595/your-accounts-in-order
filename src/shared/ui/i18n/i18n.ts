@@ -182,7 +182,24 @@ declare module 'i18next' {
           save: string
         }
       }
-      analytics: { title: string }
+      analytics: {
+        title: string
+        loading: string
+        error: string
+        retry: string
+        savings: {
+          title: string
+          description: string
+          noBudget: string
+          empty: string
+          tableCaption: string
+          month: string
+          surplus: string
+          rate: string
+          noRate: string
+          rateExplanation: string
+        }
+      }
     }
   }
 }

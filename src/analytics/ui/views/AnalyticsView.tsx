@@ -1,6 +1,88 @@
 import { useTranslation } from 'react-i18next'
+import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from 'recharts'
+import type { SavingsMonth } from '../../domain/SurplusEvolution'
+import { formatMoney, formatMonth } from '../../../shared/ui/i18n/formatters'
+import { useCurrentLocale } from '../../../shared/ui/routing/useLocalizedNav'
+import styles from './AnalyticsView.module.css'
 
-export function AnalyticsView() {
+export type AnalyticsState =
+  | { status: 'loading' }
+  | { status: 'error' }
+  | { status: 'ready'; savings: readonly SavingsMonth[] | null }
+
+interface AnalyticsViewProps {
+  state: AnalyticsState
+  onRetry(): void
+}
+
+export function AnalyticsView({ state, onRetry }: AnalyticsViewProps) {
   const { t } = useTranslation('analytics')
-  return <h1>{t('title')}</h1>
+  const locale = useCurrentLocale()
+
+  return (
+    <section className={styles.analytics}>
+      <h1>{t('title')}</h1>
+      {state.status === 'loading' && <p role="status">{t('loading')}</p>}
+      {state.status === 'error' && (
+        <div role="alert">
+          <p>{t('error')}</p>
+          <button className={styles.retry} type="button" onClick={onRetry}>{t('retry')}</button>
+        </div>
+      )}
+      {state.status === 'ready' && (
+        <section className={styles.card} aria-labelledby="savings-title">
+          <h2 id="savings-title">{t('savings.title')}</h2>
+          <p className={styles.description}>{t('savings.description')}</p>
+          {state.savings === null
+            ? <p>{t('savings.noBudget')}</p>
+            : state.savings.length === 0
+              ? <p>{t('savings.empty')}</p>
+              : <SavingsHistory months={state.savings} locale={locale} />}
+        </section>
+      )}
+    </section>
+  )
+}
+
+function SavingsHistory({ months, locale }: { months: readonly SavingsMonth[]; locale: string }) {
+  const { t } = useTranslation('analytics')
+  const chartData = months.map((month) => ({
+    period: month.period.toKey(),
+    surplus: month.surplus.cents,
+  }))
+  const percent = new Intl.NumberFormat(locale, { style: 'unit', unit: 'percent', maximumFractionDigits: 2 })
+
+  return (
+    <>
+      <div className={styles.chart} aria-hidden="true">
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={chartData} accessibilityLayer={false} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
+            <CartesianGrid stroke="var(--line)" vertical={false} />
+            <XAxis dataKey="period" tick={{ fill: 'var(--muted)', fontSize: 11 }} minTickGap={20} />
+            <YAxis width={100} tickFormatter={(value: number) => formatMoney(value, locale)} tick={{ fill: 'var(--muted)', fontSize: 11 }} />
+            <ReferenceLine y={0} stroke="var(--ink)" />
+            <Bar dataKey="surplus" fill="var(--sage)" />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+      <div className={styles.tableWrapper}>
+        <table className={styles.table}>
+          <caption>{t('savings.tableCaption')}</caption>
+          <thead>
+            <tr><th scope="col">{t('savings.month')}</th><th scope="col">{t('savings.surplus')}</th><th scope="col">{t('savings.rate')}</th></tr>
+          </thead>
+          <tbody>
+            {months.map((month) => (
+              <tr key={month.period.toKey()}>
+                <th scope="row">{formatMonth(month.period.year, month.period.month, locale)}</th>
+                <td>{formatMoney(month.surplus.cents, locale)}</td>
+                <td>{month.savingsRate === null ? t('savings.noRate') : percent.format(month.savingsRate)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className={styles.description}>{t('savings.rateExplanation')}</p>
+    </>
+  )
 }
