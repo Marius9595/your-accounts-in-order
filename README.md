@@ -38,6 +38,10 @@ El radar de liquidez V2, también sin interfaz todavía, proyecta el primer mes 
 
 The V2 liquidity radar, also not yet exposed in the UI, projects the first month after each installment ends and groups the monthly liquidity released. It counts the open month's installment among the remaining payments, whether paid or pending, and assumes successive monthly closings and constant income and recurring commitments: this is a projection, not a bank balance or payment guarantee.
 
+El cálculo V2 del ritmo de gasto, todavía sin interfaz, compara el gasto hasta el día local actual con el disponible inicial del mes y con la media de porcentajes de los últimos 3, 6 o 12 meses naturales cerrados disponibles. En meses más cortos usa su último día; excluye los meses con disponible inicial no positivo e indica cuántos se utilizaron o excluyeron. No calcula el porcentaje actual si su base no es positiva ni si el mes abierto no coincide con el mes natural.
+
+The V2 spending pace calculation, not yet exposed in the UI, compares spending through the current local day against the month's initial disposable income and the mean of monthly percentages over the available last 3, 6 or 12 closed calendar months. For shorter months it uses their last day; months with non-positive initial disposable income are excluded, and the result reports counts used and excluded. It does not calculate the current percentage when its base is non-positive or the open budget is not the current calendar month.
+
 En Ajustes se muestra si el navegador concedió almacenamiento persistente y se puede reintentar la solicitud. Esto no sustituye las copias de seguridad: no protege del borrado manual ni de la pérdida del dispositivo.
 
 Settings shows whether the browser granted persistent storage and allows retrying the request. This is not a substitute for backups: it does not protect against manual deletion or device loss.

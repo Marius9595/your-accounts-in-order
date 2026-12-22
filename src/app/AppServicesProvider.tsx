@@ -28,6 +28,7 @@ import { SearchExpenses } from '../expenses/application/SearchExpenses'
 import { GetExpenseLedger } from '../expenses/application/GetExpenseLedger'
 import { GetAccountCalibration } from '../analytics/application/GetAccountCalibration'
 import { GetLiquidityRadar } from '../analytics/application/GetLiquidityRadar'
+import { GetBurnRate } from '../analytics/application/GetBurnRate'
 import { validateBackup } from './validateBackup'
 import { FinanceCsvExporter } from './FinanceCsvExporter'
 
@@ -49,6 +50,7 @@ interface Services {
   getExpenseLedger: GetExpenseLedger
   getAccountCalibration: GetAccountCalibration
   getLiquidityRadar: GetLiquidityRadar
+  getBurnRate: GetBurnRate
   backup: JsonBackupService
   csv: FinanceCsvExporter
 }
@@ -86,6 +88,7 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
       getExpenseLedger: new GetExpenseLedger(budgets, accounts, expenses),
       getAccountCalibration: new GetAccountCalibration(budgets, expenses),
       getLiquidityRadar: new GetLiquidityRadar(budgets),
+      getBurnRate: new GetBurnRate(budgets, expenses, clock),
       backup: new JsonBackupService(backupStore, validateBackup),
       csv: new FinanceCsvExporter(backupStore),
     }

@@ -1,7 +1,8 @@
 import { Money } from '../../shared/domain/Money'
 import type { FiscalMonth } from '../../shared/domain/FiscalMonth'
+import { selectHistoricalMonths, type HistoryWindow } from './HistoricalMonths'
 
-export type CalibrationWindow = 3 | 6 | 12
+export type CalibrationWindow = HistoryWindow
 
 export interface CalibrationAccount {
   id: string
@@ -25,16 +26,7 @@ export class AccountCalibrator {
     closed: readonly T[],
     window: CalibrationWindow,
   ): T[] {
-    if (window !== 3 && window !== 6 && window !== 12) throw new RangeError('Invalid calibration window')
-    const seen = new Set<string>()
-    return closed.filter((month) => {
-      if (month.period.compareTo(current) >= 0) throw new Error('Inconsistent budget periods')
-      const key = `${month.period.year}-${month.period.month}`
-      if (seen.has(key)) throw new Error('Duplicate closed budget period')
-      seen.add(key)
-      const elapsed = (current.year - month.period.year) * 12 + current.month - month.period.month
-      return elapsed <= window
-    })
+    return selectHistoricalMonths(current, closed, window)
   }
 
   static calculate(accounts: readonly CalibrationAccount[], months: readonly CalibrationMonth[]): AccountCalibration[] {
