@@ -84,6 +84,14 @@ describe('OpenBudget', () => {
     expect(createBudgetWithoutResidual).toThrow(RangeError)
   })
 
+  it('rejects a balance request for an unknown account', () => {
+    const budget = createBudget()
+
+    const balance = () => budget.accountBalance('missing', [])
+
+    expect(balance).toThrow(RangeError)
+  })
+
   it('closes with surplus and frees installment liquidity', () => {
     const residual = Account.residual('residual')
     const budget = OpenBudget.create(

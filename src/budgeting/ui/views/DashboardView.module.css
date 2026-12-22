@@ -20,7 +20,16 @@
 .metrics dt, .card p { font-family: system-ui, sans-serif; font-size: .8rem; color: var(--muted); }
 .metrics dd { margin: var(--space-1) 0 0; overflow-wrap: anywhere; }
 .accounts { list-style: none; padding: 0; margin: var(--space-3) 0 0; }
-.account { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+.account { display: grid; gap: var(--space-2); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+.accountHeader { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+.accountHeader > span { min-width: 0; overflow-wrap: anywhere; }
+.balanceLabel, .spending { color: var(--muted); font-family: system-ui, sans-serif; font-size: .8rem; }
+.account progress { width: 100%; height: .6rem; border: 0; border-radius: var(--radius-sm); overflow: hidden; appearance: none; background: var(--line); }
+.account progress::-webkit-progress-bar { background: var(--line); }
+.account progress::-webkit-progress-value { background: var(--sage); }
+.account progress::-moz-progress-bar { background: var(--sage); }
+.account progress.overLimit::-webkit-progress-value { background: var(--danger); }
+.account progress.overLimit::-moz-progress-bar { background: var(--danger); }
 .negative, .warning { color: var(--danger); }
 .manageLink { display: inline-block; padding: var(--space-2) 0; color: var(--ink); }
 .startButton {

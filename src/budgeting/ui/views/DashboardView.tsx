@@ -91,10 +91,24 @@ export function DashboardView({ state, initializing, initializationFailed, onIni
         <ul className={styles.accounts}>
           {dashboard.accounts.map((account) => (
             <li className={styles.account} key={account.id}>
-              <span>{account.name}{account.isArchived ? ` (${t('dashboard.archived')})` : ''}</span>
-              <strong className={account.balance.isNegative() ? styles.negative : undefined}>
-                {money(account.balance.cents)}
-              </strong>
+              <div className={styles.accountHeader}>
+                <span>{account.name}{account.isArchived ? ` (${t('dashboard.archived')})` : ''}</span>
+                <div><span className={styles.balanceLabel}>{t('dashboard.accountAvailable')}: </span>
+                  <strong className={account.balance.isNegative() ? styles.negative : undefined}>{money(account.balance.cents)}</strong>
+                </div>
+              </div>
+              <p className={styles.spending}>{t('dashboard.spentOfBudget', {
+                spent: money(account.spent.cents), allocated: money(account.allocated.cents),
+              })}</p>
+              {account.progress === null
+                ? <p className={styles.spending}>{t('dashboard.noProgress')}</p>
+                : <progress className={account.balance.isNegative() ? styles.overLimit : undefined}
+                    max={100} value={account.progress}
+                    aria-label={t('dashboard.progressLabel', { account: account.name })}
+                    aria-valuetext={t('dashboard.spentOfBudget', {
+                      spent: money(account.spent.cents), allocated: money(account.allocated.cents),
+                    })} />}
+              {account.balance.isNegative() && <p className={styles.negative}>{t('dashboard.accountOverBudget')}</p>}
             </li>
           ))}
         </ul>

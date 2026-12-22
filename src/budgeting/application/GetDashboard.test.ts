@@ -60,6 +60,9 @@ describe('GetDashboard', () => {
       ['other', 49],
       ['food', 19514],
     ])
+    expect(result?.accounts[1].allocated.cents).toBe(30000)
+    expect(result?.accounts[1].spent.cents).toBe(10486)
+    expect(result?.accounts[1].progress).toBeCloseTo(34.953333)
   })
 
   it('reflects a changed bank buffer without changing the available budget', async () => {
@@ -109,11 +112,44 @@ describe('GetDashboard', () => {
     expect(historical?.accounts.map((item) => [item.name, item.balance.cents, item.isArchived])).toEqual([
       ['Varios o imprevistos', 45000, false], ['Old name', 25000, false], ['Archived', 1000, true],
     ])
+    expect(historical?.accounts[1].allocated.cents).toBe(30000)
+    expect(historical?.accounts[1].spent.cents).toBe(5000)
+    expect(historical?.accounts[1].progress).toBeCloseTo(100 / 6)
+    expect(historical?.accounts[2].progress).toBe(0)
     expect(current?.isHistorical).toBe(false)
     expect(current?.income.cents).toBe(200000)
     expect(current?.bankBalance?.cents).toBe(290000)
     expect(current?.accounts.map((item) => item.name)).toEqual(['Varios o imprevistos', 'New name'])
     expect(current?.periods.map((item) => item.toKey())).toEqual(['2027-01', '2026-12'])
+  })
+
+  it('limits progress to the bar range and omits it for zero or negative allocations', async () => {
+    const period = FiscalMonth.of(2026, 12)
+    const budget = OpenBudget.create(period, [Income.create('salary', 'Salary', Money.fromCents(10000))], [], [
+      Account.residual('other'),
+      Account.capped('food', 'Food', Money.fromCents(4000)),
+      Account.capped('fuel', 'Fuel', Money.fromCents(7000)),
+      Account.capped('empty', 'Empty', Money.zero()),
+    ])
+    const budgets = new InMemoryBudgetRepository()
+    const expenses = new InMemoryExpenseRepository()
+    await budgets.saveOpen(budget)
+    const date = new Date('2026-12-10T12:00:00Z')
+    await expenses.save(Transaction.create('food', Money.fromCents(5000), 'food', period, date, 'Food'))
+    await expenses.save(Transaction.create('fuel', Money.fromCents(1750), 'fuel', period, date, 'Fuel'))
+    await expenses.save(Transaction.create('empty', Money.fromCents(100), 'empty', period, date, 'Other'))
+    const dashboard = new GetDashboard(budgets, expenses, new InMemoryBankBufferRepository())
+
+    const result = await dashboard.execute()
+
+    expect(result?.accounts.map((account) => [
+      account.id, account.allocated.cents, account.spent.cents, account.balance.cents, account.progress,
+    ])).toEqual([
+      ['other', -1000, 0, -1000, null],
+      ['food', 4000, 5000, -1000, 100],
+      ['fuel', 7000, 1750, 5250, 25],
+      ['empty', 0, 100, -100, null],
+    ])
   })
 
   it('reports an unavailable selected month rather than showing another month', async () => {

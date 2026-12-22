@@ -94,16 +94,15 @@ export class OpenBudget {
   }
 
   accountBalance(accountId: string, transactions: readonly BudgetTransaction[]): Money {
+    return this.accountBreakdown(accountId, transactions).balance
+  }
+
+  accountBreakdown(accountId: string, transactions: readonly BudgetTransaction[]): { allocated: Money; spent: Money; balance: Money } {
     const account = this.accounts.find((candidate) => candidate.id === accountId)
     if (!account) throw new RangeError(`Unknown account: ${accountId}`)
-    const spent = transactions
-      .filter((transaction) => transaction.accountId === accountId)
-      .reduce((total, transaction) => total.add(transaction.amount), Money.zero())
-
-    if (account.allocation.kind === 'CAPPED') {
-      return account.allocation.limit.subtract(spent)
-    }
-    return this.residualAllocation().subtract(spent)
+    const spent = this.totalVariableExpenses(transactions.filter((transaction) => transaction.accountId === accountId))
+    const allocated = account.allocation.kind === 'CAPPED' ? account.allocation.limit : this.residualAllocation()
+    return { allocated, spent, balance: allocated.subtract(spent) }
   }
 
   totalVariableExpenses(transactions: readonly BudgetTransaction[]): Money {

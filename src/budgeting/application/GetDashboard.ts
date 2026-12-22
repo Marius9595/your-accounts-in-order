@@ -16,7 +16,7 @@ export interface Dashboard {
   available: Money
   bankBalance: Money | null
   overAllocated: boolean
-  accounts: readonly { id: string; name: string; balance: Money; isArchived: boolean }[]
+  accounts: readonly { id: string; name: string; allocated: Money; spent: Money; balance: Money; progress: number | null; isArchived: boolean }[]
 }
 
 export class GetDashboard {
@@ -59,12 +59,19 @@ export class GetDashboard {
       overAllocated: snapshot.isOverAllocated(),
       accounts: snapshot.accounts
         .filter((account) => isHistorical || account.status === 'ACTIVE')
-        .map((account) => ({
-          id: account.id,
-          name: account.name,
-          balance: snapshot.accountBalance(account.id, transactions),
-          isArchived: account.status === 'ARCHIVED',
-        })),
+        .map((account) => {
+          const breakdown = snapshot.accountBreakdown(account.id, transactions)
+          const progress = breakdown.allocated.cents > 0
+            ? Math.min(100, Math.max(0, breakdown.spent.cents / breakdown.allocated.cents * 100))
+            : null
+          return {
+            id: account.id,
+            name: account.name,
+            ...breakdown,
+            progress,
+            isArchived: account.status === 'ARCHIVED',
+          }
+        }),
     }
   }
 }

@@ -18,6 +18,10 @@ En Cuentas se pueden consultar los meses cerrados en modo de solo lectura. El sa
 
 Accounts can display closed months read-only. Historical bank balances are not shown because the bank buffer is not stored per month.
 
+Las barras de Cuentas muestran el gasto frente a la asignación. Con asignación cero o negativa se muestran los importes sin calcular un porcentaje.
+
+Account progress bars show spending against the allocation. For zero or negative allocations, amounts are shown without calculating a percentage.
+
 Los textos que podrían interpretarse como fórmulas se preceden de un apóstrofo. Los importes se exportan con precisión de céntimos, pero Excel puede redondear números de más de 15 dígitos significativos.
 
 Text that could be interpreted as a formula is prefixed with an apostrophe. Amounts are exported to exact cents, but Excel may round numbers exceeding 15 significant digits.

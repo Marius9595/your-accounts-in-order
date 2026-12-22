@@ -25,7 +25,12 @@
     "closedResult": "Closing result",
     "historicalBankUnavailable": "The expected bank balance is unavailable for closed months because the historical bank buffer was not saved.",
     "archived": "Archived",
-    "retry": "Return to open month"
+    "retry": "Return to open month",
+    "accountAvailable": "Available",
+    "spentOfBudget": "Spent {{spent}} of {{allocated}}",
+    "progressLabel": "{{account}} progress",
+    "noProgress": "Progress is unavailable for a zero or negative allocation.",
+    "accountOverBudget": "This account has a negative balance."
   },
   "commitments": {
     "title": "Fixed",

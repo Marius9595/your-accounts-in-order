@@ -37,6 +37,11 @@ declare module 'i18next' {
           historicalBankUnavailable: string
           archived: string
           retry: string
+          accountAvailable: string
+          spentOfBudget: string
+          progressLabel: string
+          noProgress: string
+          accountOverBudget: string
         }
         commitments: {
           title: string

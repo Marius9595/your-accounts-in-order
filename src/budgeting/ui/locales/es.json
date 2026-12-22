@@ -25,7 +25,12 @@
     "closedResult": "Resultado al cierre",
     "historicalBankUnavailable": "El saldo bancario esperado no está disponible para meses cerrados porque el colchón bancario histórico no se guardó.",
     "archived": "Archivada",
-    "retry": "Volver al mes abierto"
+    "retry": "Volver al mes abierto",
+    "accountAvailable": "Disponible",
+    "spentOfBudget": "Gastado {{spent}} de {{allocated}}",
+    "progressLabel": "Progreso de {{account}}",
+    "noProgress": "No se puede calcular el progreso con una asignación cero o negativa.",
+    "accountOverBudget": "Esta cuenta tiene saldo negativo."
   },
   "commitments": {
     "title": "Fijos",
