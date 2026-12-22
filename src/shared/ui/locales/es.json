@@ -31,5 +31,29 @@
     "invalid": "La copia no es válida o no es compatible. No se han modificado los datos locales.",
     "restoreError": "No se ha podido restaurar la copia. No se han modificado los datos locales.",
     "restored": "Copia restaurada. Los datos locales se han reemplazado."
+  },
+  "csv": {
+    "title": "Exportar CSV",
+    "explanation": "Descarga el histórico de gastos o los resúmenes mensuales para una hoja de cálculo. Los CSV no sirven para restaurar datos; usa una copia JSON.",
+    "downloadExpenses": "Descargar gastos CSV",
+    "downloadSummaries": "Descargar resúmenes mensuales CSV",
+    "error": "No se ha podido generar el CSV. Comprueba los datos locales y vuelve a intentarlo.",
+    "period": "Mes",
+    "date": "Fecha",
+    "transactionId": "ID de gasto",
+    "accountId": "ID de cuenta",
+    "account": "Cuenta",
+    "description": "Descripción",
+    "amount": "Importe (€)",
+    "state": "Estado",
+    "income": "Ingresos (€)",
+    "fixed": "Compromisos fijos (€)",
+    "paid": "Fijos pagados (€)",
+    "pending": "Fijos pendientes (€)",
+    "expenses": "Gastos variables (€)",
+    "available": "Disponible / excedente (€)",
+    "closedAt": "Fecha de cierre (UTC)",
+    "open": "Abierto",
+    "closed": "Cerrado"
   }
 }

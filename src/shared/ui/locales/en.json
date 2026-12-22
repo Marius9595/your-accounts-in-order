@@ -31,5 +31,29 @@
     "invalid": "The backup is invalid or incompatible. Local data was not changed.",
     "restoreError": "Could not restore the backup. Local data was not changed.",
     "restored": "Backup restored. Local data has been replaced."
+  },
+  "csv": {
+    "title": "Export CSV",
+    "explanation": "Download expense history or monthly summaries for a spreadsheet. CSV files cannot restore data; use a JSON backup.",
+    "downloadExpenses": "Download expenses CSV",
+    "downloadSummaries": "Download monthly summaries CSV",
+    "error": "Could not create the CSV. Check your local data and try again.",
+    "period": "Month",
+    "date": "Date",
+    "transactionId": "Expense ID",
+    "accountId": "Account ID",
+    "account": "Account",
+    "description": "Description",
+    "amount": "Amount (€)",
+    "state": "Status",
+    "income": "Income (€)",
+    "fixed": "Fixed commitments (€)",
+    "paid": "Fixed paid (€)",
+    "pending": "Fixed pending (€)",
+    "expenses": "Variable expenses (€)",
+    "available": "Available / surplus (€)",
+    "closedAt": "Closing date (UTC)",
+    "open": "Open",
+    "closed": "Closed"
   }
 }

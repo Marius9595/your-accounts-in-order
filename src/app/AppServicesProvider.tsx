@@ -26,6 +26,7 @@ import { DeleteExpense } from '../expenses/application/DeleteExpense'
 import { SearchExpenses } from '../expenses/application/SearchExpenses'
 import { GetExpenseLedger } from '../expenses/application/GetExpenseLedger'
 import { validateBackup } from './validateBackup'
+import { FinanceCsvExporter } from './FinanceCsvExporter'
 
 interface Services {
   idGenerator: IdGenerator
@@ -43,6 +44,7 @@ interface Services {
   searchExpenses: SearchExpenses
   getExpenseLedger: GetExpenseLedger
   backup: JsonBackupService
+  csv: FinanceCsvExporter
 }
 
 const ServicesContext = createContext<Services | null>(null)
@@ -58,6 +60,7 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
     const bankBuffer = new DexieBankBufferRepository(financeDb)
     const clock = new SystemClock()
     const idGenerator = new CryptoIdGenerator()
+    const backupStore = new DexieBackupStore(financeDb)
 
     return {
       idGenerator,
@@ -74,7 +77,8 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
       deleteExpense: new DeleteExpense(expenseEntries),
       searchExpenses: new SearchExpenses(expenses),
       getExpenseLedger: new GetExpenseLedger(budgets, accounts, expenses),
-      backup: new JsonBackupService(new DexieBackupStore(financeDb), validateBackup),
+      backup: new JsonBackupService(backupStore, validateBackup),
+      csv: new FinanceCsvExporter(backupStore),
     }
   }, [])
 
