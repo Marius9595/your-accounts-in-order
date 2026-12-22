@@ -2,7 +2,7 @@ import { Navigate, createBrowserRouter } from 'react-router-dom'
 import i18n, { type Locale } from '../shared/ui/i18n/i18n'
 import { localizedPath, routeSlugs } from '../shared/ui/routing/routes'
 import { AppShell } from '../shared/ui/shell/AppShell'
-import { SettingsView } from '../shared/ui/shell/SettingsView'
+import { SettingsPage } from './SettingsPage'
 import { DashboardPage } from './DashboardPage'
 import { CommitmentsPage } from './CommitmentsPage'
 import { AccountsCatalogPage } from './AccountsCatalogPage'
@@ -39,8 +39,8 @@ export const router = createBrowserRouter([
       { path: routeSlugs.expenses.en, element: <ExpensesLedgerPage /> },
       { path: routeSlugs.analytics.es, element: <AnalyticsView /> },
       { path: routeSlugs.analytics.en, element: <AnalyticsView /> },
-      { path: routeSlugs.settings.es, element: <SettingsView /> },
-      { path: routeSlugs.settings.en, element: <SettingsView /> },
+      { path: routeSlugs.settings.es, element: <SettingsPage /> },
+      { path: routeSlugs.settings.en, element: <SettingsPage /> },
       { path: '*', element: <Navigate to={localizedPath(i18n.language === 'en' ? 'en' : 'es', 'dashboard')} replace /> },
     ],
   },

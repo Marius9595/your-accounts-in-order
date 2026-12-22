@@ -2,6 +2,8 @@ import { createContext, useContext, useMemo, useState, type PropsWithChildren } 
 import { financeDb } from '../shared/infrastructure/persistence/FinanceDb'
 import { SystemClock } from '../shared/infrastructure/system/SystemClock'
 import { CryptoIdGenerator } from '../shared/infrastructure/system/CryptoIdGenerator'
+import { DexieBackupStore } from '../shared/infrastructure/backup/DexieBackupStore'
+import { JsonBackupService } from '../shared/infrastructure/backup/JsonBackupService'
 import type { IdGenerator } from '../shared/domain/IdGenerator'
 import type { Clock } from '../shared/domain/Clock'
 import { DexieBudgetRepository } from '../budgeting/infrastructure/DexieBudgetRepository'
@@ -23,6 +25,7 @@ import { UpdateExpense } from '../expenses/application/UpdateExpense'
 import { DeleteExpense } from '../expenses/application/DeleteExpense'
 import { SearchExpenses } from '../expenses/application/SearchExpenses'
 import { GetExpenseLedger } from '../expenses/application/GetExpenseLedger'
+import { validateBackup } from './validateBackup'
 
 interface Services {
   idGenerator: IdGenerator
@@ -39,6 +42,7 @@ interface Services {
   deleteExpense: DeleteExpense
   searchExpenses: SearchExpenses
   getExpenseLedger: GetExpenseLedger
+  backup: JsonBackupService
 }
 
 const ServicesContext = createContext<Services | null>(null)
@@ -70,6 +74,7 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
       deleteExpense: new DeleteExpense(expenseEntries),
       searchExpenses: new SearchExpenses(expenses),
       getExpenseLedger: new GetExpenseLedger(budgets, accounts, expenses),
+      backup: new JsonBackupService(new DexieBackupStore(financeDb), validateBackup),
     }
   }, [])
 

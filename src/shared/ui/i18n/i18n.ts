@@ -113,6 +113,7 @@ declare module 'i18next' {
           released: string
           pending: string
           backupWarning: string
+          backupLink: string
           acknowledge: string
           stale: string
           saveError: string

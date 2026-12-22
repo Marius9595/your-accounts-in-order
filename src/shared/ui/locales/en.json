@@ -16,5 +16,20 @@
     "system": "System",
     "light": "Light",
     "dark": "Dark"
+  },
+  "backup": {
+    "title": "JSON backup",
+    "description": "Download a copy of your local budgets, accounts, expenses and financial settings. Keep it safe: it contains unencrypted financial information.",
+    "export": "Download JSON backup",
+    "restoreTitle": "Restore backup",
+    "warning": "Restoring replaces all local data in this app. First download a current backup and close the app in other tabs.",
+    "file": "JSON file",
+    "acknowledge": "I understand that restoring will replace the current local data.",
+    "restore": "Restore backup",
+    "working": "Processing…",
+    "exportError": "Could not create the backup. Check your local data and try again.",
+    "invalid": "The backup is invalid or incompatible. Local data was not changed.",
+    "restoreError": "Could not restore the backup. Local data was not changed.",
+    "restored": "Backup restored. Local data has been replaced."
   }
 }

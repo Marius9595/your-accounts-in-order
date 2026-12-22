@@ -16,5 +16,20 @@
     "system": "Sistema",
     "light": "Claro",
     "dark": "Oscuro"
+  },
+  "backup": {
+    "title": "Copia de seguridad JSON",
+    "description": "Descarga una copia de tus presupuestos, cuentas, gastos y ajustes financieros locales. Guárdala en un lugar seguro: contiene información financiera sin cifrar.",
+    "export": "Descargar copia JSON",
+    "restoreTitle": "Restaurar copia",
+    "warning": "Restaurar sustituirá todos los datos locales de esta aplicación. Descarga primero una copia actual y cierra las demás pestañas de la aplicación.",
+    "file": "Archivo JSON",
+    "acknowledge": "Entiendo que la restauración reemplazará los datos locales actuales.",
+    "restore": "Restaurar copia",
+    "working": "Procesando…",
+    "exportError": "No se ha podido generar la copia. Comprueba los datos locales y vuelve a intentarlo.",
+    "invalid": "La copia no es válida o no es compatible. No se han modificado los datos locales.",
+    "restoreError": "No se ha podido restaurar la copia. No se han modificado los datos locales.",
+    "restored": "Copia restaurada. Los datos locales se han reemplazado."
   }
 }

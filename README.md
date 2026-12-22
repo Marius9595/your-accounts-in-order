@@ -6,6 +6,6 @@ A local-first PWA for monthly zero-based budgeting, with Spanish and English sup
 
 ## Estado actual / Current status
 
-El panel permite gestionar presupuestos, cuentas, ingresos, compromisos y gastos. El asistente de cierre guarda el mes y abre el siguiente de forma atómica; las copias de seguridad aún están pendientes, por lo que la aplicación no está lista para uso financiero real.
+El panel permite gestionar presupuestos, cuentas, ingresos, compromisos y gastos. El cierre es atómico. Desde Ajustes se pueden exportar y restaurar copias JSON de los datos financieros; se recomienda guardarlas fuera del dispositivo, ya que contienen datos sin cifrar. El idioma y tema del navegador no forman parte de la copia. La exportación CSV y otras verificaciones del hito 4 siguen pendientes; la aplicación aún no está lista para uso financiero real.
 
-The app manages budgets, accounts, income, commitments and expenses. The closing wizard atomically saves the month and opens the next; backups are still pending, so the app is not ready for real financial use.
+The app manages budgets, accounts, income, commitments and expenses. Closing is atomic. Settings can export and restore JSON backups of financial data; store them safely outside the device because they are unencrypted. Browser language and theme are not part of the backup. CSV export and further milestone 4 checks are still pending, so the app is not yet ready for real financial use.

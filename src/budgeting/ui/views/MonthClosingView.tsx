@@ -55,6 +55,7 @@ function ClosingSummary({ preview, busy, error, onConfirm, onReload }: {
         <p className={styles.warning} role="alert">{t('monthClosing.pending', { amount: formatMoney(preview.pendingPayments.cents, locale) })}</p>
       )}
       <p className={styles.warning}>{t('monthClosing.backupWarning')}</p>
+      <Link to={localizedPath(locale, 'settings')}>{t('monthClosing.backupLink')}</Link>
       <label className={styles.acknowledgement}>
         <input type="checkbox" checked={acknowledged} disabled={busy || error !== null} onChange={(event) => setAcknowledged(event.currentTarget.checked)} />
         {t('monthClosing.acknowledge')}
