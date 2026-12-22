@@ -26,6 +26,23 @@ describe('Money', () => {
 
     expect(createMoney).toThrow(RangeError)
   })
+
+  it('parses decimal amounts without floating point arithmetic', () => {
+    const text = '1242,46'
+
+    const amount = Money.fromDecimal(text)
+
+    expect(amount.cents).toBe(124246)
+    expect(amount.toDecimal()).toBe('1242.46')
+  })
+
+  it('rejects extra precision and amounts outside the safe integer range', () => {
+    const excessivePrecision = () => Money.fromDecimal('0.001')
+    const excessiveAmount = () => Money.fromDecimal('90071992547409.92')
+
+    expect(excessivePrecision).toThrow(RangeError)
+    expect(excessiveAmount).toThrow(RangeError)
+  })
 })
 
 describe('FiscalMonth', () => {

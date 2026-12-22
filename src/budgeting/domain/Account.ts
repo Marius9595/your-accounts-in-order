@@ -16,6 +16,7 @@ export class Account {
   static capped(id: string, name: string, limit: Money, status: AccountStatus = 'ACTIVE'): Account {
     if (!id.trim()) throw new RangeError('Account id is required')
     if (!name.trim()) throw new RangeError('Account name is required')
+    if (limit.isNegative()) throw new RangeError('Account limit must not be negative')
     return new Account(id, name, { kind: 'CAPPED', limit }, status)
   }
 
@@ -46,6 +47,7 @@ export class Account {
 
   withLimit(limit: Money): Account {
     if (this.allocation.kind !== 'CAPPED') throw new Error('Only capped accounts have a limit')
+    if (limit.isNegative()) throw new RangeError('Account limit must not be negative')
     return new Account(this.id, this.name, { kind: 'CAPPED', limit }, this.status)
   }
 }

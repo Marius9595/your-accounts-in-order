@@ -19,6 +19,7 @@
 .accounts { list-style: none; padding: 0; margin: var(--space-3) 0 0; }
 .account { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
 .negative, .warning { color: var(--danger); }
+.manageLink { display: inline-block; padding: var(--space-2) 0; color: var(--ink); }
 .startButton {
   justify-self: start;
   min-height: 44px;

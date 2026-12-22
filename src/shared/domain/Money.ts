@@ -15,6 +15,22 @@ export class Money {
     return new Money(Math.round((euros + Number.EPSILON) * 100))
   }
 
+  static fromDecimal(text: string): Money {
+    const match = /^([+-]?)(\d+)(?:[.,](\d{1,2}))?$/.exec(text.trim())
+    if (!match) throw new RangeError('Invalid decimal money amount')
+    const magnitude = BigInt(match[2]) * 100n + BigInt((match[3] ?? '').padEnd(2, '0'))
+    const cents = match[1] === '-' ? -magnitude : magnitude
+    const value = Number(cents)
+    if (!Number.isSafeInteger(value)) throw new RangeError('Money cents must be a safe integer')
+    return Money.fromCents(value)
+  }
+
+  toDecimal(): string {
+    const value = BigInt(this.cents)
+    const magnitude = value < 0n ? -value : value
+    return `${value < 0n ? '-' : ''}${magnitude / 100n}.${String(magnitude % 100n).padStart(2, '0')}`
+  }
+
   add(other: Money): Money {
     return Money.fromCents(this.cents + other.cents)
   }

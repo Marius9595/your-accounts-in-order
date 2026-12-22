@@ -16,9 +16,29 @@
     "bankBalance": "Expected bank balance",
     "bankExplanation": "Includes the configured bank buffer.",
     "overAllocated": "Allocations exceed the initial available amount.",
-    "accounts": "Budget accounts"
+    "accounts": "Budget accounts",
+    "manageAccounts": "Manage accounts"
   },
   "commitments": { "title": "Fixed commitments" },
-  "accountsCatalog": { "title": "Manage accounts" },
+  "accountsCatalog": {
+    "title": "Manage accounts",
+    "back": "Back to accounts",
+    "loading": "Loading accounts…",
+    "loadError": "Could not load accounts. Reload the page to try again.",
+    "invalid": "Check the name and limit: use a non-negative amount with up to two decimal places.",
+    "saveError": "Could not save your changes. Reload the page and try again.",
+    "noBudget": "First create a budget from the accounts dashboard.",
+    "newAccount": "New account",
+    "name": "Name",
+    "limit": "Monthly limit (€)",
+    "create": "Create account",
+    "list": "Account catalog",
+    "residual": "Residual account",
+    "active": "Active",
+    "archived": "Archived",
+    "save": "Save",
+    "archive": "Archive",
+    "reactivate": "Reactivate"
+  },
   "monthClosing": { "title": "Month closing" }
 }

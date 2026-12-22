@@ -5,6 +5,10 @@ import type { OpenBudget } from '../domain/OpenBudget'
 export class GetCurrentBudget {
   constructor(private readonly budgets: BudgetRepository) {}
 
+  current(): Promise<OpenBudget | null> {
+    return this.budgets.getCurrent()
+  }
+
   execute(period: FiscalMonth): Promise<OpenBudget | null> {
     return this.budgets.getOpen(period)
   }

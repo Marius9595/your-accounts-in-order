@@ -2,8 +2,10 @@ import { createContext, useContext, useMemo, type PropsWithChildren } from 'reac
 import { financeDb } from '../shared/infrastructure/persistence/FinanceDb'
 import { SystemClock } from '../shared/infrastructure/system/SystemClock'
 import { CryptoIdGenerator } from '../shared/infrastructure/system/CryptoIdGenerator'
+import type { IdGenerator } from '../shared/domain/IdGenerator'
 import { DexieBudgetRepository } from '../budgeting/infrastructure/DexieBudgetRepository'
 import { DexieAccountRepository } from '../budgeting/infrastructure/DexieAccountRepository'
+import { DexieAccountBudgetRepository } from '../budgeting/infrastructure/DexieAccountBudgetRepository'
 import { DexieExpenseRepository } from '../expenses/infrastructure/DexieExpenseRepository'
 import { DexieBankBufferRepository } from '../budgeting/infrastructure/DexieBankBufferRepository'
 import { GetCurrentBudget } from '../budgeting/application/GetCurrentBudget'
@@ -19,6 +21,7 @@ import { DeleteExpense } from '../expenses/application/DeleteExpense'
 import { SearchExpenses } from '../expenses/application/SearchExpenses'
 
 interface Services {
+  idGenerator: IdGenerator
   getCurrentBudget: GetCurrentBudget
   getDashboard: GetDashboard
   initializeBudget: InitializeBudget
@@ -44,10 +47,11 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
     const idGenerator = new CryptoIdGenerator()
 
     return {
+      idGenerator,
       getCurrentBudget: new GetCurrentBudget(budgets),
       getDashboard: new GetDashboard(budgets, expenses, bankBuffer),
       initializeBudget: new InitializeBudget(budgets, clock, idGenerator),
-      manageAccounts: new ManageAccounts(accounts),
+      manageAccounts: new ManageAccounts(accounts, new DexieAccountBudgetRepository(financeDb)),
       manageObligations: new ManageObligations(budgets),
       manageIncomes: new ManageIncomes(budgets),
       closeMonth: new CloseMonth(budgets, expenses, clock),

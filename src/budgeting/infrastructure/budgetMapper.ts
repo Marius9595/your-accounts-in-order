@@ -43,7 +43,7 @@ function obligationFromRecord(record: ObligationRecord): FixedObligation {
   )
 }
 
-function accountToRecord(account: Account): AccountRecord {
+export function accountToRecord(account: Account): AccountRecord {
   return {
     id: account.id,
     name: account.name,
@@ -54,7 +54,7 @@ function accountToRecord(account: Account): AccountRecord {
   }
 }
 
-function accountFromRecord(record: AccountRecord): Account {
+export function accountFromRecord(record: AccountRecord): Account {
   if (record.allocation.kind === 'RESIDUAL') {
     return Account.residual(record.id, record.name)
   }

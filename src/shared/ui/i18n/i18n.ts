@@ -28,9 +28,29 @@ declare module 'i18next' {
           bankExplanation: string
           overAllocated: string
           accounts: string
+          manageAccounts: string
         }
         commitments: { title: string }
-        accountsCatalog: { title: string }
+        accountsCatalog: {
+          title: string
+          back: string
+          loading: string
+          loadError: string
+          invalid: string
+          saveError: string
+          noBudget: string
+          newAccount: string
+          name: string
+          limit: string
+          create: string
+          list: string
+          residual: string
+          active: string
+          archived: string
+          save: string
+          archive: string
+          reactivate: string
+        }
         monthClosing: { title: string }
       }
       expenses: { title: string; empty: string }

@@ -30,4 +30,15 @@ describe('Account', () => {
     expect(createInvalidAccount).toThrow(RangeError)
     expect(renameWithoutName).toThrow(RangeError)
   })
+
+  it('rejects negative limits on creation and updates', () => {
+    const account = Account.capped('food', 'Food', Money.fromCents(0))
+    const negative = Money.fromCents(-1)
+
+    const createNegative = () => Account.capped('other', 'Other', negative)
+    const updateNegative = () => account.withLimit(negative)
+
+    expect(createNegative).toThrow(RangeError)
+    expect(updateNegative).toThrow(RangeError)
+  })
 })

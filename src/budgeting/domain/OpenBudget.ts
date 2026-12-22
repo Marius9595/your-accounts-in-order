@@ -76,6 +76,17 @@ export class OpenBudget {
     return this.residualAllocation().isNegative()
   }
 
+  withAccount(account: Account, isNew: boolean): OpenBudget {
+    const matches = this.accounts.filter((current) => current.id === account.id)
+    if (matches.length > 1 || (isNew && matches.length !== 0)) {
+      throw new Error('Duplicate account identifier')
+    }
+    const accounts = matches.length === 0
+      ? [...this.accounts, account]
+      : this.accounts.map((current) => current.id === account.id ? account : current)
+    return OpenBudget.create(this.period, this.incomes, this.obligations, accounts)
+  }
+
   accountBalance(accountId: string, transactions: readonly BudgetTransaction[]): Money {
     const account = this.accounts.find((candidate) => candidate.id === accountId)
     if (!account) throw new RangeError(`Unknown account: ${accountId}`)

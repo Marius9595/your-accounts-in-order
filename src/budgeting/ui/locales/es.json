@@ -16,9 +16,29 @@
     "bankBalance": "Saldo esperado en banco",
     "bankExplanation": "Incluye el colchón bancario configurado.",
     "overAllocated": "La asignación supera el disponible inicial.",
-    "accounts": "Cuentas presupuestarias"
+    "accounts": "Cuentas presupuestarias",
+    "manageAccounts": "Gestionar cuentas"
   },
   "commitments": { "title": "Compromisos fijos" },
-  "accountsCatalog": { "title": "Gestionar cuentas" },
+  "accountsCatalog": {
+    "title": "Gestionar cuentas",
+    "back": "Volver a cuentas",
+    "loading": "Cargando cuentas…",
+    "loadError": "No se han podido cargar las cuentas. Recarga la página para volver a intentarlo.",
+    "invalid": "Comprueba el nombre y el límite: usa un importe no negativo con hasta dos decimales.",
+    "saveError": "No se han podido guardar los cambios. Recarga la página y vuelve a intentarlo.",
+    "noBudget": "Crea primero un presupuesto desde el panel de cuentas.",
+    "newAccount": "Nueva cuenta",
+    "name": "Nombre",
+    "limit": "Límite mensual (€)",
+    "create": "Crear cuenta",
+    "list": "Catálogo de cuentas",
+    "residual": "Cuenta residual",
+    "active": "Activa",
+    "archived": "Archivada",
+    "save": "Guardar",
+    "archive": "Archivar",
+    "reactivate": "Reactivar"
+  },
   "monthClosing": { "title": "Cierre del mes" }
 }

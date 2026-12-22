@@ -1,51 +1,45 @@
 import type { Money } from '../../shared/domain/Money'
 import { Account } from '../domain/Account'
 import type { AccountRepository } from '../domain/AccountRepository'
+import type { AccountBudgetRepository } from './AccountBudgetRepository'
 
 export class ManageAccounts {
-  constructor(private readonly accounts: AccountRepository) {}
+  constructor(
+    private readonly accounts: AccountRepository,
+    private readonly accountBudget: AccountBudgetRepository,
+  ) {}
 
   async createCapped(id: string, name: string, limit: Money): Promise<Account> {
     const account = Account.capped(id, name, limit)
-    await this.accounts.save(account)
+    await this.accountBudget.create(account)
     return account
   }
 
   async rename(id: string, name: string): Promise<Account> {
-    const account = await this.requireAccount(id)
-    const renamed = account.rename(name)
-    await this.accounts.save(renamed)
-    return renamed
+    return this.accountBudget.change(id, (account) => account.rename(name))
   }
 
   async updateLimit(id: string, limit: Money): Promise<Account> {
-    const account = await this.requireAccount(id)
-    const updated = account.withLimit(limit)
-    await this.accounts.save(updated)
-    return updated
+    return this.accountBudget.change(id, (account) => account.withLimit(limit))
+  }
+
+  async edit(id: string, name: string, limit?: Money): Promise<Account> {
+    return this.accountBudget.change(id, (account) => {
+      const renamed = account.rename(name)
+      return limit === undefined ? renamed : renamed.withLimit(limit)
+    })
   }
 
   async archive(id: string): Promise<Account> {
-    const account = await this.requireAccount(id)
-    const archived = account.archive()
-    await this.accounts.save(archived)
-    return archived
+    return this.accountBudget.change(id, (account) => account.archive())
   }
 
   async reactivate(id: string): Promise<Account> {
-    const account = await this.requireAccount(id)
-    const reactivated = account.reactivate()
-    await this.accounts.save(reactivated)
-    return reactivated
+    return this.accountBudget.change(id, (account) => account.reactivate())
   }
 
   list(): Promise<Account[]> {
     return this.accounts.list()
   }
 
-  private async requireAccount(id: string): Promise<Account> {
-    const account = await this.accounts.get(id)
-    if (!account) throw new RangeError(`Unknown account: ${id}`)
-    return account
-  }
 }

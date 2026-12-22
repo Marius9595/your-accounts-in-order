@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import type { Dashboard } from '../../application/GetDashboard'
 import { formatMoney, formatMonth } from '../../../shared/ui/i18n/formatters'
 import { useCurrentLocale } from '../../../shared/ui/routing/useLocalizedNav'
+import { localizedPath } from '../../../shared/ui/routing/routes'
 import styles from './DashboardView.module.css'
 
 type DashboardState =
@@ -71,6 +73,7 @@ export function DashboardView({ state, initializing, initializationFailed, onIni
       {dashboard.overAllocated && <p className={styles.warning} role="alert">{t('dashboard.overAllocated')}</p>}
       <section aria-labelledby="accounts-title">
         <h2 id="accounts-title">{t('dashboard.accounts')}</h2>
+        <Link className={styles.manageLink} to={localizedPath(locale, 'accountsCatalog')}>{t('dashboard.manageAccounts')}</Link>
         <ul className={styles.accounts}>
           {dashboard.accounts.map((account) => (
             <li className={styles.account} key={account.id}>
