@@ -30,6 +30,10 @@ Se ha comprobado en un navegador de escritorio aislado el cierre con datos ficti
 
 Closing with fictional data and complete JSON recovery after deleting the test database have been verified in an isolated desktop browser. This does not replace the remaining checks on real devices.
 
+El motor V2 incluye un primer calibrador de cuentas, aún sin interfaz. Compara la asignación del mes abierto con el gasto medio de los últimos 3, 6 o 12 meses naturales cerrados. Usa solo meses disponibles donde la cuenta figura activa en el snapshot, incluyendo los meses sin gasto; indica cuántos se utilizaron y redondea la media al céntimo. El snapshot solo refleja el estado de la cuenta al cierre.
+
+The V2 engine includes an initial account calibrator, not yet exposed in the UI. It compares the open month's allocation against average spending over the last 3, 6 or 12 closed calendar months. Only available months where the account is active in the snapshot are counted, including months with no spending; the result includes the number used and rounds the average to the nearest cent. The snapshot only records the account's status at closing.
+
 En Ajustes se muestra si el navegador concedió almacenamiento persistente y se puede reintentar la solicitud. Esto no sustituye las copias de seguridad: no protege del borrado manual ni de la pérdida del dispositivo.
 
 Settings shows whether the browser granted persistent storage and allows retrying the request. This is not a substitute for backups: it does not protect against manual deletion or device loss.

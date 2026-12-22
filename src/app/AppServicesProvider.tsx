@@ -26,6 +26,7 @@ import { UpdateExpense } from '../expenses/application/UpdateExpense'
 import { DeleteExpense } from '../expenses/application/DeleteExpense'
 import { SearchExpenses } from '../expenses/application/SearchExpenses'
 import { GetExpenseLedger } from '../expenses/application/GetExpenseLedger'
+import { GetAccountCalibration } from '../analytics/application/GetAccountCalibration'
 import { validateBackup } from './validateBackup'
 import { FinanceCsvExporter } from './FinanceCsvExporter'
 
@@ -45,6 +46,7 @@ interface Services {
   deleteExpense: DeleteExpense
   searchExpenses: SearchExpenses
   getExpenseLedger: GetExpenseLedger
+  getAccountCalibration: GetAccountCalibration
   backup: JsonBackupService
   csv: FinanceCsvExporter
 }
@@ -80,6 +82,7 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
       deleteExpense: new DeleteExpense(expenseEntries),
       searchExpenses: new SearchExpenses(expenses),
       getExpenseLedger: new GetExpenseLedger(budgets, accounts, expenses),
+      getAccountCalibration: new GetAccountCalibration(budgets, expenses),
       backup: new JsonBackupService(backupStore, validateBackup),
       csv: new FinanceCsvExporter(backupStore),
     }
