@@ -10,7 +10,20 @@ declare module 'i18next' {
     resources: {
       common: typeof commonEs
       budgeting: {
-        dashboard: { title: string; empty: string }
+        dashboard: {
+          title: string
+          empty: string
+          loading: string
+          error: string
+          available: string
+          income: string
+          paid: string
+          pending: string
+          bankBalance: string
+          bankExplanation: string
+          overAllocated: string
+          accounts: string
+        }
         commitments: { title: string }
         accountsCatalog: { title: string }
         monthClosing: { title: string }

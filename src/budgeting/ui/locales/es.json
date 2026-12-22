@@ -1,7 +1,17 @@
 {
   "dashboard": {
     "title": "Cuentas",
-    "empty": "Todavía no hay cuentas presupuestarias."
+    "empty": "Todavía no hay un presupuesto abierto.",
+    "loading": "Cargando presupuesto…",
+    "error": "No se ha podido cargar el presupuesto. Comprueba los datos locales y vuelve a intentarlo.",
+    "available": "Disponible actual",
+    "income": "Ingresos",
+    "paid": "Fijos pagados",
+    "pending": "Fijos pendientes",
+    "bankBalance": "Saldo esperado en banco",
+    "bankExplanation": "Incluye el colchón bancario configurado.",
+    "overAllocated": "La asignación supera el disponible inicial.",
+    "accounts": "Cuentas presupuestarias"
   },
   "commitments": { "title": "Compromisos fijos" },
   "accountsCatalog": { "title": "Gestionar cuentas" },

@@ -3,7 +3,7 @@ import i18n, { type Locale } from '../shared/ui/i18n/i18n'
 import { localizedPath, routeSlugs } from '../shared/ui/routing/routes'
 import { AppShell } from '../shared/ui/shell/AppShell'
 import { SettingsView } from '../shared/ui/shell/SettingsView'
-import { DashboardView } from '../budgeting/ui/views/DashboardView'
+import { DashboardPage } from './DashboardPage'
 import { CommitmentsView } from '../budgeting/ui/views/CommitmentsView'
 import { AccountsCatalogView } from '../budgeting/ui/views/AccountsCatalogView'
 import { MonthClosingView } from '../budgeting/ui/views/MonthClosingView'
@@ -26,8 +26,8 @@ export const router = createBrowserRouter([
     path: '/:lang',
     element: <LanguageLayout />,
     children: [
-      { path: routeSlugs.dashboard.es, element: <DashboardView /> },
-      { path: routeSlugs.dashboard.en, element: <DashboardView /> },
+      { path: routeSlugs.dashboard.es, element: <DashboardPage /> },
+      { path: routeSlugs.dashboard.en, element: <DashboardPage /> },
       { path: routeSlugs.commitments.es, element: <CommitmentsView /> },
       { path: routeSlugs.commitments.en, element: <CommitmentsView /> },
       { path: routeSlugs.accountsCatalog.es, element: <AccountsCatalogView /> },

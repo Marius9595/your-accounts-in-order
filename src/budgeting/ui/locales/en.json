@@ -1,7 +1,17 @@
 {
   "dashboard": {
     "title": "Accounts",
-    "empty": "No budget accounts yet."
+    "empty": "There is no open budget yet.",
+    "loading": "Loading budget…",
+    "error": "Could not load the budget. Check the local data and try again.",
+    "available": "Available now",
+    "income": "Income",
+    "paid": "Fixed paid",
+    "pending": "Fixed pending",
+    "bankBalance": "Expected bank balance",
+    "bankExplanation": "Includes the configured bank buffer.",
+    "overAllocated": "Allocations exceed the initial available amount.",
+    "accounts": "Budget accounts"
   },
   "commitments": { "title": "Fixed commitments" },
   "accountsCatalog": { "title": "Manage accounts" },

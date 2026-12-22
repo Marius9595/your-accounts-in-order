@@ -8,6 +8,12 @@ import { budgetToRecord, closedBudgetFromRecord, openBudgetFromRecord } from './
 export class DexieBudgetRepository implements BudgetRepository {
   constructor(private readonly db: FinanceDb) {}
 
+  async getCurrent(): Promise<OpenBudget | null> {
+    const records = await this.db.budgets.where('state').equals('OPEN').toArray()
+    if (records.length > 1) throw new Error('Multiple open budgets')
+    return records.length === 0 ? null : openBudgetFromRecord(records[0])
+  }
+
   async getOpen(month: FiscalMonth): Promise<OpenBudget | null> {
     const record = await this.db.budgets.get(month.toKey())
     return record?.state === 'OPEN' ? openBudgetFromRecord(record) : null

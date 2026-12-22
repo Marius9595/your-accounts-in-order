@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { NavLink, Outlet, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { localizedPath } from '../routing/routes'
@@ -5,9 +6,14 @@ import type { Locale } from '../i18n/i18n'
 import styles from './AppShell.module.css'
 
 export function AppShell() {
-  const { t } = useTranslation('common')
+  const { t, i18n } = useTranslation('common')
   const { lang } = useParams<{ lang: string }>()
   const locale: Locale = lang === 'en' ? 'en' : 'es'
+
+  useEffect(() => {
+    document.documentElement.lang = locale
+    void i18n.changeLanguage(locale)
+  }, [i18n, locale])
 
   const links = [
     ['dashboard', 'nav.dashboard'],

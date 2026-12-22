@@ -1,11 +1,65 @@
 import { useTranslation } from 'react-i18next'
+import type { Dashboard } from '../../application/GetDashboard'
+import { formatMoney, formatMonth } from '../../../shared/ui/i18n/formatters'
+import { useCurrentLocale } from '../../../shared/ui/routing/useLocalizedNav'
+import styles from './DashboardView.module.css'
 
-export function DashboardView() {
+type DashboardState =
+  | { status: 'loading' }
+  | { status: 'error' }
+  | { status: 'ready'; dashboard: Dashboard | null }
+
+export function DashboardView({ state }: { state: DashboardState }) {
   const { t } = useTranslation('budgeting')
+  const locale = useCurrentLocale()
+
+  if (state.status === 'loading') {
+    return <p role="status">{t('dashboard.loading')}</p>
+  }
+  if (state.status === 'error') {
+    return <p role="alert">{t('dashboard.error')}</p>
+  }
+  if (!state.dashboard) {
+    return <section><h1>{t('dashboard.title')}</h1><p>{t('dashboard.empty')}</p></section>
+  }
+
+  const { dashboard } = state
+  const money = (cents: number) => formatMoney(cents, locale)
+
   return (
-    <section>
-      <h1>{t('dashboard.title')}</h1>
-      <p>{t('dashboard.empty')}</p>
+    <section className={styles.dashboard}>
+      <header>
+        <p className={styles.eyebrow}>{formatMonth(dashboard.period.year, dashboard.period.month, locale)}</p>
+        <h1>{t('dashboard.title')}</h1>
+      </header>
+      <div className={styles.hero}>
+        <span>{t('dashboard.available')}</span>
+        <strong>{money(dashboard.available.cents)}</strong>
+      </div>
+      <dl className={styles.metrics}>
+        <div><dt>{t('dashboard.income')}</dt><dd>{money(dashboard.income.cents)}</dd></div>
+        <div><dt>{t('dashboard.paid')}</dt><dd>{money(dashboard.paid.cents)}</dd></div>
+        <div><dt>{t('dashboard.pending')}</dt><dd>{money(dashboard.pending.cents)}</dd></div>
+      </dl>
+      <section className={styles.card} aria-labelledby="bank-balance-title">
+        <h2 id="bank-balance-title">{t('dashboard.bankBalance')}</h2>
+        <strong>{money(dashboard.bankBalance.cents)}</strong>
+        <p>{t('dashboard.bankExplanation')}</p>
+      </section>
+      {dashboard.overAllocated && <p className={styles.warning} role="alert">{t('dashboard.overAllocated')}</p>}
+      <section aria-labelledby="accounts-title">
+        <h2 id="accounts-title">{t('dashboard.accounts')}</h2>
+        <ul className={styles.accounts}>
+          {dashboard.accounts.map((account) => (
+            <li className={styles.account} key={account.id}>
+              <span>{account.name}</span>
+              <strong className={account.balance.isNegative() ? styles.negative : undefined}>
+                {money(account.balance.cents)}
+              </strong>
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   )
 }

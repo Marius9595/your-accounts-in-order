@@ -50,6 +50,26 @@ describe.each(implementations)('BudgetRepository ($name)', ({ create }) => {
     expect(closed).toBeNull()
   })
 
+  it('finds the open budget even when it is not the current calendar month', async () => {
+    const budget = createBudget(FiscalMonth.of(2024, 6))
+    await repository.saveOpen(budget)
+
+    const current = await repository.getCurrent()
+
+    expect(current).toEqual(budget)
+  })
+
+  it('rejects ambiguous data when more than one budget is open', async () => {
+    const first = createBudget(FiscalMonth.of(2026, 12))
+    const second = createBudget(first.period.next())
+    await repository.saveOpen(first)
+    await repository.saveOpen(second)
+
+    const getCurrent = repository.getCurrent()
+
+    await expect(getCurrent).rejects.toThrow('Multiple open budgets')
+  })
+
   it('stores an open budget with its financial details', async () => {
     const budget = createBudget(FiscalMonth.of(2026, 12))
 

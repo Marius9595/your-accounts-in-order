@@ -7,6 +7,12 @@ import { budgetToRecord, closedBudgetFromRecord, openBudgetFromRecord } from './
 export class InMemoryBudgetRepository implements BudgetRepository {
   private readonly budgets = new Map<string, import('../../shared/infrastructure/persistence/records').BudgetRecord>()
 
+  async getCurrent(): Promise<OpenBudget | null> {
+    const records = [...this.budgets.values()].filter((record) => record.state === 'OPEN')
+    if (records.length > 1) throw new Error('Multiple open budgets')
+    return records.length === 0 ? null : openBudgetFromRecord(records[0])
+  }
+
   async getOpen(month: FiscalMonth): Promise<OpenBudget | null> {
     const record = this.budgets.get(month.toKey())
     return record?.state === 'OPEN' ? openBudgetFromRecord(record) : null
