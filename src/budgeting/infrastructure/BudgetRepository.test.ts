@@ -80,6 +80,52 @@ describe.each(implementations)('BudgetRepository ($name)', ({ create }) => {
     expect(await repository.getClosed(budget.period)).toBeNull()
   })
 
+  it('applies concurrent open-budget changes without losing either update', async () => {
+    const budget = createBudget(FiscalMonth.of(2026, 12))
+    await repository.saveOpen(budget)
+    const addIncome = (id: string) => repository.changeOpen(budget.period, (current) =>
+      OpenBudget.create(current.period, [...current.incomes, Income.create(id, id, Money.fromCents(100))], current.obligations, current.accounts),
+    )
+
+    await Promise.all([addIncome('first'), addIncome('second')])
+    const stored = await repository.getOpen(budget.period)
+
+    expect(stored?.incomes.map((income) => income.id)).toEqual(expect.arrayContaining(['salary', 'first', 'second']))
+    expect(stored?.incomes).toHaveLength(3)
+  })
+
+  it('rejects changes to closed budgets and preserves their snapshots', async () => {
+    const budget = createBudget(FiscalMonth.of(2026, 12))
+    const closed = budget.close([], new Date('2026-12-31T12:00:00Z')).budget
+    await repository.saveClosed(closed)
+
+    const change = repository.changeOpen(budget.period, () => budget)
+
+    await expect(change).rejects.toThrow(RangeError)
+    expect(await repository.getClosed(budget.period)).toEqual(closed)
+  })
+
+  it('rejects moving an open budget to a different period', async () => {
+    const budget = createBudget(FiscalMonth.of(2026, 12))
+    await repository.saveOpen(budget)
+
+    const change = repository.changeOpen(budget.period, (current) => current.openNextMonth(current.period.next()))
+
+    await expect(change).rejects.toThrow(RangeError)
+    expect(await repository.getOpen(budget.period)).toEqual(budget)
+    expect(await repository.getOpen(budget.period.next())).toBeNull()
+  })
+
+  it('preserves the open budget when a change is rejected', async () => {
+    const budget = createBudget(FiscalMonth.of(2026, 12))
+    await repository.saveOpen(budget)
+
+    const change = repository.changeOpen(budget.period, () => { throw new RangeError('Invalid change') })
+
+    await expect(change).rejects.toThrow('Invalid change')
+    expect(await repository.getOpen(budget.period)).toEqual(budget)
+  })
+
   it('stores and lists only closed budgets', async () => {
     const budget = createBudget(FiscalMonth.of(2026, 12))
     const closed = budget.close([], new Date('2026-12-31T12:00:00Z')).budget

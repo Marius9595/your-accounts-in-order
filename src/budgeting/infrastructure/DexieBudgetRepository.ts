@@ -35,6 +35,17 @@ export class DexieBudgetRepository implements BudgetRepository {
     return record?.state === 'CLOSED' ? closedBudgetFromRecord(record) : null
   }
 
+  async changeOpen(month: FiscalMonth, change: (budget: OpenBudget) => OpenBudget): Promise<OpenBudget> {
+    return this.db.transaction('rw', this.db.budgets, async () => {
+      const record = await this.db.budgets.get(month.toKey())
+      if (!record || record.state !== 'OPEN') throw new RangeError(`No open budget for ${month.toKey()}`)
+      const updated = change(openBudgetFromRecord(record))
+      if (!updated.period.equals(month)) throw new RangeError('Budget period cannot change')
+      await this.db.budgets.put(budgetToRecord(updated))
+      return updated
+    })
+  }
+
   async saveOpen(budget: OpenBudget): Promise<void> {
     await this.db.budgets.put(budgetToRecord(budget))
   }

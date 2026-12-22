@@ -30,7 +30,28 @@ declare module 'i18next' {
           accounts: string
           manageAccounts: string
         }
-        commitments: { title: string }
+        commitments: {
+          title: string
+          loading: string
+          loadError: string
+          invalid: string
+          saveError: string
+          noBudget: string
+          goToDashboard: string
+          incomes: string
+          totalIncome: string
+          noIncomes: string
+          newIncome: string
+          name: string
+          amount: string
+          create: string
+          save: string
+          remove: string
+          confirmRemove: string
+          confirm: string
+          cancel: string
+          obligationsComingSoon: string
+        }
         accountsCatalog: {
           title: string
           back: string

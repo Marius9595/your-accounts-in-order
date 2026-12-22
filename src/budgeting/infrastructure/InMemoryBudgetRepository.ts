@@ -49,6 +49,15 @@ export class InMemoryBudgetRepository implements BudgetRepository {
     return record?.state === 'CLOSED' ? closedBudgetFromRecord(record) : null
   }
 
+  async changeOpen(month: FiscalMonth, change: (budget: OpenBudget) => OpenBudget): Promise<OpenBudget> {
+    const record = this.budgets.get(month.toKey())
+    if (!record || record.state !== 'OPEN') throw new RangeError(`No open budget for ${month.toKey()}`)
+    const updated = change(openBudgetFromRecord(record))
+    if (!updated.period.equals(month)) throw new RangeError('Budget period cannot change')
+    this.budgets.set(month.toKey(), budgetToRecord(updated))
+    return updated
+  }
+
   async saveOpen(budget: OpenBudget): Promise<void> {
     this.budgets.set(budget.period.toKey(), budgetToRecord(budget))
   }

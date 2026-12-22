@@ -7,6 +7,7 @@ export interface BudgetRepository {
   getCurrent(): Promise<OpenBudget | null>
   getOpen(month: FiscalMonth): Promise<OpenBudget | null>
   getClosed(month: FiscalMonth): Promise<ClosedBudget | null>
+  changeOpen(month: FiscalMonth, change: (budget: OpenBudget) => OpenBudget): Promise<OpenBudget>
   saveOpen(budget: OpenBudget): Promise<void>
   saveClosed(budget: ClosedBudget): Promise<void>
   listClosed(): Promise<ClosedBudget[]>

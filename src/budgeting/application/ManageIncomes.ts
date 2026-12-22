@@ -7,22 +7,30 @@ import { OpenBudget } from '../domain/OpenBudget'
 export class ManageIncomes {
   constructor(private readonly budgets: BudgetRepository) {}
 
-  async add(period: FiscalMonth, id: string, name: string, amount: Money): Promise<OpenBudget> {
-    const budget = await this.requireOpen(period)
+  add(period: FiscalMonth, id: string, name: string, amount: Money): Promise<OpenBudget> {
     const income = Income.create(id, name, amount)
-    const updated = OpenBudget.create(
-      budget.period,
-      [...budget.incomes, income],
-      budget.obligations,
-      budget.accounts,
-    )
-    await this.budgets.saveOpen(updated)
-    return updated
+    return this.budgets.changeOpen(period, (budget) => {
+      if (budget.incomes.some((current) => current.id === id)) throw new RangeError('Duplicate income identifier')
+      return this.withIncomes(budget, [...budget.incomes, income])
+    })
   }
 
-  private async requireOpen(period: FiscalMonth) {
-    const budget = await this.budgets.getOpen(period)
-    if (!budget) throw new RangeError(`No open budget for ${period.toKey()}`)
-    return budget
+  edit(period: FiscalMonth, id: string, name: string, amount: Money): Promise<OpenBudget> {
+    const income = Income.create(id, name, amount)
+    return this.budgets.changeOpen(period, (budget) => {
+      if (!budget.incomes.some((current) => current.id === id)) throw new RangeError(`Unknown income: ${id}`)
+      return this.withIncomes(budget, budget.incomes.map((current) => current.id === id ? income : current))
+    })
+  }
+
+  remove(period: FiscalMonth, id: string): Promise<OpenBudget> {
+    return this.budgets.changeOpen(period, (budget) => {
+      if (!budget.incomes.some((current) => current.id === id)) throw new RangeError(`Unknown income: ${id}`)
+      return this.withIncomes(budget, budget.incomes.filter((current) => current.id !== id))
+    })
+  }
+
+  private withIncomes(budget: OpenBudget, incomes: readonly Income[]): OpenBudget {
+    return OpenBudget.create(budget.period, incomes, budget.obligations, budget.accounts)
   }
 }

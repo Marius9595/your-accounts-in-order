@@ -4,7 +4,7 @@ import { localizedPath, routeSlugs } from '../shared/ui/routing/routes'
 import { AppShell } from '../shared/ui/shell/AppShell'
 import { SettingsView } from '../shared/ui/shell/SettingsView'
 import { DashboardPage } from './DashboardPage'
-import { CommitmentsView } from '../budgeting/ui/views/CommitmentsView'
+import { CommitmentsPage } from './CommitmentsPage'
 import { AccountsCatalogPage } from './AccountsCatalogPage'
 import { MonthClosingView } from '../budgeting/ui/views/MonthClosingView'
 import { ExpensesLedgerView } from '../expenses/ui/views/ExpensesLedgerView'
@@ -28,8 +28,8 @@ export const router = createBrowserRouter([
     children: [
       { path: routeSlugs.dashboard.es, element: <DashboardPage /> },
       { path: routeSlugs.dashboard.en, element: <DashboardPage /> },
-      { path: routeSlugs.commitments.es, element: <CommitmentsView /> },
-      { path: routeSlugs.commitments.en, element: <CommitmentsView /> },
+      { path: routeSlugs.commitments.es, element: <CommitmentsPage /> },
+      { path: routeSlugs.commitments.en, element: <CommitmentsPage /> },
       { path: routeSlugs.accountsCatalog.es, element: <AccountsCatalogPage /> },
       { path: routeSlugs.accountsCatalog.en, element: <AccountsCatalogPage /> },
       { path: routeSlugs.monthClosing.es, element: <MonthClosingView /> },

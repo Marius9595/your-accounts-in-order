@@ -1,6 +1,106 @@
+import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
+import type { OpenBudget } from '../../domain/OpenBudget'
+import { formatMoney, formatMonth } from '../../../shared/ui/i18n/formatters'
+import { localizedPath } from '../../../shared/ui/routing/routes'
+import { useCurrentLocale } from '../../../shared/ui/routing/useLocalizedNav'
+import styles from './AccountsCatalogView.module.css'
 
-export function CommitmentsView() {
+type State =
+  | { status: 'loading' }
+  | { status: 'error' }
+  | { status: 'ready'; budget: OpenBudget | null }
+
+interface Props {
+  state: State
+  busy: boolean
+  actionError: 'invalid' | 'failed' | null
+  onCreate(name: string, amount: string): Promise<boolean>
+  onEdit(id: string, name: string, amount: string): Promise<boolean>
+  onRemove(id: string): Promise<boolean>
+}
+
+function values(form: HTMLFormElement): { name: string; amount: string } {
+  const data = new FormData(form)
+  const name = data.get('name')
+  const amount = data.get('amount')
+  return { name: typeof name === 'string' ? name : '', amount: typeof amount === 'string' ? amount : '' }
+}
+
+export function CommitmentsView({ state, busy, actionError, onCreate, onEdit, onRemove }: Props) {
   const { t } = useTranslation('budgeting')
-  return <h1>{t('commitments.title')}</h1>
+  const locale = useCurrentLocale()
+  const [removing, setRemoving] = useState<string | null>(null)
+
+  function createIncome(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    const form = event.currentTarget
+    const { name, amount } = values(form)
+    void onCreate(name, amount).then((success) => { if (success) form.reset() })
+  }
+
+  function editIncome(event: FormEvent<HTMLFormElement>, id: string) {
+    event.preventDefault()
+    const { name, amount } = values(event.currentTarget)
+    void onEdit(id, name, amount)
+  }
+
+  return (
+    <section className={styles.catalog}>
+      <header>
+        <h1>{t('commitments.title')}</h1>
+      </header>
+      {state.status === 'loading' && <p role="status">{t('commitments.loading')}</p>}
+      {state.status === 'error' && <p role="alert">{t('commitments.loadError')}</p>}
+      {actionError && <p role="alert" className={styles.error}>
+        {actionError === 'invalid' ? t('commitments.invalid') : t('commitments.saveError')}
+      </p>}
+      {state.status === 'ready' && !state.budget && (
+        <p>{t('commitments.noBudget')} <Link to={localizedPath(locale, 'dashboard')}>{t('commitments.goToDashboard')}</Link></p>
+      )}
+      {state.status === 'ready' && state.budget && (
+        <>
+          <p>{formatMonth(state.budget.period.year, state.budget.period.month, locale)}</p>
+          <section aria-labelledby="income-title">
+            <h2 id="income-title">{t('commitments.incomes')}</h2>
+            <p>{t('commitments.totalIncome')}: <strong>{formatMoney(state.budget.totalIncome().cents, locale)}</strong></p>
+            <div className={styles.list}>
+              {state.budget.incomes.length === 0 && <p>{t('commitments.noIncomes')}</p>}
+              {state.budget.incomes.map((income) => (
+                <form key={income.id} onSubmit={(event) => editIncome(event, income.id)} className={styles.card} aria-label={income.name}>
+                  <h3>{income.name}</h3>
+                  <label>{t('commitments.name')}<input key={`${income.id}-${income.name}`} name="name" defaultValue={income.name} required maxLength={100} disabled={busy} /></label>
+                  <label>{t('commitments.amount')}<input key={`${income.id}-${income.amount.cents}`} name="amount" inputMode="decimal" defaultValue={income.amount.toDecimal()} required maxLength={20} disabled={busy} /></label>
+                  {removing === income.id ? (
+                    <>
+                      <p>{t('commitments.confirmRemove')}</p>
+                      <div className={styles.actions}>
+                        <button type="button" disabled={busy} onClick={() => {
+                          void onRemove(income.id).then((success) => { if (success) setRemoving(null) })
+                        }}>{t('commitments.confirm')}</button>
+                        <button type="button" className={styles.secondary} disabled={busy} onClick={() => setRemoving(null)}>{t('commitments.cancel')}</button>
+                      </div>
+                    </>
+                  ) : (
+                    <div className={styles.actions}>
+                      <button type="submit" disabled={busy}>{t('commitments.save')}</button>
+                      <button type="button" className={styles.secondary} disabled={busy} onClick={() => setRemoving(income.id)}>{t('commitments.remove')}</button>
+                    </div>
+                  )}
+                </form>
+              ))}
+            </div>
+          </section>
+          <form onSubmit={createIncome} className={styles.card}>
+            <h2>{t('commitments.newIncome')}</h2>
+            <label>{t('commitments.name')}<input name="name" required maxLength={100} disabled={busy} /></label>
+            <label>{t('commitments.amount')}<input name="amount" inputMode="decimal" defaultValue="0.00" required maxLength={20} disabled={busy} /></label>
+            <button type="submit" disabled={busy}>{t('commitments.create')}</button>
+          </form>
+          <p>{t('commitments.obligationsComingSoon')}</p>
+        </>
+      )}
+    </section>
+  )
 }
