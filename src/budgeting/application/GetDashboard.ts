@@ -3,16 +3,20 @@ import type { FiscalMonth } from '../../shared/domain/FiscalMonth'
 import type { ExpenseRepository } from '../../expenses/domain/ExpenseRepository'
 import type { BankBufferRepository } from '../domain/BankBufferRepository'
 import type { BudgetRepository } from '../domain/BudgetRepository'
+import { OpenBudget } from '../domain/OpenBudget'
+import { ClosedBudget } from '../domain/ClosedBudget'
 
 export interface Dashboard {
   period: FiscalMonth
+  periods: readonly FiscalMonth[]
+  isHistorical: boolean
   income: Money
   paid: Money
   pending: Money
   available: Money
-  bankBalance: Money
+  bankBalance: Money | null
   overAllocated: boolean
-  accounts: readonly { id: string; name: string; balance: Money }[]
+  accounts: readonly { id: string; name: string; balance: Money; isArchived: boolean }[]
 }
 
 export class GetDashboard {
@@ -22,29 +26,44 @@ export class GetDashboard {
     private readonly bankBuffer: BankBufferRepository,
   ) {}
 
-  async execute(): Promise<Dashboard | null> {
-    const budget = await this.budgets.getCurrent()
-    if (!budget) return null
+  async execute(selectedPeriod?: FiscalMonth): Promise<Dashboard | null> {
+    const [current, closed] = await Promise.all([this.budgets.getCurrent(), this.budgets.listClosed()])
+    if (!current) {
+      if (closed.length > 0) throw new Error('Closed budgets exist without an open budget')
+      return null
+    }
+    if (closed.some((budget) => budget.period.compareTo(current.period) >= 0)) throw new Error('Inconsistent budget periods')
+    const budget = !selectedPeriod || current.period.equals(selectedPeriod)
+      ? current
+      : closed.find((item) => item.period.equals(selectedPeriod))
+    if (!budget) throw new RangeError('Selected budget month is unavailable')
 
+    const isHistorical = budget instanceof ClosedBudget
+    const snapshot = isHistorical
+      ? OpenBudget.create(budget.period, budget.incomes, budget.obligations, budget.accounts)
+      : budget
     const [transactions, buffer] = await Promise.all([
-      this.expenses.listByPeriod(budget.period),
-      this.bankBuffer.get(),
+      this.expenses.listByPeriod(snapshot.period),
+      isHistorical ? Promise.resolve(null) : this.bankBuffer.get(),
     ])
 
     return {
-      period: budget.period,
-      income: budget.totalIncome(),
-      paid: budget.paidObligations(),
-      pending: budget.totalPendingPayments(),
-      available: budget.availableNow(transactions),
-      bankBalance: budget.expectedBankBalance(transactions, buffer),
-      overAllocated: budget.isOverAllocated(),
-      accounts: budget.accounts
-        .filter((account) => account.status === 'ACTIVE')
+      period: snapshot.period,
+      periods: [current.period, ...closed.map((item) => item.period)].sort((a, b) => b.compareTo(a)),
+      isHistorical,
+      income: snapshot.totalIncome(),
+      paid: snapshot.paidObligations(),
+      pending: snapshot.totalPendingPayments(),
+      available: isHistorical ? budget.surplus : snapshot.availableNow(transactions),
+      bankBalance: buffer === null ? null : snapshot.expectedBankBalance(transactions, buffer),
+      overAllocated: snapshot.isOverAllocated(),
+      accounts: snapshot.accounts
+        .filter((account) => isHistorical || account.status === 'ACTIVE')
         .map((account) => ({
           id: account.id,
           name: account.name,
-          balance: budget.accountBalance(account.id, transactions),
+          balance: snapshot.accountBalance(account.id, transactions),
+          isArchived: account.status === 'ARCHIVED',
         })),
     }
   }

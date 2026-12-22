@@ -19,7 +19,13 @@
     "accounts": "Cuentas presupuestarias",
     "manageAccounts": "Gestionar cuentas",
     "negativeBalance": "Hay cuentas con saldo negativo.",
-    "closeMonth": "Cerrar mes"
+    "closeMonth": "Cerrar mes",
+    "selectPeriod": "Consultar mes",
+    "historical": "Mes cerrado: solo lectura. La gestión y los gastos nuevos se aplican al mes abierto.",
+    "closedResult": "Resultado al cierre",
+    "historicalBankUnavailable": "El saldo bancario esperado no está disponible para meses cerrados porque el colchón bancario histórico no se guardó.",
+    "archived": "Archivada",
+    "retry": "Volver al mes abierto"
   },
   "commitments": {
     "title": "Fijos",

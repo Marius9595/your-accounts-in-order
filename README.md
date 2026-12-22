@@ -14,6 +14,10 @@ En Ajustes se puede configurar el colchón fijo bancario, incluido en el saldo e
 
 Settings also supports a fixed bank buffer, included in the expected bank balance and JSON backups without changing the available budget.
 
+En Cuentas se pueden consultar los meses cerrados en modo de solo lectura. El saldo bancario histórico no se muestra porque el colchón bancario no se guarda por mes.
+
+Accounts can display closed months read-only. Historical bank balances are not shown because the bank buffer is not stored per month.
+
 Los textos que podrían interpretarse como fórmulas se preceden de un apóstrofo. Los importes se exportan con precisión de céntimos, pero Excel puede redondear números de más de 15 dígitos significativos.
 
 Text that could be interpreted as a formula is prefixed with an apostrophe. Amounts are exported to exact cents, but Excel may round numbers exceeding 15 significant digits.

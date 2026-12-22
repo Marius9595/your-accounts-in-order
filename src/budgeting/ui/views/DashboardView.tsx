@@ -16,9 +16,11 @@ interface DashboardViewProps {
   initializing: boolean
   initializationFailed: boolean
   onInitialize(residualName: string): Promise<void>
+  onSelectPeriod(periodKey: string): void
+  onRetry(): void
 }
 
-export function DashboardView({ state, initializing, initializationFailed, onInitialize }: DashboardViewProps) {
+export function DashboardView({ state, initializing, initializationFailed, onInitialize, onSelectPeriod, onRetry }: DashboardViewProps) {
   const { t } = useTranslation('budgeting')
   const locale = useCurrentLocale()
 
@@ -26,7 +28,7 @@ export function DashboardView({ state, initializing, initializationFailed, onIni
     return <p role="status">{t('dashboard.loading')}</p>
   }
   if (state.status === 'error') {
-    return <p role="alert">{t('dashboard.error')}</p>
+    return <div role="alert"><p>{t('dashboard.error')}</p><button type="button" onClick={onRetry}>{t('dashboard.retry')}</button></div>
   }
   if (!state.dashboard) {
     return (
@@ -55,9 +57,16 @@ export function DashboardView({ state, initializing, initializationFailed, onIni
       <header>
         <p className={styles.eyebrow}>{formatMonth(dashboard.period.year, dashboard.period.month, locale)}</p>
         <h1>{t('dashboard.title')}</h1>
+        <label className={styles.periodSelector}>
+          {t('dashboard.selectPeriod')}
+          <select value={dashboard.period.toKey()} onChange={(event) => onSelectPeriod(event.currentTarget.value)}>
+            {dashboard.periods.map((period) => <option key={period.toKey()} value={period.toKey()}>{formatMonth(period.year, period.month, locale)}</option>)}
+          </select>
+        </label>
       </header>
+      {dashboard.isHistorical && <p className={styles.historical}>{t('dashboard.historical')}</p>}
       <div className={styles.hero}>
-        <span>{t('dashboard.available')}</span>
+        <span>{dashboard.isHistorical ? t('dashboard.closedResult') : t('dashboard.available')}</span>
         <strong>{money(dashboard.available.cents)}</strong>
       </div>
       <dl className={styles.metrics}>
@@ -65,22 +74,24 @@ export function DashboardView({ state, initializing, initializationFailed, onIni
         <div><dt>{t('dashboard.paid')}</dt><dd>{money(dashboard.paid.cents)}</dd></div>
         <div><dt>{t('dashboard.pending')}</dt><dd>{money(dashboard.pending.cents)}</dd></div>
       </dl>
-      <section className={styles.card} aria-labelledby="bank-balance-title">
-        <h2 id="bank-balance-title">{t('dashboard.bankBalance')}</h2>
-        <strong>{money(dashboard.bankBalance.cents)}</strong>
-        <p>{t('dashboard.bankExplanation')}</p>
-      </section>
+      {dashboard.bankBalance === null
+        ? <p>{t('dashboard.historicalBankUnavailable')}</p>
+        : <section className={styles.card} aria-labelledby="bank-balance-title">
+            <h2 id="bank-balance-title">{t('dashboard.bankBalance')}</h2>
+            <strong>{money(dashboard.bankBalance.cents)}</strong>
+            <p>{t('dashboard.bankExplanation')}</p>
+          </section>}
       {dashboard.overAllocated && <p className={styles.warning} role="alert">{t('dashboard.overAllocated')}</p>}
       {dashboard.accounts.some((account) => account.balance.isNegative()) && (
         <p className={styles.warning} role="alert">{t('dashboard.negativeBalance')}</p>
       )}
       <section aria-labelledby="accounts-title">
         <h2 id="accounts-title">{t('dashboard.accounts')}</h2>
-        <Link className={styles.manageLink} to={localizedPath(locale, 'accountsCatalog')}>{t('dashboard.manageAccounts')}</Link>
+        {!dashboard.isHistorical && <Link className={styles.manageLink} to={localizedPath(locale, 'accountsCatalog')}>{t('dashboard.manageAccounts')}</Link>}
         <ul className={styles.accounts}>
           {dashboard.accounts.map((account) => (
             <li className={styles.account} key={account.id}>
-              <span>{account.name}</span>
+              <span>{account.name}{account.isArchived ? ` (${t('dashboard.archived')})` : ''}</span>
               <strong className={account.balance.isNegative() ? styles.negative : undefined}>
                 {money(account.balance.cents)}
               </strong>
@@ -88,7 +99,7 @@ export function DashboardView({ state, initializing, initializationFailed, onIni
           ))}
         </ul>
       </section>
-      <Link className={styles.manageLink} to={localizedPath(locale, 'monthClosing')}>{t('dashboard.closeMonth')}</Link>
+      {!dashboard.isHistorical && <Link className={styles.manageLink} to={localizedPath(locale, 'monthClosing')}>{t('dashboard.closeMonth')}</Link>}
     </section>
   )
 }

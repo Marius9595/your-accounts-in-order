@@ -3,6 +3,9 @@
 .dashboard h1 { font-size: 2rem; }
 .dashboard h2 { font-size: 1.15rem; }
 .eyebrow { color: var(--muted); text-transform: capitalize; }
+.periodSelector { display: grid; gap: var(--space-2); margin-top: var(--space-3); font-family: system-ui, sans-serif; font-size: .9rem; }
+.periodSelector select { min-height: 44px; max-width: 100%; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper-raised); color: var(--ink); }
+.historical { color: var(--muted); font-family: system-ui, sans-serif; }
 .hero, .card {
   display: grid;
   gap: var(--space-2);

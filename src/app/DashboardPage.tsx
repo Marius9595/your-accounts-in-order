@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Dashboard } from '../budgeting/application/GetDashboard'
 import { DashboardView } from '../budgeting/ui/views/DashboardView'
+import { FiscalMonth } from '../shared/domain/FiscalMonth'
 import { useAppServices, useExpenseChanges } from './AppServicesProvider'
 
 type DashboardState =
@@ -14,10 +15,12 @@ export function DashboardPage() {
   const [state, setState] = useState<DashboardState>({ status: 'loading' })
   const [initializing, setInitializing] = useState(false)
   const [initializationFailed, setInitializationFailed] = useState(false)
+  const [selectedPeriod, setSelectedPeriod] = useState<FiscalMonth | undefined>()
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let active = true
-    void getDashboard.execute().then(
+    void getDashboard.execute(selectedPeriod).then(
       (dashboard) => {
         if (active) setState({ status: 'ready', dashboard })
       },
@@ -27,7 +30,24 @@ export function DashboardPage() {
       },
     )
     return () => { active = false }
-  }, [getDashboard, revision])
+  }, [getDashboard, revision, selectedPeriod, attempt])
+
+  function selectPeriod(key: string) {
+    try {
+      const period = FiscalMonth.fromKey(key)
+      setState({ status: 'loading' })
+      setSelectedPeriod(period)
+    } catch (error: unknown) {
+      console.error('Unable to select budget month', error)
+      setState({ status: 'error' })
+    }
+  }
+
+  function retry() {
+    setState({ status: 'loading' })
+    setSelectedPeriod(undefined)
+    setAttempt((value) => value + 1)
+  }
 
   async function initialize(residualName: string) {
     setInitializing(true)
@@ -36,6 +56,7 @@ export function DashboardPage() {
       await initializeBudget.execute(residualName)
       const dashboard = await getDashboard.execute()
       if (!dashboard) throw new Error('Initialized budget could not be loaded')
+      setSelectedPeriod(undefined)
       setState({ status: 'ready', dashboard })
     } catch (error: unknown) {
       console.error('Unable to initialize or reload budget', error)
@@ -51,6 +72,8 @@ export function DashboardPage() {
       initializing={initializing}
       initializationFailed={initializationFailed}
       onInitialize={initialize}
+      onSelectPeriod={selectPeriod}
+      onRetry={retry}
     />
   )
 }

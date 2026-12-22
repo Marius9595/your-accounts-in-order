@@ -19,7 +19,13 @@
     "accounts": "Budget accounts",
     "manageAccounts": "Manage accounts",
     "negativeBalance": "Some accounts have a negative balance.",
-    "closeMonth": "Close month"
+    "closeMonth": "Close month",
+    "selectPeriod": "View month",
+    "historical": "Closed month: read-only. Changes and new expenses apply to the open month.",
+    "closedResult": "Closing result",
+    "historicalBankUnavailable": "The expected bank balance is unavailable for closed months because the historical bank buffer was not saved.",
+    "archived": "Archived",
+    "retry": "Return to open month"
   },
   "commitments": {
     "title": "Fixed",

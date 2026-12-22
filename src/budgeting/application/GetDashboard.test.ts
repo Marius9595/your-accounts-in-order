@@ -53,7 +53,7 @@ describe('GetDashboard', () => {
     const result = await dashboard.execute()
 
     expect(result?.available.cents).toBe(19563)
-    expect(result?.bankBalance.cents).toBe(48809)
+    expect(result?.bankBalance?.cents).toBe(48809)
     expect(result?.paid.cents).toBe(100000)
     expect(result?.pending.cents).toBe(24246)
     expect(result?.accounts.map((account) => [account.id, account.balance.cents])).toEqual([
@@ -75,6 +75,55 @@ describe('GetDashboard', () => {
     const result = await dashboard.execute()
 
     expect(result?.available.cents).toBe(100000)
-    expect(result?.bankBalance.cents).toBe(120050)
+    expect(result?.bankBalance?.cents).toBe(120050)
+  })
+
+  it('shows closed snapshots without applying later account, income or bank buffer changes', async () => {
+    const period = FiscalMonth.of(2026, 12)
+    const account = Account.capped('food', 'Old name', Money.fromCents(30000))
+    const archived = Account.capped('old', 'Archived', Money.fromCents(1000), 'ARCHIVED')
+    const budget = OpenBudget.create(period, [Income.create('salary', 'Salary', Money.fromCents(100000))],
+      [FixedObligation.recurring('rent', 'Rent', Money.fromCents(20000), 'PAID'),
+        FixedObligation.recurring('bill', 'Bill', Money.fromCents(5000))],
+      [Account.residual('other'), account, archived])
+    const expenses = new InMemoryExpenseRepository()
+    const budgets = new InMemoryBudgetRepository()
+    const bankBuffer = new InMemoryBankBufferRepository()
+    const transaction = Transaction.create('expense', Money.fromCents(5000), 'food', period, new Date('2026-12-10T12:00:00Z'), 'Food')
+    await expenses.save(transaction)
+    await budgets.saveClosed(budget.close([transaction], new Date('2026-12-31T12:00:00Z')).budget)
+    await budgets.saveOpen(OpenBudget.create(period.next(), [Income.create('salary', 'Salary', Money.fromCents(200000))],
+      [], [Account.residual('other'), account.rename('New name').withLimit(Money.fromCents(50000))]))
+    await bankBuffer.save(Money.fromCents(90000))
+    const dashboard = new GetDashboard(budgets, expenses, bankBuffer)
+
+    const historical = await dashboard.execute(period)
+    const current = await dashboard.execute()
+
+    expect(historical?.isHistorical).toBe(true)
+    expect(historical?.available.cents).toBe(70000)
+    expect(historical?.income.cents).toBe(100000)
+    expect(historical?.paid.cents).toBe(20000)
+    expect(historical?.pending.cents).toBe(5000)
+    expect(historical?.bankBalance).toBeNull()
+    expect(historical?.accounts.map((item) => [item.name, item.balance.cents, item.isArchived])).toEqual([
+      ['Varios o imprevistos', 45000, false], ['Old name', 25000, false], ['Archived', 1000, true],
+    ])
+    expect(current?.isHistorical).toBe(false)
+    expect(current?.income.cents).toBe(200000)
+    expect(current?.bankBalance?.cents).toBe(290000)
+    expect(current?.accounts.map((item) => item.name)).toEqual(['Varios o imprevistos', 'New name'])
+    expect(current?.periods.map((item) => item.toKey())).toEqual(['2027-01', '2026-12'])
+  })
+
+  it('reports an unavailable selected month rather than showing another month', async () => {
+    const period = FiscalMonth.of(2026, 12)
+    const budgets = new InMemoryBudgetRepository()
+    await budgets.saveOpen(OpenBudget.create(period, [], [], [Account.residual('other')]))
+    const dashboard = new GetDashboard(budgets, new InMemoryExpenseRepository(), new InMemoryBankBufferRepository())
+
+    const result = dashboard.execute(period.previous())
+
+    await expect(result).rejects.toThrow(RangeError)
   })
 })

@@ -31,6 +31,12 @@ declare module 'i18next' {
           manageAccounts: string
           negativeBalance: string
           closeMonth: string
+          selectPeriod: string
+          historical: string
+          closedResult: string
+          historicalBankUnavailable: string
+          archived: string
+          retry: string
         }
         commitments: {
           title: string
