@@ -40,6 +40,10 @@ export class InMemoryBudgetRepository implements BudgetRepository {
   }
 
   async getOpen(month: FiscalMonth): Promise<OpenBudget | null> {
+    return this.findOpen(month)
+  }
+
+  findOpen(month: FiscalMonth): OpenBudget | null {
     const record = this.budgets.get(month.toKey())
     return record?.state === 'OPEN' ? openBudgetFromRecord(record) : null
   }

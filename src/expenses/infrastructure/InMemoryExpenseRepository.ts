@@ -27,6 +27,11 @@ export class InMemoryExpenseRepository implements ExpenseRepository {
     this.transactions.set(transaction.id, transaction)
   }
 
+  insert(transaction: Transaction): void {
+    if (this.transactions.has(transaction.id)) throw new RangeError('Expense identifier already exists')
+    this.transactions.set(transaction.id, transaction)
+  }
+
   async delete(id: string): Promise<void> {
     this.transactions.delete(id)
   }

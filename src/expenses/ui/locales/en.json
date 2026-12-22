@@ -1,4 +1,22 @@
 {
   "title": "Expenses",
-  "empty": "No expenses recorded yet."
+  "empty": "The expense ledger is coming soon.",
+  "quick": {
+    "open": "Record expense",
+    "title": "New expense",
+    "close": "Close",
+    "loading": "Loading budget…",
+    "loadError": "Could not load the budget. Close and try again.",
+    "noBudget": "First create a budget from Accounts.",
+    "invalid": "Check the positive amount, active account and date in the open month. If the budget has changed, close and try again.",
+    "saveError": "Could not record the expense. Try again.",
+    "amount": "Amount (€)",
+    "account": "Budget account",
+    "chooseAccount": "Select an account",
+    "date": "Date",
+    "description": "Description",
+    "period": "Open month: {{period}}",
+    "ledgerPending": "Expenses cannot yet be viewed, edited or deleted in the app.",
+    "save": "Record expense"
+  }
 }

@@ -9,9 +9,10 @@ import { AccountsCatalogPage } from './AccountsCatalogPage'
 import { MonthClosingView } from '../budgeting/ui/views/MonthClosingView'
 import { ExpensesLedgerView } from '../expenses/ui/views/ExpensesLedgerView'
 import { AnalyticsView } from '../analytics/ui/views/AnalyticsView'
+import { QuickExpense } from './QuickExpense'
 
 function LanguageLayout() {
-  return <AppShell />
+  return <AppShell quickExpense={<QuickExpense />} />
 }
 
 export function detectInitialLocale(): Locale {

@@ -22,6 +22,10 @@ export class Transaction {
     if (!id.trim()) throw new RangeError('Transaction id is required')
     if (!accountId.trim()) throw new RangeError('Transaction account id is required')
     if (amount.isNegative() || amount.isZero()) throw new RangeError('Transaction amount must be positive')
+    if (!Number.isFinite(bookedAt.getTime())) throw new RangeError('Invalid transaction date')
+    if (bookedAt.getUTCFullYear() !== period.year || bookedAt.getUTCMonth() + 1 !== period.month) {
+      throw new RangeError('Transaction date must be in its budget period')
+    }
     return new Transaction(
       id,
       amount,

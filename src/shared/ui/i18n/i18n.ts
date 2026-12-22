@@ -29,6 +29,7 @@ declare module 'i18next' {
           overAllocated: string
           accounts: string
           manageAccounts: string
+          negativeBalance: string
         }
         commitments: {
           title: string
@@ -97,7 +98,28 @@ declare module 'i18next' {
         }
         monthClosing: { title: string }
       }
-      expenses: { title: string; empty: string }
+      expenses: {
+        title: string
+        empty: string
+        quick: {
+          open: string
+          title: string
+          close: string
+          loading: string
+          loadError: string
+          noBudget: string
+          invalid: string
+          saveError: string
+          amount: string
+          account: string
+          chooseAccount: string
+          date: string
+          description: string
+          period: string
+          ledgerPending: string
+          save: string
+        }
+      }
       analytics: { title: string }
     }
   }

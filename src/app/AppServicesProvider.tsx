@@ -1,12 +1,14 @@
-import { createContext, useContext, useMemo, type PropsWithChildren } from 'react'
+import { createContext, useContext, useMemo, useState, type PropsWithChildren } from 'react'
 import { financeDb } from '../shared/infrastructure/persistence/FinanceDb'
 import { SystemClock } from '../shared/infrastructure/system/SystemClock'
 import { CryptoIdGenerator } from '../shared/infrastructure/system/CryptoIdGenerator'
 import type { IdGenerator } from '../shared/domain/IdGenerator'
+import type { Clock } from '../shared/domain/Clock'
 import { DexieBudgetRepository } from '../budgeting/infrastructure/DexieBudgetRepository'
 import { DexieAccountRepository } from '../budgeting/infrastructure/DexieAccountRepository'
 import { DexieAccountBudgetRepository } from '../budgeting/infrastructure/DexieAccountBudgetRepository'
 import { DexieExpenseRepository } from '../expenses/infrastructure/DexieExpenseRepository'
+import { DexieExpenseEntryRepository } from '../expenses/infrastructure/DexieExpenseEntryRepository'
 import { DexieBankBufferRepository } from '../budgeting/infrastructure/DexieBankBufferRepository'
 import { GetCurrentBudget } from '../budgeting/application/GetCurrentBudget'
 import { GetDashboard } from '../budgeting/application/GetDashboard'
@@ -22,6 +24,7 @@ import { SearchExpenses } from '../expenses/application/SearchExpenses'
 
 interface Services {
   idGenerator: IdGenerator
+  clock: Clock
   getCurrentBudget: GetCurrentBudget
   getDashboard: GetDashboard
   initializeBudget: InitializeBudget
@@ -36,8 +39,10 @@ interface Services {
 }
 
 const ServicesContext = createContext<Services | null>(null)
+const ExpenseChangesContext = createContext<{ revision: number; notify(): void } | null>(null)
 
 export function AppServicesProvider({ children }: PropsWithChildren) {
+  const [revision, setRevision] = useState(0)
   const services = useMemo<Services>(() => {
     const budgets = new DexieBudgetRepository(financeDb)
     const accounts = new DexieAccountRepository(financeDb)
@@ -48,6 +53,7 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
 
     return {
       idGenerator,
+      clock,
       getCurrentBudget: new GetCurrentBudget(budgets),
       getDashboard: new GetDashboard(budgets, expenses, bankBuffer),
       initializeBudget: new InitializeBudget(budgets, clock, idGenerator),
@@ -55,14 +61,26 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
       manageObligations: new ManageObligations(budgets),
       manageIncomes: new ManageIncomes(budgets),
       closeMonth: new CloseMonth(budgets, expenses, clock),
-      registerExpense: new RegisterExpense(expenses, clock, idGenerator),
+      registerExpense: new RegisterExpense(new DexieExpenseEntryRepository(financeDb), clock, idGenerator),
       updateExpense: new UpdateExpense(expenses),
       deleteExpense: new DeleteExpense(expenses),
       searchExpenses: new SearchExpenses(expenses),
     }
   }, [])
 
-  return <ServicesContext.Provider value={services}>{children}</ServicesContext.Provider>
+  return (
+    <ServicesContext.Provider value={services}>
+      <ExpenseChangesContext.Provider value={{ revision, notify: () => setRevision((value) => value + 1) }}>
+        {children}
+      </ExpenseChangesContext.Provider>
+    </ServicesContext.Provider>
+  )
+}
+
+export function useExpenseChanges() {
+  const changes = useContext(ExpenseChangesContext)
+  if (!changes) throw new Error('AppServicesProvider is missing')
+  return changes
 }
 
 export function useAppServices(): Services {

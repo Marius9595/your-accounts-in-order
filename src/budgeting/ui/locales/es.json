@@ -17,7 +17,8 @@
     "bankExplanation": "Incluye el colchón bancario configurado.",
     "overAllocated": "La asignación supera el disponible inicial.",
     "accounts": "Cuentas presupuestarias",
-    "manageAccounts": "Gestionar cuentas"
+    "manageAccounts": "Gestionar cuentas",
+    "negativeBalance": "Hay cuentas con saldo negativo."
   },
   "commitments": {
     "title": "Fijos",

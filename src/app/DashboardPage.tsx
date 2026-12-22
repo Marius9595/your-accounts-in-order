@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Dashboard } from '../budgeting/application/GetDashboard'
 import { DashboardView } from '../budgeting/ui/views/DashboardView'
-import { useAppServices } from './AppServicesProvider'
+import { useAppServices, useExpenseChanges } from './AppServicesProvider'
 
 type DashboardState =
   | { status: 'loading' }
@@ -10,6 +10,7 @@ type DashboardState =
 
 export function DashboardPage() {
   const { getDashboard, initializeBudget } = useAppServices()
+  const { revision } = useExpenseChanges()
   const [state, setState] = useState<DashboardState>({ status: 'loading' })
   const [initializing, setInitializing] = useState(false)
   const [initializationFailed, setInitializationFailed] = useState(false)
@@ -26,7 +27,7 @@ export function DashboardPage() {
       },
     )
     return () => { active = false }
-  }, [getDashboard])
+  }, [getDashboard, revision])
 
   async function initialize(residualName: string) {
     setInitializing(true)

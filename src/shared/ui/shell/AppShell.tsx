@@ -1,11 +1,11 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { NavLink, Outlet, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { localizedPath } from '../routing/routes'
 import type { Locale } from '../i18n/i18n'
 import styles from './AppShell.module.css'
 
-export function AppShell() {
+export function AppShell({ quickExpense }: { quickExpense?: ReactNode }) {
   const { t, i18n } = useTranslation('common')
   const { lang } = useParams<{ lang: string }>()
   const locale: Locale = lang === 'en' ? 'en' : 'es'
@@ -42,6 +42,7 @@ export function AppShell() {
           </NavLink>
         ))}
       </nav>
+      {quickExpense}
     </div>
   )
 }

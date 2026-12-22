@@ -17,7 +17,8 @@
     "bankExplanation": "Includes the configured bank buffer.",
     "overAllocated": "Allocations exceed the initial available amount.",
     "accounts": "Budget accounts",
-    "manageAccounts": "Manage accounts"
+    "manageAccounts": "Manage accounts",
+    "negativeBalance": "Some accounts have a negative balance."
   },
   "commitments": {
     "title": "Fixed",

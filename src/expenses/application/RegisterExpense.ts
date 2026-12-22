@@ -2,12 +2,12 @@ import type { Clock } from '../../shared/domain/Clock'
 import type { IdGenerator } from '../../shared/domain/IdGenerator'
 import type { FiscalMonth } from '../../shared/domain/FiscalMonth'
 import { Money } from '../../shared/domain/Money'
-import type { ExpenseRepository } from '../domain/ExpenseRepository'
+import type { ExpenseEntryRepository } from '../domain/ExpenseEntryRepository'
 import { Transaction } from '../domain/Transaction'
 
 export class RegisterExpense {
   constructor(
-    private readonly expenses: ExpenseRepository,
+    private readonly expenses: ExpenseEntryRepository,
     private readonly clock: Clock,
     private readonly idGenerator: IdGenerator,
   ) {}
@@ -27,7 +27,7 @@ export class RegisterExpense {
       bookedAt,
       description,
     )
-    await this.expenses.save(transaction)
+    await this.expenses.create(transaction)
     return transaction
   }
 }

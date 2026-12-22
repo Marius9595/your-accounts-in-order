@@ -71,6 +71,9 @@ export function DashboardView({ state, initializing, initializationFailed, onIni
         <p>{t('dashboard.bankExplanation')}</p>
       </section>
       {dashboard.overAllocated && <p className={styles.warning} role="alert">{t('dashboard.overAllocated')}</p>}
+      {dashboard.accounts.some((account) => account.balance.isNegative()) && (
+        <p className={styles.warning} role="alert">{t('dashboard.negativeBalance')}</p>
+      )}
       <section aria-labelledby="accounts-title">
         <h2 id="accounts-title">{t('dashboard.accounts')}</h2>
         <Link className={styles.manageLink} to={localizedPath(locale, 'accountsCatalog')}>{t('dashboard.manageAccounts')}</Link>

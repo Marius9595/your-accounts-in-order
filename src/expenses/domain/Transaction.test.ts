@@ -16,4 +16,15 @@ describe('Transaction', () => {
 
     expect(createTransaction).toThrow(RangeError)
   })
+
+  it('requires a valid date in the budget period', () => {
+    const period = FiscalMonth.of(2026, 12)
+    const create = (date: Date) => () => Transaction.create('tx', Money.fromCents(1), 'food', period, date, 'Lunch')
+
+    const invalid = create(new Date('invalid'))
+    const wrongMonth = create(new Date('2027-01-01T12:00:00Z'))
+
+    expect(invalid).toThrow(RangeError)
+    expect(wrongMonth).toThrow(RangeError)
+  })
 })

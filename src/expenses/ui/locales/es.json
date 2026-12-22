@@ -1,4 +1,22 @@
 {
   "title": "Gastos",
-  "empty": "Todavía no hay gastos registrados."
+  "empty": "El diario de gastos estará disponible próximamente.",
+  "quick": {
+    "open": "Registrar gasto",
+    "title": "Nuevo gasto",
+    "close": "Cerrar",
+    "loading": "Cargando presupuesto…",
+    "loadError": "No se ha podido cargar el presupuesto. Cierra y vuelve a intentarlo.",
+    "noBudget": "Crea primero un presupuesto desde Cuentas.",
+    "invalid": "Comprueba el importe positivo, la cuenta activa y la fecha del mes abierto. Si el presupuesto ha cambiado, cierra y vuelve a intentarlo.",
+    "saveError": "No se ha podido registrar el gasto. Vuelve a intentarlo.",
+    "amount": "Importe (€)",
+    "account": "Cuenta presupuestaria",
+    "chooseAccount": "Selecciona una cuenta",
+    "date": "Fecha",
+    "description": "Descripción",
+    "period": "Mes abierto: {{period}}",
+    "ledgerPending": "Todavía no se pueden consultar, editar ni eliminar gastos desde la aplicación.",
+    "save": "Registrar gasto"
+  }
 }
