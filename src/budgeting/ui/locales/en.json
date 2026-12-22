@@ -2,6 +2,11 @@
   "dashboard": {
     "title": "Accounts",
     "empty": "There is no open budget yet.",
+    "initialDescription": "Create your first budget for the current month with a residual account.",
+    "initialError": "Could not create or load the budget. Existing local data has not been overwritten. Reload the page and check your data.",
+    "initializing": "Creating budget…",
+    "start": "Create first budget",
+    "residualName": "Miscellaneous",
     "loading": "Loading budget…",
     "error": "Could not load the budget. Check the local data and try again.",
     "available": "Available now",

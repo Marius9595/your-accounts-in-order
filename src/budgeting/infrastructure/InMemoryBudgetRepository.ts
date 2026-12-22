@@ -3,9 +3,18 @@ import type { BudgetRepository } from '../domain/BudgetRepository'
 import type { ClosedBudget } from '../domain/ClosedBudget'
 import type { OpenBudget } from '../domain/OpenBudget'
 import { budgetToRecord, closedBudgetFromRecord, openBudgetFromRecord } from './budgetMapper'
+import { InMemoryAccountRepository } from './InMemoryAccountRepository'
 
 export class InMemoryBudgetRepository implements BudgetRepository {
   private readonly budgets = new Map<string, import('../../shared/infrastructure/persistence/records').BudgetRecord>()
+  constructor(private readonly accounts = new InMemoryAccountRepository()) {}
+
+  async initialize(budget: OpenBudget): Promise<void> {
+    const record = budgetToRecord(budget)
+    if (this.budgets.size) throw new Error('Budget data already exists')
+    this.accounts.addInitialAccounts(budget.accounts)
+    this.budgets.set(record.periodKey, record)
+  }
 
   async getCurrent(): Promise<OpenBudget | null> {
     const records = [...this.budgets.values()].filter((record) => record.state === 'OPEN')

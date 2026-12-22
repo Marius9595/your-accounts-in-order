@@ -9,7 +9,14 @@ type DashboardState =
   | { status: 'error' }
   | { status: 'ready'; dashboard: Dashboard | null }
 
-export function DashboardView({ state }: { state: DashboardState }) {
+interface DashboardViewProps {
+  state: DashboardState
+  initializing: boolean
+  initializationFailed: boolean
+  onInitialize(residualName: string): Promise<void>
+}
+
+export function DashboardView({ state, initializing, initializationFailed, onInitialize }: DashboardViewProps) {
   const { t } = useTranslation('budgeting')
   const locale = useCurrentLocale()
 
@@ -20,7 +27,22 @@ export function DashboardView({ state }: { state: DashboardState }) {
     return <p role="alert">{t('dashboard.error')}</p>
   }
   if (!state.dashboard) {
-    return <section><h1>{t('dashboard.title')}</h1><p>{t('dashboard.empty')}</p></section>
+    return (
+      <section className={styles.dashboard}>
+        <h1>{t('dashboard.title')}</h1>
+        <p>{t('dashboard.empty')}</p>
+        <p>{t('dashboard.initialDescription')}</p>
+        {initializationFailed && <p className={styles.warning} role="alert">{t('dashboard.initialError')}</p>}
+        <button
+          className={styles.startButton}
+          type="button"
+          disabled={initializing}
+          onClick={() => { void onInitialize(t('dashboard.residualName')) }}
+        >
+          {initializing ? t('dashboard.initializing') : t('dashboard.start')}
+        </button>
+      </section>
+    )
   }
 
   const { dashboard } = state

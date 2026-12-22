@@ -8,6 +8,17 @@ import { budgetToRecord, closedBudgetFromRecord, openBudgetFromRecord } from './
 export class DexieBudgetRepository implements BudgetRepository {
   constructor(private readonly db: FinanceDb) {}
 
+  async initialize(budget: OpenBudget): Promise<void> {
+    const record = budgetToRecord(budget)
+    await this.db.transaction('rw', this.db.budgets, this.db.accounts, async () => {
+      if (await this.db.budgets.count() || await this.db.accounts.count()) {
+        throw new Error('Budget data already exists')
+      }
+      await this.db.budgets.add(record)
+      await this.db.accounts.bulkAdd(record.accounts)
+    })
+  }
+
   async getCurrent(): Promise<OpenBudget | null> {
     const records = await this.db.budgets.where('state').equals('OPEN').toArray()
     if (records.length > 1) throw new Error('Multiple open budgets')

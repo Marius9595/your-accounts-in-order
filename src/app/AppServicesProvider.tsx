@@ -8,6 +8,7 @@ import { DexieExpenseRepository } from '../expenses/infrastructure/DexieExpenseR
 import { DexieBankBufferRepository } from '../budgeting/infrastructure/DexieBankBufferRepository'
 import { GetCurrentBudget } from '../budgeting/application/GetCurrentBudget'
 import { GetDashboard } from '../budgeting/application/GetDashboard'
+import { InitializeBudget } from '../budgeting/application/InitializeBudget'
 import { ManageAccounts } from '../budgeting/application/ManageAccounts'
 import { ManageObligations } from '../budgeting/application/ManageObligations'
 import { ManageIncomes } from '../budgeting/application/ManageIncomes'
@@ -20,6 +21,7 @@ import { SearchExpenses } from '../expenses/application/SearchExpenses'
 interface Services {
   getCurrentBudget: GetCurrentBudget
   getDashboard: GetDashboard
+  initializeBudget: InitializeBudget
   manageAccounts: ManageAccounts
   manageObligations: ManageObligations
   manageIncomes: ManageIncomes
@@ -44,6 +46,7 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
     return {
       getCurrentBudget: new GetCurrentBudget(budgets),
       getDashboard: new GetDashboard(budgets, expenses, bankBuffer),
+      initializeBudget: new InitializeBudget(budgets, clock, idGenerator),
       manageAccounts: new ManageAccounts(accounts),
       manageObligations: new ManageObligations(budgets),
       manageIncomes: new ManageIncomes(budgets),

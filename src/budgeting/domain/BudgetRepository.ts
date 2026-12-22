@@ -3,6 +3,7 @@ import type { ClosedBudget } from './ClosedBudget'
 import type { OpenBudget } from './OpenBudget'
 
 export interface BudgetRepository {
+  initialize(budget: OpenBudget): Promise<void>
   getCurrent(): Promise<OpenBudget | null>
   getOpen(month: FiscalMonth): Promise<OpenBudget | null>
   getClosed(month: FiscalMonth): Promise<ClosedBudget | null>

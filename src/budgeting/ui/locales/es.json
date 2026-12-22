@@ -2,6 +2,11 @@
   "dashboard": {
     "title": "Cuentas",
     "empty": "Todavía no hay un presupuesto abierto.",
+    "initialDescription": "Crea el primer presupuesto para el mes actual con una cuenta residual.",
+    "initialError": "No se ha podido crear o cargar el presupuesto. Si ya tienes datos locales, no se han sobrescrito. Recarga la página y comprueba tus datos.",
+    "initializing": "Creando presupuesto…",
+    "start": "Crear primer presupuesto",
+    "residualName": "Varios o imprevistos",
     "loading": "Cargando presupuesto…",
     "error": "No se ha podido cargar el presupuesto. Comprueba los datos locales y vuelve a intentarlo.",
     "available": "Disponible actual",

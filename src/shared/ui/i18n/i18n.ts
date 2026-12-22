@@ -13,6 +13,11 @@ declare module 'i18next' {
         dashboard: {
           title: string
           empty: string
+          initialDescription: string
+          initialError: string
+          initializing: string
+          start: string
+          residualName: string
           loading: string
           error: string
           available: string

@@ -19,3 +19,15 @@
 .accounts { list-style: none; padding: 0; margin: var(--space-3) 0 0; }
 .account { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
 .negative, .warning { color: var(--danger); }
+.startButton {
+  justify-self: start;
+  min-height: 44px;
+  padding: var(--space-3) var(--space-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: system-ui, sans-serif;
+  cursor: pointer;
+}
+.startButton:disabled { opacity: .6; cursor: wait; }
