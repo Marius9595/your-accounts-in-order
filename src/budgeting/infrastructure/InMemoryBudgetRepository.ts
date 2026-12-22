@@ -48,6 +48,22 @@ export class InMemoryBudgetRepository implements BudgetRepository {
     return record?.state === 'OPEN' ? openBudgetFromRecord(record) : null
   }
 
+  requireClosingBudget(month: FiscalMonth): OpenBudget {
+    const open = [...this.budgets.values()].filter((record) => record.state === 'OPEN')
+    if (open.length !== 1 || open[0].periodKey !== month.toKey()) throw new RangeError('Expected exactly one open budget for closing')
+    if (this.budgets.has(month.next().toKey())) throw new RangeError('The next budget already exists')
+    return openBudgetFromRecord(open[0])
+  }
+
+  storeClosing(closed: ClosedBudget, open: OpenBudget): void {
+    this.requireClosingBudget(closed.period)
+    if (!closed.period.next().equals(open.period)) throw new RangeError('Invalid next budget period')
+    const closedRecord = budgetToRecord(closed)
+    const openRecord = budgetToRecord(open)
+    this.budgets.set(closedRecord.periodKey, closedRecord)
+    this.budgets.set(openRecord.periodKey, openRecord)
+  }
+
   async getClosed(month: FiscalMonth): Promise<ClosedBudget | null> {
     const record = this.budgets.get(month.toKey())
     return record?.state === 'CLOSED' ? closedBudgetFromRecord(record) : null
@@ -76,8 +92,4 @@ export class InMemoryBudgetRepository implements BudgetRepository {
       .map(closedBudgetFromRecord)
   }
 
-  async closeMonth(closed: ClosedBudget, open: OpenBudget): Promise<void> {
-    this.budgets.set(closed.period.toKey(), budgetToRecord(closed))
-    this.budgets.set(open.period.toKey(), budgetToRecord(open))
-  }
 }

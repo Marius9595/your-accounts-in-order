@@ -160,7 +160,8 @@ describe.each(implementations)('ExpenseEntryRepository ($name)', ({ create }) =>
     const budget = await fixture.budgets.getOpen(period)
     if (!budget) throw new Error('Missing test budget')
     const closed = budget.close([original], new Date('2026-12-31T12:00:00Z')).budget
-    await fixture.budgets.closeMonth(closed, budget.openNextMonth(period.next()))
+    await fixture.budgets.saveClosed(closed)
+    await fixture.budgets.saveOpen(budget.openNextMonth(period.next()))
 
     const edit = fixture.entries.change('one', (current) => current.editDescription('Changed'))
     const remove = fixture.entries.remove('one')
@@ -175,7 +176,8 @@ describe.each(implementations)('ExpenseEntryRepository ($name)', ({ create }) =>
     const budget = await fixture.budgets.getOpen(period)
     if (!budget) throw new Error('Missing test budget')
     const closed = budget.close([], new Date('2026-12-31T12:00:00Z')).budget
-    await fixture.budgets.closeMonth(closed, budget.openNextMonth(period.next()))
+    await fixture.budgets.saveClosed(closed)
+    await fixture.budgets.saveOpen(budget.openNextMonth(period.next()))
 
     const createExpense = fixture.entries.create(expense('one'))
 

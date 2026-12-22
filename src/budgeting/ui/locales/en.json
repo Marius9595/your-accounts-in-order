@@ -18,7 +18,8 @@
     "overAllocated": "Allocations exceed the initial available amount.",
     "accounts": "Budget accounts",
     "manageAccounts": "Manage accounts",
-    "negativeBalance": "Some accounts have a negative balance."
+    "negativeBalance": "Some accounts have a negative balance.",
+    "closeMonth": "Close month"
   },
   "commitments": {
     "title": "Fixed",
@@ -85,5 +86,28 @@
     "archive": "Archive",
     "reactivate": "Reactivate"
   },
-  "monthClosing": { "title": "Month closing" }
+  "monthClosing": {
+    "title": "Month closing",
+    "back": "Back to accounts",
+    "loading": "Preparing closing…",
+    "noBudget": "There is no open budget.",
+    "loadError": "Could not prepare closing. Check your data and try again.",
+    "period": "Month to close: {{month}}",
+    "surplus": "Consolidated surplus",
+    "surplusExplanation": "The surplus is not carried into the next month.",
+    "deficit": "Negative result",
+    "deficitExplanation": "The month ends in deficit; there is no surplus to transfer.",
+    "finished": "Installment commitments ending",
+    "noneFinished": "No installment commitments are ending.",
+    "released": "Monthly liquidity released",
+    "pending": "{{amount}} in commitments remain pending. Closing will not mark them as paid.",
+    "backupWarning": "Backups are not yet available in the app. This action cannot be undone.",
+    "acknowledge": "I reviewed the summary and understand closing is irreversible and no backup is available.",
+    "stale": "The budget or expenses have changed. Refresh and review the summary before closing.",
+    "saveError": "Could not close the month. Reload the summary before trying again.",
+    "refresh": "Refresh summary",
+    "closing": "Closing month…",
+    "confirm": "Confirm closing",
+    "success": "Month closed. {{month}} is now open."
+  }
 }

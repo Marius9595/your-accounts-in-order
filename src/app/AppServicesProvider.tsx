@@ -5,6 +5,7 @@ import { CryptoIdGenerator } from '../shared/infrastructure/system/CryptoIdGener
 import type { IdGenerator } from '../shared/domain/IdGenerator'
 import type { Clock } from '../shared/domain/Clock'
 import { DexieBudgetRepository } from '../budgeting/infrastructure/DexieBudgetRepository'
+import { DexieMonthClosingRepository } from '../budgeting/infrastructure/DexieMonthClosingRepository'
 import { DexieAccountRepository } from '../budgeting/infrastructure/DexieAccountRepository'
 import { DexieAccountBudgetRepository } from '../budgeting/infrastructure/DexieAccountBudgetRepository'
 import { DexieExpenseRepository } from '../expenses/infrastructure/DexieExpenseRepository'
@@ -63,7 +64,7 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
       manageAccounts: new ManageAccounts(accounts, new DexieAccountBudgetRepository(financeDb)),
       manageObligations: new ManageObligations(budgets),
       manageIncomes: new ManageIncomes(budgets),
-      closeMonth: new CloseMonth(budgets, expenses, clock),
+      closeMonth: new CloseMonth(new DexieMonthClosingRepository(financeDb), clock),
       registerExpense: new RegisterExpense(expenseEntries, clock, idGenerator),
       updateExpense: new UpdateExpense(expenseEntries),
       deleteExpense: new DeleteExpense(expenseEntries),

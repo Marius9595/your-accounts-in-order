@@ -45,7 +45,8 @@ describe('ManageIncomes', () => {
     const period = FiscalMonth.of(2026, 12)
     const budget = OpenBudget.create(period, [Income.create('salary', 'Salary', Money.fromCents(100))], [], [Account.residual('other')])
     const closed = budget.close([], new Date('2026-12-31T12:00:00Z')).budget
-    await budgets.closeMonth(closed, budget.openNextMonth(period.next()))
+    await budgets.saveClosed(closed)
+    await budgets.saveOpen(budget.openNextMonth(period.next()))
     const manage = new ManageIncomes(budgets)
 
     await manage.edit(period.next(), 'salary', 'New salary', Money.fromCents(200))

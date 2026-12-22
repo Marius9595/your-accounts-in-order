@@ -59,10 +59,4 @@ export class DexieBudgetRepository implements BudgetRepository {
     return records.map(closedBudgetFromRecord)
   }
 
-  async closeMonth(closed: ClosedBudget, open: OpenBudget): Promise<void> {
-    await this.db.transaction('rw', this.db.budgets, async () => {
-      await this.db.budgets.put(budgetToRecord(closed))
-      await this.db.budgets.put(budgetToRecord(open))
-    })
-  }
 }

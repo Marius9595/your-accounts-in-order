@@ -18,7 +18,8 @@
     "overAllocated": "La asignación supera el disponible inicial.",
     "accounts": "Cuentas presupuestarias",
     "manageAccounts": "Gestionar cuentas",
-    "negativeBalance": "Hay cuentas con saldo negativo."
+    "negativeBalance": "Hay cuentas con saldo negativo.",
+    "closeMonth": "Cerrar mes"
   },
   "commitments": {
     "title": "Fijos",
@@ -85,5 +86,28 @@
     "archive": "Archivar",
     "reactivate": "Reactivar"
   },
-  "monthClosing": { "title": "Cierre del mes" }
+  "monthClosing": {
+    "title": "Cierre del mes",
+    "back": "Volver a cuentas",
+    "loading": "Preparando el cierre…",
+    "noBudget": "No hay un presupuesto abierto.",
+    "loadError": "No se ha podido preparar el cierre. Comprueba los datos y vuelve a intentarlo.",
+    "period": "Mes que se cerrará: {{month}}",
+    "surplus": "Excedente consolidado",
+    "surplusExplanation": "El excedente no se arrastra al mes siguiente.",
+    "deficit": "Resultado negativo",
+    "deficitExplanation": "El mes termina en negativo; no hay excedente para transferir.",
+    "finished": "Compromisos a plazos que finalizan",
+    "noneFinished": "No finaliza ningún compromiso a plazos.",
+    "released": "Liquidez mensual liberada",
+    "pending": "Quedan {{amount}} en compromisos pendientes. El cierre no los marcará como pagados.",
+    "backupWarning": "Las copias de seguridad todavía no están disponibles en la aplicación. Esta acción no se puede deshacer.",
+    "acknowledge": "He revisado el resumen y entiendo que el cierre es irreversible y no hay copia de seguridad disponible.",
+    "stale": "El presupuesto o los gastos han cambiado. Actualiza el resumen y revísalo antes de cerrar.",
+    "saveError": "No se ha podido cerrar el mes. Recarga el resumen antes de volver a intentarlo.",
+    "refresh": "Actualizar resumen",
+    "closing": "Cerrando mes…",
+    "confirm": "Confirmar cierre",
+    "success": "Mes cerrado. Se ha abierto {{month}}."
+  }
 }

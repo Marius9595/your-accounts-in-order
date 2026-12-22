@@ -7,6 +7,7 @@ import { Income } from '../domain/Income'
 import { OpenBudget } from '../domain/OpenBudget'
 import { InMemoryBudgetRepository } from '../infrastructure/InMemoryBudgetRepository'
 import { InMemoryExpenseRepository } from '../../expenses/infrastructure/InMemoryExpenseRepository'
+import { InMemoryMonthClosingRepository } from '../infrastructure/InMemoryMonthClosingRepository'
 import { CloseMonth } from './CloseMonth'
 
 describe('CloseMonth', () => {
@@ -21,13 +22,10 @@ describe('CloseMonth', () => {
     const budgets = new InMemoryBudgetRepository()
     const expenses = new InMemoryExpenseRepository()
     await budgets.saveOpen(budget)
-    const closeMonth = new CloseMonth(
-      budgets,
-      expenses,
-      { now: () => new Date('2026-12-31T12:00:00Z') },
-    )
+    const closeMonth = new CloseMonth(new InMemoryMonthClosingRepository(budgets, expenses), { now: () => new Date('2026-12-31T12:00:00Z') })
+    const preview = await closeMonth.preview(period)
 
-    const result = await closeMonth.execute(period)
+    const result = await closeMonth.execute(preview)
 
     expect(result.closed.period.equals(period)).toBe(true)
     expect(result.open.period.equals(period.next())).toBe(true)

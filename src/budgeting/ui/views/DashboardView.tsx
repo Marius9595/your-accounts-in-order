@@ -88,6 +88,7 @@ export function DashboardView({ state, initializing, initializationFailed, onIni
           ))}
         </ul>
       </section>
+      <Link className={styles.manageLink} to={localizedPath(locale, 'monthClosing')}>{t('dashboard.closeMonth')}</Link>
     </section>
   )
 }

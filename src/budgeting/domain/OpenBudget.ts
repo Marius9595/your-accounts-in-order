@@ -130,6 +130,14 @@ export class OpenBudget {
       .reduce((total, obligation) => total.add(obligation.monthlyAmount), Money.zero())
   }
 
+  closingReport(transactions: readonly BudgetTransaction[]): ClosingReport {
+    const finishing = this.obligations
+      .filter((obligation) => obligation.schedule.kind === 'INSTALLMENT' && obligation.schedule.remainingPayments === 1)
+    const monthlyLiquidityReleased = finishing
+      .reduce((total, obligation) => total.add(obligation.monthlyAmount), Money.zero())
+    return ClosingReport.create(this.availableNow(transactions), finishing, monthlyLiquidityReleased)
+  }
+
   close(
     transactions: readonly BudgetTransaction[],
     closedAt: Date,
@@ -144,26 +152,19 @@ export class OpenBudget {
   ): { budget: ClosedBudget; report: ClosingReport } {
     const transactions = Array.isArray(first) ? first : second as readonly BudgetTransaction[]
     const closedAt = first instanceof Date ? first : second as Date
-    const surplus = this.availableNow(transactions)
-    const finishing = this.obligations
-      .filter((obligation) => obligation.schedule.kind === 'INSTALLMENT' && obligation.schedule.remainingPayments === 1)
-    const monthlyLiquidityReleased = finishing
-      .reduce((total, obligation) => total.add(obligation.monthlyAmount), Money.zero())
-    const nextAccounts = this.accounts.map((account) =>
-      account.status === 'ARCHIVED' ? account : account,
-    )
+    const report = this.closingReport(transactions)
 
     const budget = ClosedBudget.create(
       this.period,
       this.incomes,
       this.obligations,
-      nextAccounts,
-      surplus,
+      this.accounts,
+      report.surplus,
       closedAt,
     )
     return {
       budget,
-      report: ClosingReport.create(surplus, finishing, monthlyLiquidityReleased),
+      report,
     }
   }
 
@@ -172,9 +173,7 @@ export class OpenBudget {
     const nextObligations = this.obligations
       .map((obligation) => obligation.resetForNewMonth())
       .filter((obligation): obligation is FixedObligation => obligation !== null)
-    const nextAccounts = this.accounts.map((account) =>
-      account.status === 'ACTIVE' ? account : account,
-    )
+    const nextAccounts = this.accounts.filter((account) => account.status === 'ACTIVE')
     return OpenBudget.create(period, this.incomes, nextObligations, nextAccounts)
   }
 }

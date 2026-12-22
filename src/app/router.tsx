@@ -6,7 +6,7 @@ import { SettingsView } from '../shared/ui/shell/SettingsView'
 import { DashboardPage } from './DashboardPage'
 import { CommitmentsPage } from './CommitmentsPage'
 import { AccountsCatalogPage } from './AccountsCatalogPage'
-import { MonthClosingView } from '../budgeting/ui/views/MonthClosingView'
+import { MonthClosingPage } from './MonthClosingPage'
 import { ExpensesLedgerPage } from './ExpensesLedgerPage'
 import { AnalyticsView } from '../analytics/ui/views/AnalyticsView'
 import { QuickExpense } from './QuickExpense'
@@ -33,8 +33,8 @@ export const router = createBrowserRouter([
       { path: routeSlugs.commitments.en, element: <CommitmentsPage /> },
       { path: routeSlugs.accountsCatalog.es, element: <AccountsCatalogPage /> },
       { path: routeSlugs.accountsCatalog.en, element: <AccountsCatalogPage /> },
-      { path: routeSlugs.monthClosing.es, element: <MonthClosingView /> },
-      { path: routeSlugs.monthClosing.en, element: <MonthClosingView /> },
+      { path: routeSlugs.monthClosing.es, element: <MonthClosingPage /> },
+      { path: routeSlugs.monthClosing.en, element: <MonthClosingPage /> },
       { path: routeSlugs.expenses.es, element: <ExpensesLedgerPage /> },
       { path: routeSlugs.expenses.en, element: <ExpensesLedgerPage /> },
       { path: routeSlugs.analytics.es, element: <AnalyticsView /> },

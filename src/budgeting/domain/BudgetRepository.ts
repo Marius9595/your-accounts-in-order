@@ -11,5 +11,4 @@ export interface BudgetRepository {
   saveOpen(budget: OpenBudget): Promise<void>
   saveClosed(budget: ClosedBudget): Promise<void>
   listClosed(): Promise<ClosedBudget[]>
-  closeMonth(closed: ClosedBudget, open: OpenBudget): Promise<void>
 }

@@ -71,7 +71,8 @@ describe.each(implementations)('AccountBudgetRepository ($name)', ({ create }) =
     const budget = OpenBudget.create(period, [], [], [Account.residual('other', 'Other'), account])
     await fixture.budgets.initialize(budget)
     const closed = budget.close([], new Date('2026-11-30T12:00:00Z')).budget
-    await fixture.budgets.closeMonth(closed, budget.openNextMonth(period.next()))
+    await fixture.budgets.saveClosed(closed)
+    await fixture.budgets.saveOpen(budget.openNextMonth(period.next()))
 
     await fixture.accountBudget.change(account.id, (current) => current.archive())
     const archived = await fixture.accounts.get(account.id)

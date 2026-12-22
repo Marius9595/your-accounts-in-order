@@ -72,7 +72,8 @@ describe('ManageObligations', () => {
       FixedObligation.installment('last', 'Last', Money.fromCents(50), 1),
     ], [Account.residual('residual')])
     const closed = budget.close([], new Date('2026-12-31T12:00:00Z')).budget
-    await budgets.closeMonth(closed, budget.openNextMonth(period.next()))
+    await budgets.saveClosed(closed)
+    await budgets.saveOpen(budget.openNextMonth(period.next()))
     const manage = new ManageObligations(budgets)
 
     const next = await manage.edit(period.next(), 'loan', 'Loan updated', Money.fromCents(200), { kind: 'INSTALLMENT', remainingPayments: 1 })

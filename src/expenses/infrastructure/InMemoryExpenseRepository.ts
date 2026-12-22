@@ -6,6 +6,10 @@ export class InMemoryExpenseRepository implements ExpenseRepository {
   private readonly transactions = new Map<string, Transaction>()
 
   async listByPeriod(period: FiscalMonth): Promise<Transaction[]> {
+    return this.findByPeriod(period)
+  }
+
+  findByPeriod(period: FiscalMonth): Transaction[] {
     return [...this.transactions.values()]
       .filter((transaction) => transaction.period.equals(period))
       .sort((left, right) => right.bookedAt.getTime() - left.bookedAt.getTime())

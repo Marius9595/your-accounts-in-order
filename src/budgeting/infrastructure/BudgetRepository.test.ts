@@ -141,18 +141,4 @@ describe.each(implementations)('BudgetRepository ($name)', ({ create }) => {
     expect(await repository.getOpen(budget.period)).toBeNull()
   })
 
-  it('replaces the open month with its snapshot and opens the next month', async () => {
-    const budget = createBudget(FiscalMonth.of(2026, 12))
-    const closed = budget.close([], new Date('2026-12-31T12:00:00Z')).budget
-    const next = budget.openNextMonth(budget.period.next())
-    await repository.saveOpen(budget)
-
-    await repository.closeMonth(closed, next)
-    const storedClosed = await repository.getClosed(budget.period)
-    const storedNext = await repository.getOpen(next.period)
-
-    expect(storedClosed).toEqual(closed)
-    expect(storedNext).toEqual(next)
-    expect(await repository.getOpen(budget.period)).toBeNull()
-  })
 })

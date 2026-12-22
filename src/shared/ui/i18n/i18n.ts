@@ -30,6 +30,7 @@ declare module 'i18next' {
           accounts: string
           manageAccounts: string
           negativeBalance: string
+          closeMonth: string
         }
         commitments: {
           title: string
@@ -96,7 +97,30 @@ declare module 'i18next' {
           archive: string
           reactivate: string
         }
-        monthClosing: { title: string }
+        monthClosing: {
+          title: string
+          back: string
+          loading: string
+          noBudget: string
+          loadError: string
+          period: string
+          surplus: string
+          surplusExplanation: string
+          deficit: string
+          deficitExplanation: string
+          finished: string
+          noneFinished: string
+          released: string
+          pending: string
+          backupWarning: string
+          acknowledge: string
+          stale: string
+          saveError: string
+          refresh: string
+          closing: string
+          confirm: string
+          success: string
+        }
       }
       expenses: {
         title: string
