@@ -1,0 +1,20 @@
+{
+  "appName": "Mis Cuentas",
+  "nav": {
+    "dashboard": "Cuentas",
+    "commitments": "Fijos",
+    "expenses": "Gastos",
+    "analytics": "Análisis",
+    "settings": "Ajustes"
+  },
+  "shell": {
+    "updateAvailable": "Hay una nueva versión disponible.",
+    "update": "Actualizar",
+    "offline": "Modo sin conexión"
+  },
+  "settings": {
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  }
+}

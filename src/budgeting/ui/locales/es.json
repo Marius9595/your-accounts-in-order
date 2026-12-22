@@ -1,0 +1,9 @@
+{
+  "dashboard": {
+    "title": "Cuentas",
+    "empty": "Todavía no hay cuentas presupuestarias."
+  },
+  "commitments": { "title": "Compromisos fijos" },
+  "accountsCatalog": { "title": "Gestionar cuentas" },
+  "monthClosing": { "title": "Cierre del mes" }
+}

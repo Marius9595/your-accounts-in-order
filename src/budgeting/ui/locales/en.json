@@ -1,0 +1,9 @@
+{
+  "dashboard": {
+    "title": "Accounts",
+    "empty": "No budget accounts yet."
+  },
+  "commitments": { "title": "Fixed commitments" },
+  "accountsCatalog": { "title": "Manage accounts" },
+  "monthClosing": { "title": "Month closing" }
+}

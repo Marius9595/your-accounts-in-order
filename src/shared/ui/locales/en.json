@@ -1,0 +1,20 @@
+{
+  "appName": "My Accounts",
+  "nav": {
+    "dashboard": "Accounts",
+    "commitments": "Fixed",
+    "expenses": "Expenses",
+    "analytics": "Analytics",
+    "settings": "Settings"
+  },
+  "shell": {
+    "updateAvailable": "A new version is available.",
+    "update": "Update",
+    "offline": "Offline mode"
+  },
+  "settings": {
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  }
+}
