@@ -101,6 +101,31 @@ declare module 'i18next' {
       expenses: {
         title: string
         empty: string
+        ledger: {
+          loading: string
+          loadError: string
+          retry: string
+          invalid: string
+          saveError: string
+          search: string
+          accountFilter: string
+          allAccounts: string
+          periodFilter: string
+          allPeriods: string
+          currentPeriod: string
+          archived: string
+          searching: string
+          empty: string
+          noDescription: string
+          unknownAccount: string
+          historical: string
+          edit: string
+          delete: string
+          save: string
+          cancel: string
+          confirmDelete: string
+          confirm: string
+        }
         quick: {
           open: string
           title: string
@@ -116,7 +141,6 @@ declare module 'i18next' {
           date: string
           description: string
           period: string
-          ledgerPending: string
           save: string
         }
       }

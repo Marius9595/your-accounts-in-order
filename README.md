@@ -6,6 +6,6 @@ A local-first PWA for monthly zero-based budgeting, with Spanish and English sup
 
 ## Estado actual / Current status
 
-El panel permite crear el primer presupuesto y gestionar sus cuentas. En Fijos se pueden gestionar ingresos y compromisos del mes abierto. El botón flotante permite registrar gastos; el diario y el cierre seguro aún están pendientes, por lo que la aplicación no está lista para uso financiero real.
+El panel permite crear el primer presupuesto y gestionar sus cuentas. En Fijos se pueden gestionar ingresos y compromisos. El diario permite consultar el histórico y editar gastos del mes abierto. El cierre seguro y las copias de seguridad aún están pendientes; la aplicación no está lista para uso financiero real.
 
-The dashboard creates the first budget and manages its accounts. Fixed income and commitments can be managed for the open month. The floating button records expenses; the ledger and safe month closing are still pending, so the app is not ready for real financial use.
+The dashboard creates the first budget and manages its accounts. Fixed income and commitments can be managed for the open month. The ledger supports historical search and editing open-month expenses. Safe month closing and backups are still pending; the app is not ready for real financial use.

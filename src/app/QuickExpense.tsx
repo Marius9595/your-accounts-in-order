@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { OpenBudget } from '../budgeting/domain/OpenBudget'
 import { Money } from '../shared/domain/Money'
+import { parseCalendarDate } from '../shared/ui/i18n/calendarDate'
 import { useAppServices, useExpenseChanges } from './AppServicesProvider'
 import styles from './QuickExpense.module.css'
 
@@ -12,16 +13,6 @@ type State =
 
 function localDate(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
-}
-
-function parseDate(value: string): Date {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new RangeError('Invalid expense date')
-  // Store the selected calendar day in UTC so it remains in the same budget period.
-  const date = new Date(`${value}T12:00:00.000Z`)
-  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
-    throw new RangeError('Invalid expense date')
-  }
-  return date
 }
 
 export function QuickExpense() {
@@ -72,7 +63,7 @@ function QuickExpenseDialog({ onClose }: { onClose(): void }) {
       if (typeof amount !== 'string' || typeof account !== 'string' || typeof date !== 'string' || typeof description !== 'string') {
         throw new RangeError('Missing expense fields')
       }
-      await registerExpense.execute(Money.fromDecimal(amount), account, state.budget.period, description, parseDate(date))
+      await registerExpense.execute(Money.fromDecimal(amount), account, state.budget.period, description, parseCalendarDate(date))
       notify()
       onClose()
     } catch (cause: unknown) {
@@ -109,7 +100,6 @@ function QuickExpenseDialog({ onClose }: { onClose(): void }) {
             <label>{t('quick.date')}<input name="date" type="date" defaultValue={state.today} required disabled={busy} /></label>
             <label>{t('quick.description')}<input name="description" maxLength={200} disabled={busy} /></label>
             <p>{t('quick.period', { period: state.budget.period.toKey() })}</p>
-            <p>{t('quick.ledgerPending')}</p>
             <button type="submit" className={styles.save} disabled={busy}>{t('quick.save')}</button>
           </form>
         )}

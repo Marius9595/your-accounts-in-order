@@ -87,6 +87,90 @@ describe.each(implementations)('ExpenseEntryRepository ($name)', ({ create }) =>
     expect(await fixture.expenses.get(original.id)).toEqual(original)
   })
 
+  it('updates and removes an expense in the open budget', async () => {
+    const original = expense('one')
+    await fixture.entries.create(original)
+
+    const updated = await fixture.entries.change('one', (current) => current.editAmount(Money.fromCents(2500)).editAccount('other'))
+    const stored = await fixture.expenses.get('one')
+    await fixture.entries.remove('one')
+
+    expect(updated.amount.cents).toBe(2500)
+    expect(stored?.accountId).toBe('other')
+    expect(await fixture.expenses.get('one')).toBeNull()
+  })
+
+  it('allows retaining an archived account but rejects reassignment to one', async () => {
+    const archived = expense('archived', 'old')
+    const active = expense('active')
+    await fixture.expenses.save(archived)
+    await fixture.entries.create(active)
+
+    const retained = await fixture.entries.change('archived', (current) => current.editDescription('Updated'))
+    const reassign = fixture.entries.change('active', (current) => current.editAccount('old'))
+
+    expect(retained.description).toBe('Updated')
+    await expect(reassign).rejects.toThrow(RangeError)
+    expect(await fixture.expenses.get('active')).toEqual(active)
+  })
+
+  it('preserves both concurrent changes to an expense', async () => {
+    await fixture.entries.create(expense('one'))
+
+    await Promise.all([
+      fixture.entries.change('one', (current) => current.editAmount(Money.fromCents(3000))),
+      fixture.entries.change('one', (current) => current.editDescription('Updated')),
+    ])
+    const stored = await fixture.expenses.get('one')
+
+    expect(stored?.amount.cents).toBe(3000)
+    expect(stored?.description).toBe('Updated')
+  })
+
+  it('rejects changing the identity or period of an expense', async () => {
+    const original = expense('one')
+    await fixture.entries.create(original)
+    const moved = Transaction.create('one', original.amount, 'food', period.next(), new Date('2027-01-01T12:00:00Z'), 'Moved')
+
+    const changeId = fixture.entries.change('one', () => expense('two'))
+    const changePeriod = fixture.entries.change('one', () => moved)
+
+    await expect(changeId).rejects.toThrow(RangeError)
+    await expect(changePeriod).rejects.toThrow(RangeError)
+    expect(await fixture.expenses.get('one')).toEqual(original)
+  })
+
+  it('rejects invalid dates and missing expenses without changing stored data', async () => {
+    const original = expense('one')
+    await fixture.entries.create(original)
+
+    const invalid = fixture.entries.change('one', (current) => current.editDate(new Date('2027-01-01T12:00:00Z')))
+    const missingEdit = fixture.entries.change('missing', (current) => current)
+    const missingRemove = fixture.entries.remove('missing')
+
+    await expect(invalid).rejects.toThrow(RangeError)
+    await expect(missingEdit).rejects.toThrow(RangeError)
+    await expect(missingRemove).rejects.toThrow(RangeError)
+    expect(await fixture.expenses.get('one')).toEqual(original)
+  })
+
+  it('rejects editing or removing a closed-month expense', async () => {
+    const original = expense('one')
+    await fixture.entries.create(original)
+    const budget = await fixture.budgets.getOpen(period)
+    if (!budget) throw new Error('Missing test budget')
+    const closed = budget.close([original], new Date('2026-12-31T12:00:00Z')).budget
+    await fixture.budgets.closeMonth(closed, budget.openNextMonth(period.next()))
+
+    const edit = fixture.entries.change('one', (current) => current.editDescription('Changed'))
+    const remove = fixture.entries.remove('one')
+
+    await expect(edit).rejects.toThrow(RangeError)
+    await expect(remove).rejects.toThrow(RangeError)
+    expect(await fixture.expenses.get('one')).toEqual(original)
+    expect(await fixture.budgets.getClosed(period)).toEqual(closed)
+  })
+
   it('rejects expenses in a closed period without changing the historical snapshot', async () => {
     const budget = await fixture.budgets.getOpen(period)
     if (!budget) throw new Error('Missing test budget')

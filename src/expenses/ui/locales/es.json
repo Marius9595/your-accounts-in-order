@@ -1,6 +1,31 @@
 {
   "title": "Gastos",
-  "empty": "El diario de gastos estará disponible próximamente.",
+  "empty": "Todavía no hay gastos registrados.",
+  "ledger": {
+    "loading": "Cargando diario…",
+    "loadError": "No se ha podido cargar el diario.",
+    "retry": "Reintentar",
+    "invalid": "Comprueba el importe, la cuenta y la fecha del mes abierto. Si el mes ha cambiado, recarga la página.",
+    "saveError": "No se ha podido guardar el cambio. Vuelve a intentarlo.",
+    "search": "Buscar por descripción",
+    "accountFilter": "Filtrar por cuenta",
+    "allAccounts": "Todas las cuentas",
+    "periodFilter": "Periodo",
+    "allPeriods": "Todo el histórico",
+    "currentPeriod": "Mes abierto",
+    "archived": "Archivada",
+    "searching": "Actualizando resultados…",
+    "empty": "No hay gastos que coincidan con los filtros.",
+    "noDescription": "Sin descripción",
+    "unknownAccount": "Cuenta no disponible ({{id}})",
+    "historical": "Mes cerrado: solo lectura",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "confirmDelete": "¿Eliminar este gasto del mes abierto?",
+    "confirm": "Confirmar eliminación"
+  },
   "quick": {
     "open": "Registrar gasto",
     "title": "Nuevo gasto",
@@ -16,7 +41,6 @@
     "date": "Fecha",
     "description": "Descripción",
     "period": "Mes abierto: {{period}}",
-    "ledgerPending": "Todavía no se pueden consultar, editar ni eliminar gastos desde la aplicación.",
     "save": "Registrar gasto"
   }
 }

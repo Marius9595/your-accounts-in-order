@@ -32,6 +32,18 @@ export class InMemoryExpenseRepository implements ExpenseRepository {
     this.transactions.set(transaction.id, transaction)
   }
 
+  find(id: string): Transaction | undefined {
+    return this.transactions.get(id)
+  }
+
+  replace(transaction: Transaction): void {
+    this.transactions.set(transaction.id, transaction)
+  }
+
+  remove(id: string): void {
+    this.transactions.delete(id)
+  }
+
   async delete(id: string): Promise<void> {
     this.transactions.delete(id)
   }

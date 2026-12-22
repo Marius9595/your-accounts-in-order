@@ -1,6 +1,31 @@
 {
   "title": "Expenses",
-  "empty": "The expense ledger is coming soon.",
+  "empty": "No expenses recorded yet.",
+  "ledger": {
+    "loading": "Loading ledger…",
+    "loadError": "Could not load the ledger.",
+    "retry": "Try again",
+    "invalid": "Check the amount, account and date in the open month. If the month has changed, reload the page.",
+    "saveError": "Could not save your change. Try again.",
+    "search": "Search descriptions",
+    "accountFilter": "Filter by account",
+    "allAccounts": "All accounts",
+    "periodFilter": "Period",
+    "allPeriods": "All history",
+    "currentPeriod": "Open month",
+    "archived": "Archived",
+    "searching": "Updating results…",
+    "empty": "No expenses match the filters.",
+    "noDescription": "No description",
+    "unknownAccount": "Unavailable account ({{id}})",
+    "historical": "Closed month: read only",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirmDelete": "Remove this expense from the open month?",
+    "confirm": "Confirm removal"
+  },
   "quick": {
     "open": "Record expense",
     "title": "New expense",
@@ -16,7 +41,6 @@
     "date": "Date",
     "description": "Description",
     "period": "Open month: {{period}}",
-    "ledgerPending": "Expenses cannot yet be viewed, edited or deleted in the app.",
     "save": "Record expense"
   }
 }

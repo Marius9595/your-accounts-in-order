@@ -1,0 +1,14 @@
+.ledger { display: grid; gap: var(--space-4); }
+.ledger h1, .ledger h2, .ledger p { margin: 0; }
+.ledger h1 { font-size: 2rem; }
+.ledger h2 { font-size: 1.1rem; }
+.filters, .form, .list { display: grid; gap: var(--space-3); }
+.filters label, .form label { display: grid; gap: var(--space-1); font-family: system-ui, sans-serif; font-size: .85rem; }
+.filters input, .filters select, .form input, .form select { width: 100%; min-width: 0; min-height: 44px; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); }
+.card { display: grid; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-raised); }
+.card p { font-family: system-ui, sans-serif; font-size: .85rem; color: var(--muted); }
+.ledger button { min-height: 44px; padding: var(--space-2) var(--space-4); border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--ink); color: var(--paper); cursor: pointer; }
+.ledger button:disabled { opacity: .6; cursor: wait; }
+.ledger .secondary { background: transparent; color: var(--ink); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.error { color: var(--danger); }

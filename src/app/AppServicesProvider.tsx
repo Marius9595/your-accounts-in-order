@@ -21,6 +21,7 @@ import { RegisterExpense } from '../expenses/application/RegisterExpense'
 import { UpdateExpense } from '../expenses/application/UpdateExpense'
 import { DeleteExpense } from '../expenses/application/DeleteExpense'
 import { SearchExpenses } from '../expenses/application/SearchExpenses'
+import { GetExpenseLedger } from '../expenses/application/GetExpenseLedger'
 
 interface Services {
   idGenerator: IdGenerator
@@ -36,6 +37,7 @@ interface Services {
   updateExpense: UpdateExpense
   deleteExpense: DeleteExpense
   searchExpenses: SearchExpenses
+  getExpenseLedger: GetExpenseLedger
 }
 
 const ServicesContext = createContext<Services | null>(null)
@@ -47,6 +49,7 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
     const budgets = new DexieBudgetRepository(financeDb)
     const accounts = new DexieAccountRepository(financeDb)
     const expenses = new DexieExpenseRepository(financeDb)
+    const expenseEntries = new DexieExpenseEntryRepository(financeDb)
     const bankBuffer = new DexieBankBufferRepository(financeDb)
     const clock = new SystemClock()
     const idGenerator = new CryptoIdGenerator()
@@ -61,10 +64,11 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
       manageObligations: new ManageObligations(budgets),
       manageIncomes: new ManageIncomes(budgets),
       closeMonth: new CloseMonth(budgets, expenses, clock),
-      registerExpense: new RegisterExpense(new DexieExpenseEntryRepository(financeDb), clock, idGenerator),
-      updateExpense: new UpdateExpense(expenses),
-      deleteExpense: new DeleteExpense(expenses),
+      registerExpense: new RegisterExpense(expenseEntries, clock, idGenerator),
+      updateExpense: new UpdateExpense(expenseEntries),
+      deleteExpense: new DeleteExpense(expenseEntries),
       searchExpenses: new SearchExpenses(expenses),
+      getExpenseLedger: new GetExpenseLedger(budgets, accounts, expenses),
     }
   }, [])
 

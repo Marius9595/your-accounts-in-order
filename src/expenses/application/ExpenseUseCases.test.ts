@@ -45,9 +45,10 @@ describe('Expense use cases', () => {
       { now: () => new Date('2026-12-20T12:00:00Z') },
       { generate: () => 'tx-1' },
     )
-    const update = new UpdateExpense(expenses)
+    const entries = new InMemoryExpenseEntryRepository(budgets, expenses)
+    const update = new UpdateExpense(entries)
     const search = new SearchExpenses(expenses)
-    const deleteExpense = new DeleteExpense(expenses)
+    const deleteExpense = new DeleteExpense(entries)
 
     const registered = await register.execute(
       Money.fromEuros(42.5),

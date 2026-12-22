@@ -1,11 +1,9 @@
-import type { ExpenseRepository } from '../domain/ExpenseRepository'
+import type { ExpenseEntryRepository } from '../domain/ExpenseEntryRepository'
 
 export class DeleteExpense {
-  constructor(private readonly expenses: ExpenseRepository) {}
+  constructor(private readonly expenses: ExpenseEntryRepository) {}
 
   async execute(id: string): Promise<void> {
-    const transaction = await this.expenses.get(id)
-    if (!transaction) throw new RangeError(`Unknown transaction: ${id}`)
-    await this.expenses.delete(id)
+    await this.expenses.remove(id)
   }
 }
