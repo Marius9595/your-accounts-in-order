@@ -19,6 +19,16 @@
     "light": "Light",
     "dark": "Dark"
   },
+  "storagePersistence": {
+    "title": "Local storage protection",
+    "checking": "Checking storage protection…",
+    "persistent": "The browser granted persistent storage: it should not automatically remove this data to free up space.",
+    "bestEffort": "The browser did not grant persistent storage and may remove data to free up space.",
+    "unsupported": "This browser cannot request persistent storage; it may remove data to free up space.",
+    "error": "Could not check or request persistent storage.",
+    "backupReminder": "This protection does not prevent manual deletion, device loss or other failures. Keep JSON backups somewhere else safe.",
+    "retry": "Request protection again"
+  },
   "bankBuffer": {
     "title": "Fixed bank buffer",
     "explanation": "The buffer is added to the expected bank balance; it does not change the available budget.",

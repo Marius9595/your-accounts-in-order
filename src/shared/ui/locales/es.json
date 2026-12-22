@@ -19,6 +19,16 @@
     "light": "Claro",
     "dark": "Oscuro"
   },
+  "storagePersistence": {
+    "title": "Protección del almacenamiento local",
+    "checking": "Comprobando la protección del almacenamiento…",
+    "persistent": "El navegador ha concedido almacenamiento persistente: no debería eliminar estos datos automáticamente para liberar espacio.",
+    "bestEffort": "El navegador no ha concedido almacenamiento persistente y podría eliminar los datos para liberar espacio.",
+    "unsupported": "Este navegador no permite solicitar almacenamiento persistente; podría eliminar los datos para liberar espacio.",
+    "error": "No se ha podido comprobar o solicitar almacenamiento persistente.",
+    "backupReminder": "Esta protección no evita el borrado manual, la pérdida del dispositivo ni otros fallos. Guarda copias JSON en otro lugar seguro.",
+    "retry": "Volver a solicitar protección"
+  },
   "bankBuffer": {
     "title": "Colchón fijo bancario",
     "explanation": "El colchón se añade al saldo esperado en banco; no modifica el presupuesto disponible.",

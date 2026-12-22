@@ -26,6 +26,10 @@ Tras la primera carga online, la aplicación puede abrirse y guardar datos sin c
 
 After the first online load, the app can open and save data offline. When an update is available, save pending changes in all tabs first: selecting “Update” reloads the app. Browser storage can be cleared; keep external JSON backups. Installation and offline behavior on real devices, and HTTPS deployment, still need verification.
 
+En Ajustes se muestra si el navegador concedió almacenamiento persistente y se puede reintentar la solicitud. Esto no sustituye las copias de seguridad: no protege del borrado manual ni de la pérdida del dispositivo.
+
+Settings shows whether the browser granted persistent storage and allows retrying the request. This is not a substitute for backups: it does not protect against manual deletion or device loss.
+
 Los textos que podrían interpretarse como fórmulas se preceden de un apóstrofo. Los importes se exportan con precisión de céntimos, pero Excel puede redondear números de más de 15 dígitos significativos.
 
 Text that could be interpreted as a formula is prefixed with an apostrophe. Amounts are exported to exact cents, but Excel may round numbers exceeding 15 significant digits.

@@ -5,6 +5,7 @@ import { SettingsView } from '../shared/ui/shell/SettingsView'
 import { useCurrentLocale } from '../shared/ui/routing/useLocalizedNav'
 import { useAppServices, useExpenseChanges } from './AppServicesProvider'
 import { BankBufferSettings } from './BankBufferSettings'
+import { StoragePersistenceSettings } from './StoragePersistenceSettings'
 import styles from './SettingsPage.module.css'
 
 function downloadFile(contents: string, type: string, filename: string) {
@@ -94,6 +95,7 @@ export function SettingsPage() {
     <>
       <SettingsView />
       <BankBufferSettings key={bufferRevision} busy={busy} setBusy={setBusy} />
+      <StoragePersistenceSettings />
       <section className={styles.backup}>
         <h2>{t('backup.title')}</h2>
         <p>{t('backup.description')}</p>
