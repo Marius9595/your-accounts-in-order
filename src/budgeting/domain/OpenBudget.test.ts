@@ -29,6 +29,20 @@ describe('OpenBudget', () => {
     expect(residualAllocation.cents).toBe(32449)
   })
 
+  it('totals monthly obligations by horizon regardless of payment status', () => {
+    const budget = OpenBudget.create(FiscalMonth.of(2026, 12), [], [
+      FixedObligation.recurring('rent', 'Rent', Money.fromCents(100), 'PAID'),
+      FixedObligation.installment('short', 'Short', Money.fromCents(200), 6),
+      FixedObligation.installment('medium', 'Medium', Money.fromCents(300), 24),
+      FixedObligation.installment('long', 'Long', Money.fromCents(400), 25),
+    ], [Account.residual('residual')])
+
+    const totals = (['FIXED', 'SHORT_TERM', 'MEDIUM_TERM', 'LONG_TERM'] as const)
+      .map((horizon) => budget.totalObligationsByHorizon(horizon).cents)
+
+    expect(totals).toEqual([100, 200, 300, 400])
+  })
+
   it('detects over-allocation', () => {
     const residual = Account.residual('residual')
     const tooMuch = Account.capped('too-much', 'Too much', Money.fromEuros(800))

@@ -50,7 +50,30 @@ declare module 'i18next' {
           confirmRemove: string
           confirm: string
           cancel: string
-          obligationsComingSoon: string
+        }
+        obligations: {
+          title: string
+          pendingTotal: string
+          fixed: string
+          shortTerm: string
+          mediumTerm: string
+          longTerm: string
+          filterHorizon: string
+          filterStatus: string
+          all: string
+          pending: string
+          paidStatus: string
+          paid: string
+          empty: string
+          editor: string
+          new: string
+          type: string
+          recurring: string
+          installment: string
+          remainingPayments: string
+          remainingLiability: string
+          create: string
+          confirmRemove: string
         }
         accountsCatalog: {
           title: string

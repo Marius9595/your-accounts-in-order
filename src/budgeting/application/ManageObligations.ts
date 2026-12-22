@@ -1,16 +1,14 @@
 import type { FiscalMonth } from '../../shared/domain/FiscalMonth'
 import type { Money } from '../../shared/domain/Money'
 import type { BudgetRepository } from '../domain/BudgetRepository'
-import { FixedObligation, type SettlementStatus } from '../domain/FixedObligation'
+import { FixedObligation, type PaymentSchedule, type SettlementStatus } from '../domain/FixedObligation'
 import { OpenBudget } from '../domain/OpenBudget'
 
 export class ManageObligations {
   constructor(private readonly budgets: BudgetRepository) {}
 
   async addRecurring(period: FiscalMonth, id: string, name: string, amount: Money): Promise<OpenBudget> {
-    const budget = await this.requireOpen(period)
-    const obligation = FixedObligation.recurring(id, name, amount)
-    return this.saveWith(budget, [...budget.obligations, obligation])
+    return this.add(period, FixedObligation.recurring(id, name, amount))
   }
 
   async addInstallment(
@@ -20,40 +18,53 @@ export class ManageObligations {
     amount: Money,
     remainingPayments: number,
   ): Promise<OpenBudget> {
-    const budget = await this.requireOpen(period)
-    const obligation = FixedObligation.installment(id, name, amount, remainingPayments)
-    return this.saveWith(budget, [...budget.obligations, obligation])
+    return this.add(period, FixedObligation.installment(id, name, amount, remainingPayments))
   }
 
-  async setSettlement(period: FiscalMonth, id: string, status: SettlementStatus): Promise<OpenBudget> {
-    const budget = await this.requireOpen(period)
-    const obligation = budget.obligations.find((candidate) => candidate.id === id)
-    if (!obligation) throw new RangeError(`Unknown obligation: ${id}`)
-    const obligations = budget.obligations.map((candidate) =>
-      candidate.id === id ? candidate.setSettlement(status) : candidate,
-    )
-    return this.saveWith(budget, obligations)
+  edit(period: FiscalMonth, id: string, name: string, amount: Money, schedule: PaymentSchedule): Promise<OpenBudget> {
+    return this.change(period, id, (current) => schedule.kind === 'RECURRING'
+      ? FixedObligation.recurring(id, name, amount, current.settlementStatus)
+      : FixedObligation.installment(id, name, amount, schedule.remainingPayments, current.settlementStatus))
   }
 
-  async toggleSettlement(period: FiscalMonth, id: string): Promise<OpenBudget> {
-    const budget = await this.requireOpen(period)
-    const obligation = budget.obligations.find((candidate) => candidate.id === id)
-    if (!obligation) throw new RangeError(`Unknown obligation: ${id}`)
-    const obligations = budget.obligations.map((candidate) =>
-      candidate.id === id ? candidate.toggleSettlement() : candidate,
-    )
-    return this.saveWith(budget, obligations)
+  setSettlement(period: FiscalMonth, id: string, status: SettlementStatus): Promise<OpenBudget> {
+    return this.change(period, id, (obligation) => obligation.setSettlement(status))
   }
 
-  private async saveWith(budget: OpenBudget, obligations: readonly FixedObligation[]): Promise<OpenBudget> {
-    const updated = OpenBudget.create(budget.period, budget.incomes, obligations, budget.accounts)
-    await this.budgets.saveOpen(updated)
-    return updated
+  toggleSettlement(period: FiscalMonth, id: string): Promise<OpenBudget> {
+    return this.change(period, id, (obligation) => obligation.toggleSettlement())
   }
 
-  private async requireOpen(period: FiscalMonth): Promise<OpenBudget> {
-    const budget = await this.budgets.getOpen(period)
-    if (!budget) throw new RangeError(`No open budget for ${period.toKey()}`)
-    return budget
+  remove(period: FiscalMonth, id: string): Promise<OpenBudget> {
+    return this.change(period, id, () => null)
+  }
+
+  private add(period: FiscalMonth, obligation: FixedObligation): Promise<OpenBudget> {
+    return this.budgets.changeOpen(period, (budget) => {
+      if (budget.obligations.some((current) => current.id === obligation.id)) {
+        throw new RangeError('Duplicate obligation identifier')
+      }
+      return this.withObligations(budget, [...budget.obligations, obligation])
+    })
+  }
+
+  private change(
+    period: FiscalMonth,
+    id: string,
+    update: (obligation: FixedObligation) => FixedObligation | null,
+  ): Promise<OpenBudget> {
+    return this.budgets.changeOpen(period, (budget) => {
+      const current = budget.obligations.find((obligation) => obligation.id === id)
+      if (!current) throw new RangeError(`Unknown obligation: ${id}`)
+      const updated = update(current)
+      const obligations = budget.obligations.flatMap((obligation) =>
+        obligation.id === id ? (updated ? [updated] : []) : [obligation],
+      )
+      return this.withObligations(budget, obligations)
+    })
+  }
+
+  private withObligations(budget: OpenBudget, obligations: readonly FixedObligation[]): OpenBudget {
+    return OpenBudget.create(budget.period, budget.incomes, obligations, budget.accounts)
   }
 }

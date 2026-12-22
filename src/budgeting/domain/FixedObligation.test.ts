@@ -40,6 +40,14 @@ describe('FixedObligation', () => {
     expect(createInvalidInstallment).toThrow(RangeError)
   })
 
+  it('rejects installments whose remaining liability exceeds the supported money range', () => {
+    const createOversizedInstallment = () => FixedObligation.installment(
+      'loan', 'Loan', Money.fromCents(Number.MAX_SAFE_INTEGER), 2,
+    )
+
+    expect(createOversizedInstallment).toThrow(RangeError)
+  })
+
   it('toggles settlement without mutating the original obligation', () => {
     const obligation = FixedObligation.recurring(
       'rent',

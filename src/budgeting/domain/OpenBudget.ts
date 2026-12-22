@@ -3,7 +3,7 @@ import { Money } from '../../shared/domain/Money'
 import { Account } from './Account'
 import { ClosedBudget } from './ClosedBudget'
 import { ClosingReport } from './ClosingReport'
-import type { FixedObligation } from './FixedObligation'
+import type { FixedObligation, TermHorizon } from './FixedObligation'
 import type { Income } from './Income'
 
 export interface BudgetTransaction {
@@ -50,6 +50,12 @@ export class OpenBudget {
 
   totalFixedObligations(): Money {
     return this.obligations.reduce((total, obligation) => total.add(obligation.monthlyAmount), Money.zero())
+  }
+
+  totalObligationsByHorizon(horizon: TermHorizon): Money {
+    return this.obligations
+      .filter((obligation) => obligation.horizon() === horizon)
+      .reduce((total, obligation) => total.add(obligation.monthlyAmount), Money.zero())
   }
 
   totalPendingPayments(): Money {

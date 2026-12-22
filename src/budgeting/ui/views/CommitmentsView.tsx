@@ -6,6 +6,7 @@ import { formatMoney, formatMonth } from '../../../shared/ui/i18n/formatters'
 import { localizedPath } from '../../../shared/ui/routing/routes'
 import { useCurrentLocale } from '../../../shared/ui/routing/useLocalizedNav'
 import styles from './AccountsCatalogView.module.css'
+import { ObligationsSection, type ObligationInput } from './ObligationsSection'
 
 type State =
   | { status: 'loading' }
@@ -19,6 +20,10 @@ interface Props {
   onCreate(name: string, amount: string): Promise<boolean>
   onEdit(id: string, name: string, amount: string): Promise<boolean>
   onRemove(id: string): Promise<boolean>
+  onCreateObligation(input: ObligationInput): Promise<boolean>
+  onEditObligation(id: string, input: ObligationInput): Promise<boolean>
+  onSetPaid(id: string, paid: boolean): Promise<boolean>
+  onRemoveObligation(id: string): Promise<boolean>
 }
 
 function values(form: HTMLFormElement): { name: string; amount: string } {
@@ -28,7 +33,10 @@ function values(form: HTMLFormElement): { name: string; amount: string } {
   return { name: typeof name === 'string' ? name : '', amount: typeof amount === 'string' ? amount : '' }
 }
 
-export function CommitmentsView({ state, busy, actionError, onCreate, onEdit, onRemove }: Props) {
+export function CommitmentsView({
+  state, busy, actionError, onCreate, onEdit, onRemove,
+  onCreateObligation, onEditObligation, onSetPaid, onRemoveObligation,
+}: Props) {
   const { t } = useTranslation('budgeting')
   const locale = useCurrentLocale()
   const [removing, setRemoving] = useState<string | null>(null)
@@ -98,7 +106,8 @@ export function CommitmentsView({ state, busy, actionError, onCreate, onEdit, on
             <label>{t('commitments.amount')}<input name="amount" inputMode="decimal" defaultValue="0.00" required maxLength={20} disabled={busy} /></label>
             <button type="submit" disabled={busy}>{t('commitments.create')}</button>
           </form>
-          <p>{t('commitments.obligationsComingSoon')}</p>
+          <ObligationsSection budget={state.budget} busy={busy} onCreate={onCreateObligation}
+            onEdit={onEditObligation} onSetPaid={onSetPaid} onRemove={onRemoveObligation} />
         </>
       )}
     </section>

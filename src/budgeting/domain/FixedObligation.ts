@@ -19,7 +19,8 @@ export class FixedObligation {
   static recurring(id: string, name: string, monthlyAmount: Money, status: SettlementStatus = 'PENDING'): FixedObligation {
     if (!id.trim()) throw new RangeError('Obligation id is required')
     if (!name.trim()) throw new RangeError('Obligation name is required')
-    
+    if (monthlyAmount.isNegative()) throw new RangeError('Obligation amount must not be negative')
+
     return new FixedObligation(id, name, monthlyAmount, { kind: 'RECURRING' }, status)
   }
 
@@ -32,8 +33,12 @@ export class FixedObligation {
   ): FixedObligation {
     if (!id.trim()) throw new RangeError('Obligation id is required')
     if (!name.trim()) throw new RangeError('Obligation name is required')
-    if (!Number.isInteger(remainingPayments) || remainingPayments < 1) {
+    if (monthlyAmount.isNegative()) throw new RangeError('Obligation amount must not be negative')
+    if (!Number.isSafeInteger(remainingPayments) || remainingPayments < 1) {
       throw new RangeError('Remaining payments must be at least 1')
+    }
+    if (BigInt(monthlyAmount.cents) * BigInt(remainingPayments) > BigInt(Number.MAX_SAFE_INTEGER)) {
+      throw new RangeError('Remaining liability exceeds the supported money range')
     }
     return new FixedObligation(id, name, monthlyAmount, { kind: 'INSTALLMENT', remainingPayments }, status)
   }
