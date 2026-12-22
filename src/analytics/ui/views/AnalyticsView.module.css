@@ -12,6 +12,13 @@
   background: var(--paper-raised);
 }
 .description { color: var(--muted); font: .9rem/1.5 system-ui, sans-serif; }
+.windowSelector { display: grid; gap: var(--space-2); font: .9rem system-ui, sans-serif; }
+.windowSelector select { min-height: 44px; max-width: 100%; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper-raised); color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-4); font: .8rem system-ui, sans-serif; }
+.legend span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.legend i { width: .9rem; height: .9rem; }
+.allocatedSwatch { background: var(--sage); }
+.averageSwatch { background: var(--brass); }
 .chart { width: 100%; height: 240px; min-width: 0; }
 .tableWrapper { max-width: 100%; overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; font: .9rem system-ui, sans-serif; }
@@ -20,4 +27,20 @@
 .table td { white-space: nowrap; }
 .table td:last-child { white-space: normal; }
 .table th[scope="row"] { font-weight: 400; }
+.mobileLabel { display: none; }
+.obligations { margin: 0; padding-left: 1.2em; overflow-wrap: anywhere; }
+.rateValues { display: grid; gap: var(--space-3); margin: 0; font: .9rem system-ui, sans-serif; }
+.rateValues div { display: grid; gap: var(--space-1); }
+.rateValues dt { color: var(--muted); }
+.rateValues dd { margin: 0; }
 .retry { margin-top: var(--space-3); min-height: 44px; padding: var(--space-2) var(--space-4); cursor: pointer; }
+@media (max-width: 480px) {
+  .table th, .table td { padding-inline: var(--space-1); }
+  .stackedTable, .stackedTable tbody, .stackedTable tr, .stackedTable th, .stackedTable td { display: block; }
+  .stackedTable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .stackedTable tr { padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  .stackedTable th, .stackedTable td { border: 0; }
+  .stackedTable th[scope="row"] { font-weight: 600; overflow-wrap: anywhere; }
+  .stackedTable td { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2); white-space: normal; }
+  .mobileLabel { display: inline; color: var(--muted); }
+}

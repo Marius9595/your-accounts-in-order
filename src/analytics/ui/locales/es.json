@@ -3,6 +3,43 @@
   "loading": "Cargando histórico…",
   "error": "No se ha podido cargar el histórico.",
   "retry": "Reintentar",
+  "window": {
+    "label": "Periodo para calibración y ritmo de gasto",
+    "months": "Últimos {{count}} meses naturales cerrados"
+  },
+  "calibration": {
+    "title": "Calibrador de cuentas",
+    "description": "Compara la asignación actual con el gasto medio de los meses cerrados seleccionados.",
+    "caption": "Asignación y gasto medio por cuenta",
+    "account": "Cuenta",
+    "allocated": "Asignado",
+    "average": "Gasto medio",
+    "observed": "Meses con datos",
+    "monthCount": "{{observed}} de {{window}}",
+    "historyNote": "Solo se cuentan meses disponibles en los que la cuenta estaba activa al cierre, incluidos los meses sin gasto."
+  },
+  "liquidity": {
+    "title": "Radar de liquidez",
+    "description": "Proyección del disponible inicial cuando terminan las cuotas. Supone cierres sucesivos e ingresos y compromisos recurrentes constantes; no es un saldo bancario ni una garantía.",
+    "current": "Disponible inicial actual: {{amount}}",
+    "empty": "No hay cuotas pendientes de finalizar.",
+    "caption": "Liberación de liquidez y disponible proyectado",
+    "released": "Liberado al mes",
+    "projected": "Disponible proyectado",
+    "obligations": "Cuotas finalizadas"
+  },
+  "burnRate": {
+    "title": "Ritmo de gasto",
+    "description": "Compara el porcentaje consumido hasta hoy con la media en el mismo día de los meses cerrados seleccionados.",
+    "mismatch": "El presupuesto abierto es de {{budget}} y el mes actual es {{calendar}}. El ritmo no se puede comparar.",
+    "day": "Comparación hasta el día {{day}}",
+    "spent": "Gastado: {{spent}} de un disponible inicial de {{budget}}.",
+    "current": "Mes actual",
+    "average": "Media histórica",
+    "nonPositive": "No disponible: el disponible inicial no es positivo.",
+    "noHistory": "No hay meses comparables.",
+    "months": "Meses usados: {{observed}} de {{window}}. Excluidos por disponible no positivo: {{excluded}}."
+  },
   "savings": {
     "title": "Evolución del ahorro",
     "description": "Excedente real de cada mes cerrado. La asignación a ahorro intencional no se suma de nuevo.",

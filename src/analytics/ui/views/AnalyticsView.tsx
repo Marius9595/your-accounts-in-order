@@ -1,27 +1,53 @@
 import { useTranslation } from 'react-i18next'
 import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from 'recharts'
 import type { SavingsMonth } from '../../domain/SurplusEvolution'
+import type { HistoryWindow } from '../../domain/HistoricalMonths'
+import type { Calibration } from '../../application/GetAccountCalibration'
+import type { LiquidityProjection } from '../../application/GetLiquidityRadar'
+import type { BurnRate } from '../../application/GetBurnRate'
 import { formatMoney, formatMonth } from '../../../shared/ui/i18n/formatters'
 import { useCurrentLocale } from '../../../shared/ui/routing/useLocalizedNav'
 import styles from './AnalyticsView.module.css'
+import { BurnRateSection, CalibrationSection, LiquiditySection } from './AnalyticsSections'
 
 export type AnalyticsState =
   | { status: 'loading' }
   | { status: 'error' }
-  | { status: 'ready'; savings: readonly SavingsMonth[] | null }
+  | {
+      status: 'ready'
+      savings: readonly SavingsMonth[] | null
+      calibration: Calibration | null
+      liquidity: LiquidityProjection | null
+      burnRate: BurnRate | null
+    }
 
 interface AnalyticsViewProps {
   state: AnalyticsState
+  window: HistoryWindow
+  onWindowChange(window: HistoryWindow): void
   onRetry(): void
 }
 
-export function AnalyticsView({ state, onRetry }: AnalyticsViewProps) {
+export function AnalyticsView({ state, window, onWindowChange, onRetry }: AnalyticsViewProps) {
   const { t } = useTranslation('analytics')
   const locale = useCurrentLocale()
 
   return (
     <section className={styles.analytics}>
       <h1>{t('title')}</h1>
+      <label className={styles.windowSelector}>
+        {t('window.label')}
+        <select value={window} onChange={(event) => {
+          const value = event.currentTarget.value
+          if (value === '3') onWindowChange(3)
+          if (value === '6') onWindowChange(6)
+          if (value === '12') onWindowChange(12)
+        }}>
+          <option value="3">{t('window.months', { count: 3 })}</option>
+          <option value="6">{t('window.months', { count: 6 })}</option>
+          <option value="12">{t('window.months', { count: 12 })}</option>
+        </select>
+      </label>
       {state.status === 'loading' && <p role="status">{t('loading')}</p>}
       {state.status === 'error' && (
         <div role="alert">
@@ -29,7 +55,8 @@ export function AnalyticsView({ state, onRetry }: AnalyticsViewProps) {
           <button className={styles.retry} type="button" onClick={onRetry}>{t('retry')}</button>
         </div>
       )}
-      {state.status === 'ready' && (
+      {state.status === 'ready' && (<>
+        <CalibrationSection calibration={state.calibration} window={window} locale={locale} />
         <section className={styles.card} aria-labelledby="savings-title">
           <h2 id="savings-title">{t('savings.title')}</h2>
           <p className={styles.description}>{t('savings.description')}</p>
@@ -39,7 +66,9 @@ export function AnalyticsView({ state, onRetry }: AnalyticsViewProps) {
               ? <p>{t('savings.empty')}</p>
               : <SavingsHistory months={state.savings} locale={locale} />}
         </section>
-      )}
+        <LiquiditySection liquidity={state.liquidity} locale={locale} />
+        <BurnRateSection burnRate={state.burnRate} locale={locale} />
+      </>)}
     </section>
   )
 }

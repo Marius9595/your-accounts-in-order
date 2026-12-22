@@ -26,9 +26,9 @@ Cada presupuesto abierto tiene una cuenta protegida de ahorro intencional: empie
 
 Each open budget has a protected intentional savings account: it starts at €0, accepts expenses, and carries its allocation into the next month. Its allocation expresses an intention, not actual savings.
 
-Histórico muestra la evolución del ahorro con un gráfico y una tabla accesible. Usa exclusivamente el excedente cerrado; no suma la asignación de ahorro. La tasa divide ese excedente entre los ingresos del mes, conserva los déficits y no se calcula cuando los ingresos son cero. Los demás indicadores V2 aún no tienen interfaz.
+Histórico muestra la evolución del ahorro con un gráfico y una tabla accesible. Usa exclusivamente el excedente cerrado; no suma la asignación de ahorro. La tasa divide ese excedente entre los ingresos del mes, conserva los déficits y no se calcula cuando los ingresos son cero.
 
-History shows savings evolution in a chart and an accessible table. It uses only the closed surplus; it does not add the savings allocation. The rate divides that surplus by the month's income, retains deficits, and is unavailable when income is zero. The other V2 indicators are not yet exposed in the UI.
+History shows savings evolution in a chart and an accessible table. It uses only the closed surplus; it does not add the savings allocation. The rate divides that surplus by the month's income, retains deficits, and is unavailable when income is zero.
 
 Tras la primera carga online, la aplicación puede abrirse y guardar datos sin conexión. Cuando haya una actualización, guarde primero los cambios pendientes en todas las pestañas: al pulsar «Actualizar» la aplicación se recarga. El almacenamiento del navegador puede eliminarse; mantenga copias JSON externas. La instalación y el funcionamiento offline en dispositivos reales y el despliegue HTTPS siguen pendientes de verificación.
 
@@ -38,17 +38,21 @@ Se ha comprobado en un navegador de escritorio aislado el cierre con datos ficti
 
 Closing with fictional data and complete JSON recovery after deleting the test database have been verified in an isolated desktop browser. This does not replace the remaining checks on real devices.
 
-El motor V2 incluye un primer calibrador de cuentas, aún sin interfaz. Compara la asignación del mes abierto con el gasto medio de los últimos 3, 6 o 12 meses naturales cerrados. Usa solo meses disponibles donde la cuenta figura activa en el snapshot, incluyendo los meses sin gasto; indica cuántos se utilizaron y redondea la media al céntimo. El snapshot solo refleja el estado de la cuenta al cierre.
+El calibrador de cuentas de Histórico compara la asignación del mes abierto con el gasto medio de los últimos 3, 6 o 12 meses naturales cerrados. Usa solo meses disponibles donde la cuenta figura activa en el snapshot, incluyendo los meses sin gasto; indica cuántos se utilizaron y redondea la media al céntimo. El snapshot solo refleja el estado de la cuenta al cierre.
 
-The V2 engine includes an initial account calibrator, not yet exposed in the UI. It compares the open month's allocation against average spending over the last 3, 6 or 12 closed calendar months. Only available months where the account is active in the snapshot are counted, including months with no spending; the result includes the number used and rounds the average to the nearest cent. The snapshot only records the account's status at closing.
+The account calibrator in History compares the open month's allocation against average spending over the last 3, 6 or 12 closed calendar months. Only available months where the account is active in the snapshot are counted, including months with no spending; the result includes the number used and rounds the average to the nearest cent. The snapshot only records the account's status at closing.
 
-El radar de liquidez V2, también sin interfaz todavía, proyecta el primer mes en que desaparece cada cuota y agrupa la liquidez liberada por mes. Considera la cuota del mes abierto entre las restantes, esté pagada o pendiente, y presupone cierres mensuales sucesivos e ingresos y compromisos recurrentes constantes: es una proyección, no un saldo bancario ni una garantía de pago.
+El radar de liquidez de Histórico proyecta el primer mes en que desaparece cada cuota y agrupa la liquidez liberada por mes. Considera la cuota del mes abierto entre las restantes, esté pagada o pendiente, y presupone cierres mensuales sucesivos e ingresos y compromisos recurrentes constantes: es una proyección, no un saldo bancario ni una garantía de pago.
 
-The V2 liquidity radar, also not yet exposed in the UI, projects the first month after each installment ends and groups the monthly liquidity released. It counts the open month's installment among the remaining payments, whether paid or pending, and assumes successive monthly closings and constant income and recurring commitments: this is a projection, not a bank balance or payment guarantee.
+The liquidity radar in History projects the first month after each installment ends and groups the monthly liquidity released. It counts the open month's installment among the remaining payments, whether paid or pending, and assumes successive monthly closings and constant income and recurring commitments: this is a projection, not a bank balance or payment guarantee.
 
-El cálculo V2 del ritmo de gasto, todavía sin interfaz, compara el gasto hasta el día local actual con el disponible inicial del mes y con la media de porcentajes de los últimos 3, 6 o 12 meses naturales cerrados disponibles. En meses más cortos usa su último día; excluye los meses con disponible inicial no positivo e indica cuántos se utilizaron o excluyeron. No calcula el porcentaje actual si su base no es positiva ni si el mes abierto no coincide con el mes natural.
+El ritmo de gasto de Histórico compara el gasto hasta el día local actual con el disponible inicial del mes y con la media de porcentajes de los últimos 3, 6 o 12 meses naturales cerrados disponibles. En meses más cortos usa su último día; excluye los meses con disponible inicial no positivo e indica cuántos se utilizaron o excluyeron. No calcula el porcentaje actual si su base no es positiva ni si el mes abierto no coincide con el mes natural.
 
-The V2 spending pace calculation, not yet exposed in the UI, compares spending through the current local day against the month's initial disposable income and the mean of monthly percentages over the available last 3, 6 or 12 closed calendar months. For shorter months it uses their last day; months with non-positive initial disposable income are excluded, and the result reports counts used and excluded. It does not calculate the current percentage when its base is non-positive or the open budget is not the current calendar month.
+The spending pace in History compares spending through the current local day against the month's initial disposable income and the mean of monthly percentages over the available last 3, 6 or 12 closed calendar months. For shorter months it uses their last day; months with non-positive initial disposable income are excluded, and the result reports counts used and excluded. It does not calculate the current percentage when its base is non-positive or the open budget is not the current calendar month.
+
+El tema claro, oscuro o del sistema se guarda localmente y se aplica antes de mostrar la aplicación. La preferencia del sistema sigue los cambios de apariencia del dispositivo.
+
+The light, dark or system theme is stored locally and applied before the app is displayed. The system preference follows the device's appearance changes.
 
 En Ajustes se muestra si el navegador concedió almacenamiento persistente y se puede reintentar la solicitud. Esto no sustituye las copias de seguridad: no protege del borrado manual ni de la pérdida del dispositivo.
 

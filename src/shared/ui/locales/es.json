@@ -15,6 +15,9 @@
     "offline": "Modo sin conexión"
   },
   "settings": {
+    "language": "Idioma",
+    "theme": "Tema",
+    "themeError": "No se ha podido guardar o recuperar el tema. Comprueba el almacenamiento del navegador.",
     "system": "Sistema",
     "light": "Claro",
     "dark": "Oscuro"

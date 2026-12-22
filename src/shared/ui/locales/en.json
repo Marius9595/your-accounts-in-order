@@ -15,6 +15,9 @@
     "offline": "Offline mode"
   },
   "settings": {
+    "language": "Language",
+    "theme": "Theme",
+    "themeError": "Could not save or load the theme. Check browser storage.",
     "system": "System",
     "light": "Light",
     "dark": "Dark"

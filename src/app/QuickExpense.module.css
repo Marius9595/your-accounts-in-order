@@ -27,7 +27,7 @@
   color: var(--ink);
 }
 .dialog::backdrop { background: rgb(0 0 0 / 55%); }
-.sheet { display: grid; gap: var(--space-3); padding: var(--space-4) var(--space-4) max(var(--space-4), env(safe-area-inset-bottom)); }
+.sheet { display: grid; gap: var(--space-3); padding: var(--space-4) max(var(--space-4), env(safe-area-inset-right)) max(var(--space-4), env(safe-area-inset-bottom)) max(var(--space-4), env(safe-area-inset-left)); }
 .heading { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
 .heading h2, .sheet p { margin: 0; }
 .close { border: 0; background: transparent; color: var(--ink); min-width: 44px; min-height: 44px; font-size: 2rem; cursor: pointer; }
@@ -38,3 +38,7 @@
 .save { min-height: 44px; padding: var(--space-2) var(--space-4); border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--ink); color: var(--paper); cursor: pointer; }
 .save:disabled, .close:disabled { opacity: .6; cursor: wait; }
 .error { color: var(--danger); }
+@media (prefers-reduced-motion: no-preference) {
+  .floating { transition: transform 120ms ease; }
+  .floating:active { transform: scale(.96); }
+}

@@ -3,7 +3,7 @@
   --paper: #F5F0E6;
   --paper-raised: #FCF8EF;
   --ink: #1E2A25;
-  --muted: #68726D;
+  --muted: #626C67;
   --sage: #7B927E;
   --brass: #A67C3C;
   --line: #D7CDBC;
@@ -37,5 +37,13 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
+    --paper: #202521;
+    --paper-raised: #2A302B;
+    --ink: #F1E8D5;
+    --muted: #B8B5A9;
+    --sage: #A1B0A2;
+    --brass: #C2A45F;
+    --line: #4A504B;
+    --danger: #D98278;
   }
 }

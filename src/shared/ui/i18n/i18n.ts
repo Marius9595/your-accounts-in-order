@@ -187,6 +187,40 @@ declare module 'i18next' {
         loading: string
         error: string
         retry: string
+        window: { label: string; months: string }
+        calibration: {
+          title: string
+          description: string
+          caption: string
+          account: string
+          allocated: string
+          average: string
+          observed: string
+          monthCount: string
+          historyNote: string
+        }
+        liquidity: {
+          title: string
+          description: string
+          current: string
+          empty: string
+          caption: string
+          released: string
+          projected: string
+          obligations: string
+        }
+        burnRate: {
+          title: string
+          description: string
+          mismatch: string
+          day: string
+          spent: string
+          current: string
+          average: string
+          nonPositive: string
+          noHistory: string
+          months: string
+        }
         savings: {
           title: string
           description: string

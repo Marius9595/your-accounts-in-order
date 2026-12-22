@@ -2,41 +2,70 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocalizedNav } from '../routing/useLocalizedNav'
 import type { Locale } from '../i18n/i18n'
+import styles from './SettingsView.module.css'
+
+type Theme = 'system' | 'light' | 'dark'
+
+function initialTheme(): { value: Theme; storageError: boolean } {
+  try {
+    const saved = localStorage.getItem('theme')
+    if (saved === null || saved === 'system') return { value: 'system', storageError: false }
+    if (saved === 'light' || saved === 'dark') return { value: saved, storageError: false }
+    console.error('Invalid saved theme preference')
+    return { value: 'system', storageError: true }
+  } catch (error: unknown) {
+    console.error('Unable to load theme preference', error)
+    return { value: 'system', storageError: true }
+  }
+}
 
 export function SettingsView() {
   const { t } = useTranslation('common')
   const { locale, changeLocale } = useLocalizedNav()
-  const [theme, setTheme] = useState<'system' | 'light' | 'dark'>('system')
+  const [theme, setTheme] = useState(initialTheme)
 
   function selectLocale(nextLocale: Locale) {
     void changeLocale(nextLocale)
   }
 
-  function selectTheme(nextTheme: 'system' | 'light' | 'dark') {
-    setTheme(nextTheme)
+  function selectTheme(nextTheme: Theme) {
+    let storageError = false
+    try {
+      localStorage.setItem('theme', nextTheme)
+    } catch (error: unknown) {
+      console.error('Unable to save theme preference', error)
+      storageError = true
+    }
     if (nextTheme === 'system') {
       document.documentElement.removeAttribute('data-theme')
     } else {
       document.documentElement.dataset.theme = nextTheme
     }
+    setTheme({ value: nextTheme, storageError })
   }
 
   return (
-    <section>
+    <section className={styles.settings}>
       <h1>{t('nav.settings')}</h1>
       <label>
+        {t('settings.language')}
         <select value={locale} onChange={(event) => selectLocale(event.target.value as Locale)}>
           <option value="es">Español</option>
           <option value="en">English</option>
         </select>
       </label>
       <label>
-        <select value={theme} onChange={(event) => selectTheme(event.target.value as 'system' | 'light' | 'dark')}>
+        {t('settings.theme')}
+        <select value={theme.value} onChange={(event) => {
+          const value = event.currentTarget.value
+          if (value === 'system' || value === 'light' || value === 'dark') selectTheme(value)
+        }}>
           <option value="system">{t('settings.system')}</option>
           <option value="light">{t('settings.light')}</option>
           <option value="dark">{t('settings.dark')}</option>
         </select>
       </label>
+      {theme.storageError && <p role="alert">{t('settings.themeError')}</p>}
     </section>
   )
 }

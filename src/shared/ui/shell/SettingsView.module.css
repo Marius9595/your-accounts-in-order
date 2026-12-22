@@ -1,0 +1,5 @@
+.settings { display: grid; gap: var(--space-4); margin-bottom: var(--space-5); }
+.settings h1, .settings p { margin: 0; }
+.settings label { display: grid; gap: var(--space-2); font: .9rem system-ui, sans-serif; }
+.settings select { width: 100%; min-height: 44px; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper-raised); color: var(--ink); }
+.settings p[role="alert"] { color: var(--danger); }

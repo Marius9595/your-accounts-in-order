@@ -3,6 +3,43 @@
   "loading": "Loading history…",
   "error": "Unable to load history.",
   "retry": "Retry",
+  "window": {
+    "label": "Period for calibration and spending pace",
+    "months": "Last {{count}} closed calendar months"
+  },
+  "calibration": {
+    "title": "Account calibration",
+    "description": "Compare the current allocation with average spending in the selected closed months.",
+    "caption": "Allocation and average spending by account",
+    "account": "Account",
+    "allocated": "Allocated",
+    "average": "Average spent",
+    "observed": "Months with data",
+    "monthCount": "{{observed}} of {{window}}",
+    "historyNote": "Only available months in which the account was active at closing are counted, including months without spending."
+  },
+  "liquidity": {
+    "title": "Liquidity radar",
+    "description": "Projected initial disposable income when installments end. Assumes successive closings and constant income and recurring commitments; it is not a bank balance or guarantee.",
+    "current": "Current initial disposable income: {{amount}}",
+    "empty": "No installments are due to finish.",
+    "caption": "Released liquidity and projected disposable income",
+    "released": "Released per month",
+    "projected": "Projected disposable income",
+    "obligations": "Finished installments"
+  },
+  "burnRate": {
+    "title": "Spending pace",
+    "description": "Compare the percentage spent through today with the average at the same day of the selected closed months.",
+    "mismatch": "The open budget is for {{budget}} and the current month is {{calendar}}. Spending pace cannot be compared.",
+    "day": "Comparison through day {{day}}",
+    "spent": "Spent: {{spent}} of initial disposable income of {{budget}}.",
+    "current": "Current month",
+    "average": "Historical average",
+    "nonPositive": "Not available: initial disposable income is not positive.",
+    "noHistory": "No comparable months.",
+    "months": "Months used: {{observed}} of {{window}}. Excluded due to non-positive disposable income: {{excluded}}."
+  },
   "savings": {
     "title": "Savings evolution",
     "description": "Actual surplus for each closed month. The intentional savings allocation is not added again.",
