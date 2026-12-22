@@ -6,3 +6,5 @@
 .acknowledgement input { flex: 0 0 auto; width: 24px; height: 24px; }
 .backup button { justify-self: start; min-height: 44px; padding: var(--space-2) var(--space-4); border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--ink); color: var(--paper); cursor: pointer; }
 .backup button:disabled { opacity: .6; cursor: not-allowed; }
+.bufferForm { display: grid; gap: var(--space-3); }
+.bufferForm input { min-height: 44px; max-width: 100%; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-sm); }

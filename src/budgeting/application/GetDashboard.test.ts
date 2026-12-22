@@ -10,6 +10,7 @@ import { OpenBudget } from '../domain/OpenBudget'
 import { InMemoryBankBufferRepository } from '../infrastructure/InMemoryBankBufferRepository'
 import { InMemoryBudgetRepository } from '../infrastructure/InMemoryBudgetRepository'
 import { GetDashboard } from './GetDashboard'
+import { ManageBankBuffer } from './ManageBankBuffer'
 
 describe('GetDashboard', () => {
   it('returns no dashboard when there is no open budget', async () => {
@@ -59,5 +60,21 @@ describe('GetDashboard', () => {
       ['other', 49],
       ['food', 19514],
     ])
+  })
+
+  it('reflects a changed bank buffer without changing the available budget', async () => {
+    const period = FiscalMonth.of(2026, 12)
+    const budgets = new InMemoryBudgetRepository()
+    const expenses = new InMemoryExpenseRepository()
+    const repository = new InMemoryBankBufferRepository()
+    await budgets.initialize(OpenBudget.create(period, [Income.create('salary', 'Salary', Money.fromCents(100000))], [], [Account.residual('other')]))
+    const dashboard = new GetDashboard(budgets, expenses, repository)
+    const buffer = new ManageBankBuffer(repository)
+
+    await buffer.change('200,50')
+    const result = await dashboard.execute()
+
+    expect(result?.available.cents).toBe(100000)
+    expect(result?.bankBalance.cents).toBe(120050)
   })
 })

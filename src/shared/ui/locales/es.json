@@ -17,6 +17,18 @@
     "light": "Claro",
     "dark": "Oscuro"
   },
+  "bankBuffer": {
+    "title": "Colchón fijo bancario",
+    "explanation": "El colchón se añade al saldo esperado en banco; no modifica el presupuesto disponible.",
+    "amount": "Colchón fijo (€)",
+    "loading": "Cargando colchón bancario…",
+    "loadError": "No se ha podido cargar el colchón bancario. Vuelve a intentarlo.",
+    "retry": "Reintentar",
+    "save": "Guardar colchón",
+    "invalid": "Introduce un importe válido con hasta dos decimales y dentro del rango admitido.",
+    "saveError": "No se ha podido guardar el colchón bancario. Vuelve a intentarlo.",
+    "saved": "Colchón bancario guardado."
+  },
   "backup": {
     "title": "Copia de seguridad JSON",
     "description": "Descarga una copia de tus presupuestos, cuentas, gastos y ajustes financieros locales. Guárdala en un lugar seguro: contiene información financiera sin cifrar.",

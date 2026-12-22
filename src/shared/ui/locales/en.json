@@ -17,6 +17,18 @@
     "light": "Light",
     "dark": "Dark"
   },
+  "bankBuffer": {
+    "title": "Fixed bank buffer",
+    "explanation": "The buffer is added to the expected bank balance; it does not change the available budget.",
+    "amount": "Fixed buffer (€)",
+    "loading": "Loading bank buffer…",
+    "loadError": "Could not load the bank buffer. Try again.",
+    "retry": "Retry",
+    "save": "Save buffer",
+    "invalid": "Enter a valid amount with up to two decimal places within the supported range.",
+    "saveError": "Could not save the bank buffer. Try again.",
+    "saved": "Bank buffer saved."
+  },
   "backup": {
     "title": "JSON backup",
     "description": "Download a copy of your local budgets, accounts, expenses and financial settings. Keep it safe: it contains unencrypted financial information.",

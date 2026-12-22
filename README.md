@@ -10,6 +10,10 @@ El panel permite gestionar presupuestos, cuentas, ingresos, compromisos y gastos
 
 The app manages budgets, accounts, income, commitments and expenses. Closing is atomic. Settings can export and restore JSON backups of financial data; store them safely outside the device because they are unencrypted. Browser language and theme are not part of the backup. Separate expense and monthly summary CSV files use UTF-8, language-specific separators and decimals, and historical account names. CSV files cannot restore data. Further milestone 4 checks are still pending, so the app is not yet ready for real financial use.
 
+En Ajustes se puede configurar el colchón fijo bancario, incluido en el saldo esperado y en las copias JSON, sin alterar el presupuesto disponible.
+
+Settings also supports a fixed bank buffer, included in the expected bank balance and JSON backups without changing the available budget.
+
 Los textos que podrían interpretarse como fórmulas se preceden de un apóstrofo. Los importes se exportan con precisión de céntimos, pero Excel puede redondear números de más de 15 dígitos significativos.
 
 Text that could be interpreted as a formula is prefixed with an apostrophe. Amounts are exported to exact cents, but Excel may round numbers exceeding 15 significant digits.

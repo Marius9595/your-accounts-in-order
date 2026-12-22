@@ -19,6 +19,7 @@ import { InitializeBudget } from '../budgeting/application/InitializeBudget'
 import { ManageAccounts } from '../budgeting/application/ManageAccounts'
 import { ManageObligations } from '../budgeting/application/ManageObligations'
 import { ManageIncomes } from '../budgeting/application/ManageIncomes'
+import { ManageBankBuffer } from '../budgeting/application/ManageBankBuffer'
 import { CloseMonth } from '../budgeting/application/CloseMonth'
 import { RegisterExpense } from '../expenses/application/RegisterExpense'
 import { UpdateExpense } from '../expenses/application/UpdateExpense'
@@ -37,6 +38,7 @@ interface Services {
   manageAccounts: ManageAccounts
   manageObligations: ManageObligations
   manageIncomes: ManageIncomes
+  manageBankBuffer: ManageBankBuffer
   closeMonth: CloseMonth
   registerExpense: RegisterExpense
   updateExpense: UpdateExpense
@@ -71,6 +73,7 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
       manageAccounts: new ManageAccounts(accounts, new DexieAccountBudgetRepository(financeDb)),
       manageObligations: new ManageObligations(budgets),
       manageIncomes: new ManageIncomes(budgets),
+      manageBankBuffer: new ManageBankBuffer(bankBuffer),
       closeMonth: new CloseMonth(new DexieMonthClosingRepository(financeDb), clock),
       registerExpense: new RegisterExpense(expenseEntries, clock, idGenerator),
       updateExpense: new UpdateExpense(expenseEntries),

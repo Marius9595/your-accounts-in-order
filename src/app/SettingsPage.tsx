@@ -4,6 +4,7 @@ import { InvalidBackupError } from '../shared/infrastructure/backup/JsonBackupSe
 import { SettingsView } from '../shared/ui/shell/SettingsView'
 import { useCurrentLocale } from '../shared/ui/routing/useLocalizedNav'
 import { useAppServices, useExpenseChanges } from './AppServicesProvider'
+import { BankBufferSettings } from './BankBufferSettings'
 import styles from './SettingsPage.module.css'
 
 function downloadFile(contents: string, type: string, filename: string) {
@@ -26,6 +27,7 @@ export function SettingsPage() {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<'exportError' | 'invalid' | 'restoreError' | 'restored' | null>(null)
   const [csvError, setCsvError] = useState(false)
+  const [bufferRevision, setBufferRevision] = useState(0)
 
   async function download() {
     setBusy(true)
@@ -75,6 +77,7 @@ export function SettingsPage() {
     try {
       await backup.restore(await file.text())
       notify()
+      setBufferRevision((value) => value + 1)
       setFile(null)
       if (fileInput.current) fileInput.current.value = ''
       setAcknowledged(false)
@@ -90,6 +93,7 @@ export function SettingsPage() {
   return (
     <>
       <SettingsView />
+      <BankBufferSettings key={bufferRevision} busy={busy} setBusy={setBusy} />
       <section className={styles.backup}>
         <h2>{t('backup.title')}</h2>
         <p>{t('backup.description')}</p>
