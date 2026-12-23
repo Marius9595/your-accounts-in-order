@@ -1,18 +1,28 @@
 # Your Accounts in Order
 
-Aplicación PWA local-first para presupuestos mensuales basados en cuentas virtuales. Español e inglés desde el primer día.
+Aplicación web instalable (PWA) para presupuestos mensuales de base cero con cuentas virtuales, en español e inglés.
 
-A local-first PWA for monthly zero-based budgeting, with Spanish and English support.
+An installable web app (PWA) for monthly zero-based budgeting with virtual accounts, in Spanish and English.
+
+**[Abrir la aplicación](https://your-accounts-in-order.vercel.app/es/cuentas) · [Open the app](https://your-accounts-in-order.vercel.app/en/accounts)**
+
+## Primeros pasos / Getting started
+
+Abre Cuentas y elige crear un presupuesto o probar la demo con datos ficticios. Puedes instalar la app desde el menú del navegador y usarla sin conexión tras la primera carga online.
+
+Open Accounts and choose to create a budget or try the demo with fictional data. You can install the app from the browser menu and use it offline after the first online load.
+
+## Privacidad y copias / Privacy and backups
+
+Los datos financieros se guardan en IndexedDB en el navegador. La app no tiene servidor de datos ni se conecta a tu banco. Guarda copias JSON en un lugar seguro fuera del dispositivo: no están cifradas y el navegador puede borrar el almacenamiento local aunque haya concedido almacenamiento persistente. Solo JSON permite restaurar los datos; CSV es para consulta.
+
+Financial data is stored in the browser's IndexedDB. The app has no data server and does not connect to your bank. Keep JSON backups in a safe place outside the device: they are unencrypted, and the browser can clear local storage even when persistent storage is granted. Only JSON can restore data; CSV is for viewing.
 
 ## Desarrollo / Development
 
-Con Node.js 24: `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`,
-`npm run test:integration` y `npm run build`. GitHub Actions ejecuta estas
-comprobaciones en cada push y pull request.
+Con Node.js 24, ejecuta `npm ci` y `npm run dev` para iniciar la app en local. GitHub Actions ejecuta `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:integration` y `npm run build` en cada push y pull request.
 
-With Node.js 24: run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`,
-`npm run test:integration` and `npm run build`. GitHub Actions runs these checks
-on every push and pull request.
+With Node.js 24, run `npm ci` and `npm run dev` to start the app locally. GitHub Actions runs `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:integration`, and `npm run build` on every push and pull request.
 
 ## Modo demo / Demo mode
 
@@ -32,13 +42,13 @@ affects the others.
 
 ## Estado actual / Current status
 
-El panel permite gestionar presupuestos, cuentas, ingresos, compromisos y gastos. El cierre es atómico. Desde Ajustes se pueden exportar y restaurar copias JSON de los datos financieros; se recomienda guardarlas fuera del dispositivo, ya que contienen datos sin cifrar. El idioma y tema del navegador no forman parte de la copia. También se pueden descargar CSV independientes para gastos y resúmenes mensuales: usan UTF-8, separador y decimal según el idioma, y los nombres históricos de las cuentas. Los CSV no sirven para restaurar datos. Quedan pendientes otras verificaciones del hito 4; la aplicación aún no está lista para uso financiero real.
+El panel permite gestionar presupuestos, cuentas, ingresos, compromisos y gastos. El cierre es atómico. Desde Ajustes se pueden exportar y restaurar copias JSON de los datos financieros. El idioma y tema del navegador no forman parte de la copia. También se pueden descargar CSV independientes para gastos y resúmenes mensuales: usan UTF-8, separador y decimal según el idioma, y los nombres históricos de las cuentas.
 
-The app manages budgets, accounts, income, commitments and expenses. Closing is atomic. Settings can export and restore JSON backups of financial data; store them safely outside the device because they are unencrypted. Browser language and theme are not part of the backup. Separate expense and monthly summary CSV files use UTF-8, language-specific separators and decimals, and historical account names. CSV files cannot restore data. Further milestone 4 checks are still pending, so the app is not yet ready for real financial use.
+The app manages budgets, accounts, income, commitments and expenses. Closing is atomic. Settings can export and restore JSON backups of financial data. Browser language and theme are not part of the backup. Separate expense and monthly summary CSV files use UTF-8, language-specific separators and decimals, and historical account names.
 
-En Ajustes se puede configurar el colchón fijo bancario, incluido en el saldo esperado y en las copias JSON, sin alterar el presupuesto disponible.
+El saldo bancario esperado se compara manualmente con el del banco. En Ajustes se puede configurar el colchón fijo bancario, incluido en el saldo esperado y en las copias JSON, sin alterar el presupuesto disponible.
 
-Settings also supports a fixed bank buffer, included in the expected bank balance and JSON backups without changing the available budget.
+Compare the expected bank balance with your bank's balance manually. Settings supports a fixed bank buffer, included in the expected bank balance and JSON backups without changing the available budget.
 
 En Cuentas se pueden consultar los meses cerrados en modo de solo lectura. El saldo bancario histórico no se muestra porque el colchón bancario no se guarda por mes.
 
@@ -56,13 +66,13 @@ Histórico muestra la evolución del ahorro con un gráfico y una tabla accesibl
 
 History shows savings evolution in a chart and an accessible table. It uses only the closed surplus; it does not add the savings allocation. The rate divides that surplus by the month's income, retains deficits, and is unavailable when income is zero.
 
-Tras la primera carga online, la aplicación puede abrirse y guardar datos sin conexión. Cuando haya una actualización, guarde primero los cambios pendientes en todas las pestañas: al pulsar «Actualizar» la aplicación se recarga. El almacenamiento del navegador puede eliminarse; mantenga copias JSON externas. El despliegue HTTPS en Vercel usa `vercel.json` para que los enlaces directos en español e inglés carguen la app. La instalación y el funcionamiento offline en dispositivos reales siguen pendientes de verificación.
+Se han comprobado la instalación y el guardado sin conexión en dispositivos móviles reales. Cuando haya una actualización, guarda primero los cambios pendientes en todas las pestañas: al pulsar «Actualizar» la aplicación se recarga. El despliegue HTTPS en Vercel usa `vercel.json` para que los enlaces directos en español e inglés carguen la app.
 
-After the first online load, the app can open and save data offline. When an update is available, save pending changes in all tabs first: selecting “Update” reloads the app. Browser storage can be cleared; keep external JSON backups. The HTTPS deployment on Vercel uses `vercel.json` so direct links in Spanish and English load the app. Installation and offline behavior on real devices still need verification.
+Installation and offline saving have been checked on real mobile devices. When an update is available, save pending changes in all tabs first: selecting “Update” reloads the app. The HTTPS deployment on Vercel uses `vercel.json` so direct links in Spanish and English load the app.
 
-Se ha comprobado en un navegador de escritorio aislado el cierre con datos ficticios y la recuperación íntegra de una copia JSON tras borrar la base de datos de prueba. Esto no sustituye las verificaciones pendientes en dispositivos reales.
+Se ha comprobado en un navegador de escritorio aislado el cierre con datos ficticios y la recuperación íntegra de una copia JSON tras borrar la base de datos de prueba.
 
-Closing with fictional data and complete JSON recovery after deleting the test database have been verified in an isolated desktop browser. This does not replace the remaining checks on real devices.
+Closing with fictional data and complete JSON recovery after deleting the test database have been verified in an isolated desktop browser.
 
 El calibrador de cuentas de Histórico compara la asignación del mes abierto con el gasto medio de los últimos 3, 6 o 12 meses naturales cerrados. Usa solo meses disponibles donde la cuenta figura activa en el snapshot, incluyendo los meses sin gasto; indica cuántos se utilizaron y redondea la media al céntimo. El snapshot solo refleja el estado de la cuenta al cierre.
 
@@ -87,3 +97,9 @@ Settings shows whether the browser granted persistent storage and allows retryin
 Los textos que podrían interpretarse como fórmulas se preceden de un apóstrofo. Los importes se exportan con precisión de céntimos, pero Excel puede redondear números de más de 15 dígitos significativos.
 
 Text that could be interpreted as a formula is prefixed with an apostrophe. Amounts are exported to exact cents, but Excel may round numbers exceeding 15 significant digits.
+
+## Contribuciones y licencia / Contributing and license
+
+Consulta la [guía de contribución](CONTRIBUTING.md) para comunicar errores y enviar cambios. El código se publica bajo la [licencia MIT](LICENSE).
+
+See the [contributing guide](CONTRIBUTING.md) for reporting bugs and submitting changes. The code is released under the [MIT license](LICENSE).

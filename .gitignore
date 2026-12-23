@@ -12,6 +12,18 @@ dist
 dist-ssr
 *.local
 
+# Local credentials, deployment metadata and browser artifacts
+.env
+.env.*
+!.env.example
+.vercel/
+.playwright-mcp/
+
+# Personal finance exports
+your-accounts-backup*.json
+expenses*.csv
+monthly-summaries*.csv
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
