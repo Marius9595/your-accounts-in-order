@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import type { Dashboard } from '../budgeting/application/GetDashboard'
 import { DashboardView } from '../budgeting/ui/views/DashboardView'
 import { FiscalMonth } from '../shared/domain/FiscalMonth'
-import { useAppServices, useExpenseChanges } from './AppServicesProvider'
+import { useAppServices, useDemoSession, useExpenseChanges } from './AppServicesProvider'
 
 type DashboardState =
   | { status: 'loading' }
@@ -11,10 +12,13 @@ type DashboardState =
 
 export function DashboardPage() {
   const { getDashboard, initializeBudget } = useAppServices()
+  const demo = useDemoSession()
+  const { t } = useTranslation('common')
   const { revision } = useExpenseChanges()
   const [state, setState] = useState<DashboardState>({ status: 'loading' })
   const [initializing, setInitializing] = useState(false)
   const [initializationFailed, setInitializationFailed] = useState(false)
+  const [demoFailed, setDemoFailed] = useState(false)
   const [selectedPeriod, setSelectedPeriod] = useState<FiscalMonth | undefined>()
   const [attempt, setAttempt] = useState(0)
 
@@ -66,12 +70,32 @@ export function DashboardPage() {
     }
   }
 
+  async function tryDemo() {
+    setInitializing(true)
+    setDemoFailed(false)
+    try {
+      await demo.start({
+        residual: t('demo.sample.residual'), savings: t('demo.sample.savings'), food: t('demo.sample.food'),
+        leisure: t('demo.sample.leisure'), salary: t('demo.sample.salary'), rent: t('demo.sample.rent'),
+        loan: t('demo.sample.loan'), expense: t('demo.sample.expense'),
+      })
+    } catch (error: unknown) {
+      console.error('Unable to start demo', error)
+      setDemoFailed(true)
+    } finally {
+      setInitializing(false)
+    }
+  }
+
   return (
     <DashboardView
       state={state}
       initializing={initializing}
       initializationFailed={initializationFailed}
+      demoFailed={demoFailed}
+      canStartDemo={demo.name === null}
       onInitialize={initialize}
+      onStartDemo={tryDemo}
       onSelectPeriod={selectPeriod}
       onRetry={retry}
     />

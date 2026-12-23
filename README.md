@@ -4,6 +4,32 @@ Aplicación PWA local-first para presupuestos mensuales basados en cuentas virtu
 
 A local-first PWA for monthly zero-based budgeting, with Spanish and English support.
 
+## Desarrollo / Development
+
+Con Node.js 24: `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`,
+`npm run test:integration` y `npm run build`. GitHub Actions ejecuta estas
+comprobaciones en cada push y pull request.
+
+With Node.js 24: run `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`,
+`npm run test:integration` and `npm run build`. GitHub Actions runs these checks
+on every push and pull request.
+
+## Modo demo / Demo mode
+
+En una instalación sin presupuesto, Cuentas ofrece una demo opcional con datos
+ficticios. Se guarda en una base IndexedDB separada y permanece al recargar la
+misma pestaña. «Salir de la demo» pide confirmación y elimina esa base sin tocar
+los datos personales. Si se cierra la pestaña sin salir, el navegador puede
+conservar la base de ejemplo; las pestañas duplicadas pueden compartirla, por lo
+que salir en una afecta a las demás.
+
+On an installation without a budget, Accounts offers an optional demo with
+fictional data. It uses a separate IndexedDB database and survives a reload in
+the same tab. “Exit demo” asks for confirmation and deletes that database without
+touching personal data. Closing the tab without exiting may leave the example
+database in browser storage; duplicated tabs can share it, so exiting in one
+affects the others.
+
 ## Estado actual / Current status
 
 El panel permite gestionar presupuestos, cuentas, ingresos, compromisos y gastos. El cierre es atómico. Desde Ajustes se pueden exportar y restaurar copias JSON de los datos financieros; se recomienda guardarlas fuera del dispositivo, ya que contienen datos sin cifrar. El idioma y tema del navegador no forman parte de la copia. También se pueden descargar CSV independientes para gastos y resúmenes mensuales: usan UTF-8, separador y decimal según el idioma, y los nombres históricos de las cuentas. Los CSV no sirven para restaurar datos. Quedan pendientes otras verificaciones del hito 4; la aplicación aún no está lista para uso financiero real.

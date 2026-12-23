@@ -1,5 +1,28 @@
 {
   "appName": "Mis Cuentas",
+  "demo": {
+    "start": "Probar con datos de ejemplo",
+    "description": "Explora la aplicación con datos ficticios. Podrás eliminarlos y crear tu presupuesto personal.",
+    "startError": "No se ha podido iniciar la demo. Tus datos personales no se han modificado.",
+    "sessionError": "No se ha podido recuperar la sesión de demostración. Comprueba el almacenamiento del navegador y vuelve a intentarlo.",
+    "retry": "Recargar",
+    "banner": "Modo demo: estás viendo datos ficticios separados de tus datos personales.",
+    "leave": "Salir de la demo",
+    "confirmText": "Se eliminarán los datos y cambios de esta demo. Tus datos personales no se modificarán.",
+    "confirm": "Eliminar demo y empezar",
+    "cancel": "Seguir probando",
+    "discardError": "No se ha podido eliminar la demo. Vuelve a intentarlo.",
+    "sample": {
+      "residual": "Varios o imprevistos",
+      "savings": "Ahorro intencional",
+      "food": "Comida",
+      "leisure": "Ocio",
+      "salary": "Nómina",
+      "rent": "Alquiler",
+      "loan": "Préstamo",
+      "expense": "Compra de ejemplo"
+    }
+  },
   "nav": {
     "dashboard": "Cuentas",
     "commitments": "Fijos",

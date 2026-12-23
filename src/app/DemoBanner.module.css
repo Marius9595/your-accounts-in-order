@@ -1,0 +1,12 @@
+.banner {
+  max-width: var(--shell-max);
+  margin: 0 auto;
+  padding: max(var(--space-3), env(safe-area-inset-top)) max(var(--space-4), env(safe-area-inset-right)) var(--space-3) max(var(--space-4), env(safe-area-inset-left));
+  background: var(--paper-raised);
+  border-bottom: 2px solid var(--brass);
+  font: .9rem/1.5 system-ui, sans-serif;
+}
+.banner p { margin: 0 0 var(--space-2); }
+.banner p[role="alert"] { margin-top: var(--space-2); color: var(--danger); }
+.banner button { min-height: 44px; padding: var(--space-2) var(--space-3); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }

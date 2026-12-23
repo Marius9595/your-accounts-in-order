@@ -1,5 +1,28 @@
 {
   "appName": "My Accounts",
+  "demo": {
+    "start": "Try with example data",
+    "description": "Explore the app with fictional data. You can delete it and create your personal budget.",
+    "startError": "Could not start the demo. Your personal data has not been changed.",
+    "sessionError": "Could not recover the demo session. Check browser storage and try again.",
+    "retry": "Reload",
+    "banner": "Demo mode: you are viewing fictional data separate from your personal data.",
+    "leave": "Exit demo",
+    "confirmText": "The data and changes in this demo will be deleted. Your personal data will not be changed.",
+    "confirm": "Delete demo and start",
+    "cancel": "Keep exploring",
+    "discardError": "Could not delete the demo. Try again.",
+    "sample": {
+      "residual": "Other",
+      "savings": "Intentional savings",
+      "food": "Food",
+      "leisure": "Leisure",
+      "salary": "Salary",
+      "rent": "Rent",
+      "loan": "Loan",
+      "expense": "Example purchase"
+    }
+  },
   "nav": {
     "dashboard": "Accounts",
     "commitments": "Fixed",

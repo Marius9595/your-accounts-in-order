@@ -44,3 +44,5 @@
   cursor: pointer;
 }
 .startButton:disabled { opacity: .6; cursor: wait; }
+.demoButton { justify-self: start; min-height: 44px; padding: var(--space-3) var(--space-5); border: 1px solid var(--ink); border-radius: var(--radius-sm); background: transparent; color: var(--ink); font-family: system-ui, sans-serif; cursor: pointer; }
+.demoButton:disabled { opacity: .6; cursor: wait; }

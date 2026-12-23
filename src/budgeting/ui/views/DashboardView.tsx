@@ -15,13 +15,17 @@ interface DashboardViewProps {
   state: DashboardState
   initializing: boolean
   initializationFailed: boolean
+  demoFailed: boolean
+  canStartDemo: boolean
   onInitialize(residualName: string, savingsName: string): Promise<void>
+  onStartDemo(): Promise<void>
   onSelectPeriod(periodKey: string): void
   onRetry(): void
 }
 
-export function DashboardView({ state, initializing, initializationFailed, onInitialize, onSelectPeriod, onRetry }: DashboardViewProps) {
+export function DashboardView({ state, initializing, initializationFailed, demoFailed, canStartDemo, onInitialize, onStartDemo, onSelectPeriod, onRetry }: DashboardViewProps) {
   const { t } = useTranslation('budgeting')
+  const { t: common } = useTranslation('common')
   const locale = useCurrentLocale()
 
   if (state.status === 'loading') {
@@ -45,6 +49,13 @@ export function DashboardView({ state, initializing, initializationFailed, onIni
         >
           {initializing ? t('dashboard.initializing') : t('dashboard.start')}
         </button>
+        {canStartDemo && <>
+          <p>{common('demo.description')}</p>
+          {demoFailed && <p className={styles.warning} role="alert">{common('demo.startError')}</p>}
+          <button className={styles.demoButton} type="button" disabled={initializing} onClick={() => { void onStartDemo() }}>
+            {common('demo.start')}
+          </button>
+        </>}
       </section>
     )
   }

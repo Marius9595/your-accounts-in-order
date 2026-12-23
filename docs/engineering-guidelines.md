@@ -12,6 +12,19 @@ Validation belongs to public factory methods and public operations, not private 
 
 Domain objects expose behavior and discriminated states instead of boolean flags or text status strings.
 
+## Architecture boundaries
+
+ESLint resolves TypeScript imports and enforces layer dependencies on production
+files. A domain can use its own domain and the shared domain, but not another
+module's domain. Application services can read domain contracts from other
+modules, but cannot import another module's application services. Infrastructure
+may import type-only application ports from its own module. Tests may compose
+adapters and services across layers. `architecture.test.ts` checks representative
+permitted and forbidden imports so a broken resolver or classifier is detected.
+Domain lint rules additionally reject package imports, common browser globals,
+logging, random numbers and implicit access to the current time. They are
+guardrails rather than a proof that every domain operation is pure.
+
 ## Testing
 
 Use programmer tests for functional requirements: fast, deterministic and written as Arrange / Act / Assert.
