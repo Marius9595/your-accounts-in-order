@@ -56,9 +56,9 @@ Histórico muestra la evolución del ahorro con un gráfico y una tabla accesibl
 
 History shows savings evolution in a chart and an accessible table. It uses only the closed surplus; it does not add the savings allocation. The rate divides that surplus by the month's income, retains deficits, and is unavailable when income is zero.
 
-Tras la primera carga online, la aplicación puede abrirse y guardar datos sin conexión. Cuando haya una actualización, guarde primero los cambios pendientes en todas las pestañas: al pulsar «Actualizar» la aplicación se recarga. El almacenamiento del navegador puede eliminarse; mantenga copias JSON externas. La instalación y el funcionamiento offline en dispositivos reales y el despliegue HTTPS siguen pendientes de verificación.
+Tras la primera carga online, la aplicación puede abrirse y guardar datos sin conexión. Cuando haya una actualización, guarde primero los cambios pendientes en todas las pestañas: al pulsar «Actualizar» la aplicación se recarga. El almacenamiento del navegador puede eliminarse; mantenga copias JSON externas. El despliegue HTTPS en Vercel usa `vercel.json` para que los enlaces directos en español e inglés carguen la app. La instalación y el funcionamiento offline en dispositivos reales siguen pendientes de verificación.
 
-After the first online load, the app can open and save data offline. When an update is available, save pending changes in all tabs first: selecting “Update” reloads the app. Browser storage can be cleared; keep external JSON backups. Installation and offline behavior on real devices, and HTTPS deployment, still need verification.
+After the first online load, the app can open and save data offline. When an update is available, save pending changes in all tabs first: selecting “Update” reloads the app. Browser storage can be cleared; keep external JSON backups. The HTTPS deployment on Vercel uses `vercel.json` so direct links in Spanish and English load the app. Installation and offline behavior on real devices still need verification.
 
 Se ha comprobado en un navegador de escritorio aislado el cierre con datos ficticios y la recuperación íntegra de una copia JSON tras borrar la base de datos de prueba. Esto no sustituye las verificaciones pendientes en dispositivos reales.
 
