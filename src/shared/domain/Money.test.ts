@@ -4,11 +4,11 @@ import { Money } from './Money'
 
 describe('Money', () => {
   it('stores cents as exact integers', () => {
-    const money = Money.fromEuros(195.63)
+    const money = Money.fromEuros(237.18)
 
     const cents = money.cents
 
-    expect(cents).toBe(19563)
+    expect(cents).toBe(23718)
   })
 
   it('performs exact arithmetic', () => {
@@ -28,12 +28,12 @@ describe('Money', () => {
   })
 
   it('parses decimal amounts without floating point arithmetic', () => {
-    const text = '1242,46'
+    const text = '1328,57'
 
     const amount = Money.fromDecimal(text)
 
-    expect(amount.cents).toBe(124246)
-    expect(amount.toDecimal()).toBe('1242.46')
+    expect(amount.cents).toBe(132857)
+    expect(amount.toDecimal()).toBe('1328.57')
   })
 
   it('rejects extra precision and amounts outside the safe integer range', () => {

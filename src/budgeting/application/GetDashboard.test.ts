@@ -29,10 +29,10 @@ describe('GetDashboard', () => {
     const period = FiscalMonth.of(2026, 12)
     const budget = OpenBudget.create(
       period,
-      [Income.create('salary', 'Salary', Money.fromCents(196695))],
+      [Income.create('salary', 'Salary', Money.fromCents(212345))],
       [
         FixedObligation.recurring('paid', 'Rent', Money.fromCents(100000), 'PAID'),
-        FixedObligation.recurring('pending', 'Bills', Money.fromCents(24246)),
+        FixedObligation.recurring('pending', 'Bills', Money.fromCents(31265)),
       ],
       [
         Account.residual('other', 'Other'),
@@ -45,24 +45,24 @@ describe('GetDashboard', () => {
     const bankBuffer = new InMemoryBankBufferRepository()
     await budgets.saveOpen(budget)
     await bankBuffer.save(Money.fromCents(5000))
-    await expenses.save(Transaction.create('food-expense', Money.fromCents(10486), 'food', period, new Date('2026-12-10T12:00:00Z'), 'Food'))
-    await expenses.save(Transaction.create('other-expense', Money.fromCents(42400), 'other', period, new Date('2026-12-11T12:00:00Z'), 'Other'))
+    await expenses.save(Transaction.create('food-expense', Money.fromCents(11327), 'food', period, new Date('2026-12-10T12:00:00Z'), 'Food'))
+    await expenses.save(Transaction.create('other-expense', Money.fromCents(49931), 'other', period, new Date('2026-12-11T12:00:00Z'), 'Other'))
     await expenses.save(Transaction.create('older', Money.fromCents(10000), 'food', period.previous(), new Date('2026-11-10T12:00:00Z'), 'Old'))
     const dashboard = new GetDashboard(budgets, expenses, bankBuffer)
 
     const result = await dashboard.execute()
 
-    expect(result?.available.cents).toBe(19563)
-    expect(result?.bankBalance?.cents).toBe(48809)
+    expect(result?.available.cents).toBe(19822)
+    expect(result?.bankBalance?.cents).toBe(56087)
     expect(result?.paid.cents).toBe(100000)
-    expect(result?.pending.cents).toBe(24246)
+    expect(result?.pending.cents).toBe(31265)
     expect(result?.accounts.map((account) => [account.id, account.balance.cents])).toEqual([
-      ['other', 49],
-      ['food', 19514],
+      ['other', 1149],
+      ['food', 18673],
     ])
     expect(result?.accounts[1].allocated.cents).toBe(30000)
-    expect(result?.accounts[1].spent.cents).toBe(10486)
-    expect(result?.accounts[1].progress).toBeCloseTo(34.953333)
+    expect(result?.accounts[1].spent.cents).toBe(11327)
+    expect(result?.accounts[1].progress).toBeCloseTo(37.756667)
   })
 
   it('reflects a changed bank buffer without changing the available budget', async () => {

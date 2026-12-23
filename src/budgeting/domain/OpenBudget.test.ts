@@ -12,8 +12,8 @@ function createBudget() {
   const bank = Account.capped('bank', 'Savings', Money.fromEuros(100))
   return OpenBudget.create(
     FiscalMonth.of(2026, 12),
-    [Income.create('salary', 'Salary', Money.fromEuros(1966.95))],
-    [FixedObligation.recurring('rent', 'Rent', Money.fromEuros(1242.46))],
+    [Income.create('salary', 'Salary', Money.fromEuros(2123.45))],
+    [FixedObligation.recurring('rent', 'Rent', Money.fromEuros(1312.65))],
     [residual, food, bank],
   )
 }
@@ -25,8 +25,8 @@ describe('OpenBudget', () => {
     const disposableIncome = budget.disposableIncome()
     const residualAllocation = budget.residualAllocation()
 
-    expect(disposableIncome.cents).toBe(72449)
-    expect(residualAllocation.cents).toBe(32449)
+    expect(disposableIncome.cents).toBe(81080)
+    expect(residualAllocation.cents).toBe(41080)
   })
 
   it('totals monthly obligations by horizon regardless of payment status', () => {
@@ -45,12 +45,12 @@ describe('OpenBudget', () => {
 
   it('detects over-allocation', () => {
     const residual = Account.residual('residual')
-    const tooMuch = Account.capped('too-much', 'Too much', Money.fromEuros(800))
+    const tooMuch = Account.capped('too-much', 'Too much', Money.fromEuros(900))
 
     const budget = OpenBudget.create(
       FiscalMonth.of(2026, 12),
-      [Income.create('salary', 'Salary', Money.fromEuros(1966.95))],
-      [FixedObligation.recurring('rent', 'Rent', Money.fromEuros(1242.46))],
+      [Income.create('salary', 'Salary', Money.fromEuros(2123.45))],
+      [FixedObligation.recurring('rent', 'Rent', Money.fromEuros(1312.65))],
       [residual, tooMuch],
     )
 
@@ -63,17 +63,17 @@ describe('OpenBudget', () => {
     const budget = createBudget()
 
     const transactions = [
-      { accountId: 'food', amount: Money.fromEuros(104.86) },
-      { accountId: 'residual', amount: Money.fromEuros(424) },
+      { accountId: 'food', amount: Money.fromEuros(113.27) },
+      { accountId: 'residual', amount: Money.fromEuros(499.31) },
     ]
 
     const foodBalance = budget.accountBalance('food', transactions)
     const availableNow = budget.availableNow(transactions)
     const expectedBankBalance = budget.expectedBankBalance(transactions, Money.zero())
 
-    expect(foodBalance.cents).toBe(19514)
-    expect(availableNow.cents).toBe(19563)
-    expect(expectedBankBalance.cents).toBe(143809)
+    expect(foodBalance.cents).toBe(18673)
+    expect(availableNow.cents).toBe(19822)
+    expect(expectedBankBalance.cents).toBe(151087)
   })
 
   it('requires exactly one residual account', () => {
