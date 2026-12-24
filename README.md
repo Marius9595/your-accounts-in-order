@@ -1,4 +1,4 @@
-# Your Accounts in Order
+# Mis Cuentas Claras · My Accounts in Order
 
 [![CI](https://github.com/Marius9595/your-accounts-in-order/actions/workflows/ci.yml/badge.svg)](https://github.com/Marius9595/your-accounts-in-order/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/github/package-json/v/Marius9595/your-accounts-in-order)](CHANGELOG.md)

@@ -1,19 +1,19 @@
 :root {
   color-scheme: light;
-  --paper: #F7F3EC;
-  --paper-raised: #FFFDF9;
-  --paper-subtle: #EFE9DE;
-  --ink: #1C201D;
-  --muted: #59635D;
-  --accent: #245C46;
-  --accent-soft: #E6F2EC;
+  --paper: #F6F4EF;
+  --paper-raised: #FFFEFB;
+  --paper-subtle: #ECE8DF;
+  --ink: #1A1F2B;
+  --muted: #555D6E;
+  --accent: #1F3F78;
+  --accent-soft: #E6ECF6;
   --accent-text: #FFFFFF;
   --sage: var(--accent);
-  --brass: #92540C;
-  --warn-soft: #FDF3E2;
-  --line: #E3D9C8;
-  --danger: #AD3326;
-  --danger-soft: #FDECE9;
+  --brass: #A84A2A;
+  --warn-soft: #FBEDE5;
+  --line: #E1DBCE;
+  --danger: #A3203E;
+  --danger-soft: #FBE8EC;
   --radius-sm: 10px;
   --radius-md: 14px;
   --radius-lg: 20px;
@@ -35,36 +35,36 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #202521;
-  --paper-raised: #2A302B;
-  --paper-subtle: #373E38;
-  --ink: #F1E8D5;
-  --muted: #B8B5A9;
-  --accent: #9FD2B7;
-  --accent-soft: #263D33;
-  --accent-text: #14251C;
-  --brass: #C2A45F;
-  --line: #4A504B;
-  --danger: #D98278;
-  --danger-soft: #432B28;
-  --warn-soft: #423624;
+  --paper: #1A1E26;
+  --paper-raised: #232935;
+  --paper-subtle: #2F3644;
+  --ink: #F2EDE3;
+  --muted: #B1B5C0;
+  --accent: #A3BDF2;
+  --accent-soft: #25324B;
+  --accent-text: #101A2E;
+  --brass: #F2A083;
+  --line: #3E4555;
+  --danger: #F28CA0;
+  --danger-soft: #46242D;
+  --warn-soft: #43301F;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     color-scheme: dark;
-    --paper: #202521;
-    --paper-raised: #2A302B;
-    --paper-subtle: #373E38;
-    --ink: #F1E8D5;
-    --muted: #B8B5A9;
-    --accent: #9FD2B7;
-    --accent-soft: #263D33;
-    --accent-text: #14251C;
-    --brass: #C2A45F;
-    --line: #4A504B;
-    --danger: #D98278;
-    --danger-soft: #432B28;
-    --warn-soft: #423624;
+    --paper: #1A1E26;
+    --paper-raised: #232935;
+    --paper-subtle: #2F3644;
+    --ink: #F2EDE3;
+    --muted: #B1B5C0;
+    --accent: #A3BDF2;
+    --accent-soft: #25324B;
+    --accent-text: #101A2E;
+    --brass: #F2A083;
+    --line: #3E4555;
+    --danger: #F28CA0;
+    --danger-soft: #46242D;
+    --warn-soft: #43301F;
   }
 }

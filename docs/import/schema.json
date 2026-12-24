@@ -1,7 +1,7 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://your-accounts-in-order.vercel.app/schemas/backup-v1.json",
-  "title": "Mis Cuentas – copia de seguridad / importación v1",
+  "title": "Mis Cuentas Claras – copia de seguridad / importación v1",
   "description": "Formato que acepta Ajustes > Restaurar copia. Todos los importes son enteros en CÉNTIMOS de euro (12,34 € = 1234). Reglas cruzadas que el esquema no puede expresar: (1) exactamente un presupuesto OPEN, que debe ser el mes más reciente; el resto CLOSED y de meses anteriores a él. (2) El catálogo data.accounts tiene exactamente una cuenta RESIDUAL (ACTIVE) y exactamente una con role SAVINGS. (3) Cada presupuesto contiene exactamente una cuenta SAVINGS y una RESIDUAL; cada cuenta de un presupuesto existe en el catálogo con el mismo id, allocation.kind y role. (4) Las cuentas del presupuesto OPEN son idénticas a las del catálogo (nombre, estado, límite) y toda cuenta ACTIVE del catálogo está en él. (5) Cada transacción apunta a un periodKey con presupuesto y a un accountId de ese presupuesto, y su bookedAtIso cae (en UTC) dentro de ese mes. (6) En cada presupuesto CLOSED: surplusCents = suma(incomes.amountCents) - suma(obligations.monthlyAmountCents) - suma(amountCents de sus transacciones). (7) Ids únicos: presupuestos por periodKey, cuentas, transacciones, settings por key, e ingresos/fijos/cuentas dentro de cada presupuesto.",
   "type": "object",
   "additionalProperties": false,

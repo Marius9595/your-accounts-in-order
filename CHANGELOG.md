@@ -8,7 +8,7 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [1.0.0] - 2026-12-24
 
-Primera versión pública. / First public release.
+Primera versión pública de «Mis Cuentas Claras» (en inglés, «My Accounts in Order»). / First public release of “Mis Cuentas Claras” (“My Accounts in Order” in English).
 
 ### Añadido / Added
 
@@ -58,8 +58,10 @@ Primera versión pública. / First public release.
 
 - Modo demo con datos ficticios en una base IndexedDB separada y un recorrido guiado. «Salir de la demo» elimina esa base sin tocar los datos personales.\
   Demo mode with fictional data in a separate IndexedDB database and a guided tour. “Exit demo” deletes that database without touching personal data.
-- Interfaz Papel Editorial: superficies cálidas, títulos con serifa y cifras monoespaciadas con fuentes del dispositivo, sin descargas de fuentes.\
-  Editorial Paper interface: warm surfaces, serif headings and monospaced figures with system fonts, without font downloads.
+- Interfaz Papel Editorial: papel claro con tinta azul y acentos coral, títulos con serifa y cifras monoespaciadas con fuentes del dispositivo, sin descargas de fuentes. Los textos cumplen el contraste AA en los temas claro y oscuro.\
+  Editorial Paper interface: light paper with ink blue and coral accents, serif headings and monospaced figures with system fonts, without font downloads. Text meets AA contrast in both light and dark themes.
+- Icono de una hoja de libro contable con una marca de verificación, con versiones adaptables para Android e iOS.\
+  Icon of a ledger sheet with a check mark, with adaptive versions for Android and iOS.
 - Navegación móvil con cuatro pestañas, la acción «Apuntar» gasto en el centro y Ajustes en la cabecera.\
   Mobile navigation with four tabs, the “Add” expense action in the middle and Settings in the header.
 - Tema claro, oscuro o del sistema, guardado localmente y aplicado antes de mostrar la aplicación.\

@@ -1,5 +1,5 @@
 {
-  "appName": "My Accounts",
+  "appName": "My Accounts in Order",
   "demo": {
     "start": "Try with example data",
     "description": "Explore the app with fictional data. You can delete it and create your personal budget.",
@@ -22,7 +22,7 @@
       "start": "Start from scratch",
       "import": "Import my data",
       "welcome": {
-        "title": "Welcome to Your Accounts in Order",
+        "title": "Welcome to My Accounts in Order",
         "description": "You’re in a demo with fictional data. Try things out as you go: changes here won’t affect your personal data."
       },
       "dashboard": {
@@ -120,7 +120,7 @@
     "description": "Download a copy of your local budgets, accounts, expenses and financial settings. Keep it safe: it contains unencrypted financial information.",
     "export": "Download JSON backup",
     "restoreTitle": "Restore backup",
-    "format": "Upload a .json file in the Your Accounts in Order v1 backup format. Excel and CSV files are not supported directly.",
+    "format": "Upload a .json file in the My Accounts in Order v1 backup format. Excel and CSV files are not supported directly.",
     "schema": "Download JSON schema",
     "example": "Download JSON example",
     "warning": "Restoring replaces all local data in this app. First download a current backup and close the app in other tabs.",

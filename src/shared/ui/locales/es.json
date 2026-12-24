@@ -1,5 +1,5 @@
 {
-  "appName": "Mis Cuentas",
+  "appName": "Mis Cuentas Claras",
   "demo": {
     "start": "Probar con datos de ejemplo",
     "description": "Explora la aplicación con datos ficticios. Podrás eliminarlos y crear tu presupuesto personal.",
@@ -22,7 +22,7 @@
       "start": "Empezar desde cero",
       "import": "Importar mis datos",
       "welcome": {
-        "title": "Te damos la bienvenida a Mis Cuentas",
+        "title": "Te damos la bienvenida a Mis Cuentas Claras",
         "description": "Estás en una demo con datos ficticios. Puedes probar la app durante el recorrido: lo que cambies aquí no afecta a tus datos personales."
       },
       "dashboard": {
@@ -120,7 +120,7 @@
     "description": "Descarga una copia de tus presupuestos, cuentas, gastos y ajustes financieros locales. Guárdala en un lugar seguro: contiene información financiera sin cifrar.",
     "export": "Descargar copia JSON",
     "restoreTitle": "Restaurar copia",
-    "format": "Sube un archivo .json con el formato de copia de seguridad v1 de Mis Cuentas. No se admiten archivos Excel ni CSV directamente.",
+    "format": "Sube un archivo .json con el formato de copia de seguridad v1 de Mis Cuentas Claras. No se admiten archivos Excel ni CSV directamente.",
     "schema": "Descargar esquema JSON",
     "example": "Descargar ejemplo JSON",
     "warning": "Restaurar sustituirá todos los datos locales de esta aplicación. Descarga primero una copia actual y cierra las demás pestañas de la aplicación.",
