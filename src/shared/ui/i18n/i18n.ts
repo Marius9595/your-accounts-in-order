@@ -43,6 +43,16 @@ declare module 'i18next' {
           progressLabel: string
           noProgress: string
           accountOverBudget: string
+          ofInitial: string
+          ofInitialOnly: string
+          usedLabel: string
+          bankShort: string
+          accountsCount: string
+          manageShort: string
+          auto: string
+          previousMonth: string
+          nextMonth: string
+          spentShort: string
         }
         commitments: {
           title: string
@@ -64,6 +74,8 @@ declare module 'i18next' {
           confirmRemove: string
           confirm: string
           cancel: string
+          add: string
+          edit: string
         }
         obligations: {
           title: string
@@ -89,6 +101,17 @@ declare module 'i18next' {
           remainingLiability: string
           create: string
           confirmRemove: string
+          add: string
+          pendingCount_one: string
+          pendingCount_other: string
+          ofTotal: string
+          monthly: string
+          installments_one: string
+          installments_other: string
+          paidToggle: string
+          filterHorizonShort: string
+          pendingPlural: string
+          paidPlural: string
         }
         accountsCatalog: {
           title: string
@@ -135,6 +158,10 @@ declare module 'i18next' {
           closing: string
           confirm: string
           success: string
+          transition: string
+          nextOpens: string
+          clonesBudget: string
+          fixedPending: string
         }
       }
       expenses: {
@@ -164,6 +191,13 @@ declare module 'i18next' {
           cancel: string
           confirmDelete: string
           confirm: string
+          count_one: string
+          count_other: string
+          total: string
+          month: string
+          everything: string
+          searchPlaceholder: string
+          actions: string
         }
         quick: {
           open: string

@@ -24,7 +24,14 @@
     "save": "Save",
     "cancel": "Cancel",
     "confirmDelete": "Remove this expense from the open month?",
-    "confirm": "Confirm removal"
+    "confirm": "Confirm removal",
+    "count_one": "{{count}} entry",
+    "count_other": "{{count}} entries",
+    "total": "Total:",
+    "month": "Month",
+    "everything": "All",
+    "searchPlaceholder": "Search, e.g. pharmacy, fuel…",
+    "actions": "Actions for {{name}}"
   },
   "quick": {
     "open": "Record expense",

@@ -65,6 +65,34 @@ describe('GetDashboard', () => {
     expect(result?.accounts[1].progress).toBeCloseTo(37.756667)
   })
 
+  it('reports how much of the initial available amount has been used and which account is residual', async () => {
+    const period = FiscalMonth.of(2026, 12)
+    const budgets = new InMemoryBudgetRepository()
+    const expenses = new InMemoryExpenseRepository()
+    await budgets.saveOpen(OpenBudget.create(period, [Income.create('salary', 'Salary', Money.fromCents(100000))],
+      [FixedObligation.recurring('rent', 'Rent', Money.fromCents(20000))],
+      [Account.residual('other'), Account.capped('food', 'Food', Money.fromCents(30000))]))
+    await expenses.save(Transaction.create('food', Money.fromCents(20000), 'food', period, new Date('2026-12-10T12:00:00Z'), 'Food'))
+    const dashboard = new GetDashboard(budgets, expenses, new InMemoryBankBufferRepository())
+
+    const result = await dashboard.execute()
+
+    expect(result?.initialAvailable.cents).toBe(80000)
+    expect(result?.usedProgress).toBe(25)
+    expect(result?.accounts.map((account) => [account.id, account.isResidual])).toEqual([['other', true], ['food', false]])
+  })
+
+  it('omits the used share when there is no positive initial available amount', async () => {
+    const period = FiscalMonth.of(2026, 12)
+    const budgets = new InMemoryBudgetRepository()
+    await budgets.saveOpen(OpenBudget.create(period, [], [], [Account.residual('other')]))
+    const dashboard = new GetDashboard(budgets, new InMemoryExpenseRepository(), new InMemoryBankBufferRepository())
+
+    const result = await dashboard.execute()
+
+    expect(result?.usedProgress).toBeNull()
+  })
+
   it('reflects a changed bank buffer without changing the available budget', async () => {
     const period = FiscalMonth.of(2026, 12)
     const budgets = new InMemoryBudgetRepository()

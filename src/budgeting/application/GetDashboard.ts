@@ -14,9 +14,15 @@ export interface Dashboard {
   paid: Money
   pending: Money
   available: Money
+  initialAvailable: Money
+  usedProgress: number | null
   bankBalance: Money | null
   overAllocated: boolean
-  accounts: readonly { id: string; name: string; allocated: Money; spent: Money; balance: Money; progress: number | null; isArchived: boolean }[]
+  accounts: readonly { id: string; name: string; allocated: Money; spent: Money; balance: Money; progress: number | null; isArchived: boolean; isResidual: boolean }[]
+}
+
+function progressOf(spent: Money, allocated: Money): number | null {
+  return allocated.cents > 0 ? Math.min(100, Math.max(0, spent.cents / allocated.cents * 100)) : null
 }
 
 export class GetDashboard {
@@ -55,21 +61,21 @@ export class GetDashboard {
       paid: snapshot.paidObligations(),
       pending: snapshot.totalPendingPayments(),
       available: isHistorical ? budget.surplus : snapshot.availableNow(transactions),
+      initialAvailable: snapshot.disposableIncome(),
+      usedProgress: progressOf(snapshot.totalVariableExpenses(transactions), snapshot.disposableIncome()),
       bankBalance: buffer === null ? null : snapshot.expectedBankBalance(transactions, buffer),
       overAllocated: snapshot.isOverAllocated(),
       accounts: snapshot.accounts
         .filter((account) => isHistorical || account.status === 'ACTIVE')
         .map((account) => {
           const breakdown = snapshot.accountBreakdown(account.id, transactions)
-          const progress = breakdown.allocated.cents > 0
-            ? Math.min(100, Math.max(0, breakdown.spent.cents / breakdown.allocated.cents * 100))
-            : null
           return {
             id: account.id,
             name: account.name,
             ...breakdown,
-            progress,
+            progress: progressOf(breakdown.spent, breakdown.allocated),
             isArchived: account.status === 'ARCHIVED',
+            isResidual: account.allocation.kind !== 'CAPPED',
           }
         }),
     }

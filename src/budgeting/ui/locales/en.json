@@ -31,7 +31,17 @@
     "spentOfBudget": "Spent {{spent}} of {{allocated}}",
     "progressLabel": "{{account}} progress",
     "noProgress": "Progress is unavailable for a zero or negative allocation.",
-    "accountOverBudget": "This account has a negative balance."
+    "accountOverBudget": "This account has a negative balance.",
+    "ofInitial": "of {{initial}} ({{percent}} used)",
+    "ofInitialOnly": "of {{initial}}",
+    "usedLabel": "Available used",
+    "bankShort": "In bank",
+    "accountsCount": "Accounts ({{count}})",
+    "manageShort": "Manage",
+    "auto": "Auto",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "spentShort": "{{spent}} / {{allocated}}"
   },
   "commitments": {
     "title": "Fixed",
@@ -52,7 +62,9 @@
     "remove": "Remove",
     "confirmRemove": "Remove this income from the open month?",
     "confirm": "Confirm removal",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "add": "+ Income",
+    "edit": "Edit {{name}}"
   },
   "obligations": {
     "title": "Fixed commitments",
@@ -77,7 +89,18 @@
     "remainingPayments": "Remaining payments",
     "remainingLiability": "Remaining liability",
     "create": "Add commitment",
-    "confirmRemove": "Remove this commitment from the open month?"
+    "confirmRemove": "Remove this commitment from the open month?",
+    "add": "+ Fixed",
+    "pendingCount_one": "{{count}} payment due",
+    "pendingCount_other": "{{count}} payments due",
+    "ofTotal": "of {{total}} total",
+    "monthly": "Monthly",
+    "installments_one": "{{count}} payment",
+    "installments_other": "{{count}} payments",
+    "paidToggle": "Paid: {{name}}",
+    "filterHorizonShort": "Filter term:",
+    "pendingPlural": "Pending",
+    "paidPlural": "Paid"
   },
   "accountsCatalog": {
     "title": "Manage accounts",
@@ -123,6 +146,10 @@
     "refresh": "Refresh summary",
     "closing": "Closing month…",
     "confirm": "Confirm closing",
-    "success": "Month closed. {{month}} is now open."
+    "success": "Month closed. {{month}} is now open.",
+    "transition": "{{from}} → {{to}}",
+    "nextOpens": "When {{month}} opens:",
+    "clonesBudget": "Income, fixed commitments and active accounts are copied.",
+    "fixedPending": "Fixed commitments return to Pending and installments drop one payment."
   }
 }

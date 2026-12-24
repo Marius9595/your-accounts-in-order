@@ -80,66 +80,109 @@ export function ExpensesLedgerView({
 }: Props) {
   const { t } = useTranslation('expenses')
   const locale = useCurrentLocale()
+  const [expanded, setExpanded] = useState<string | null>(null)
   const [editing, setEditing] = useState<string | null>(null)
   const [deleting, setDeleting] = useState<string | null>(null)
+  const disabled = busy || searching
+
+  function toggle(id: string) {
+    setExpanded(expanded === id ? null : id)
+    setEditing(null)
+    setDeleting(null)
+  }
 
   return (
     <section className={styles.ledger}>
-      <h1>{t('title')}</h1>
+      <h1 className={styles.srOnly}>{t('title')}</h1>
       {state.status === 'loading' && <p role="status">{t('ledger.loading')}</p>}
       {state.status === 'error' && <div role="alert"><p>{t('ledger.loadError')}</p><button type="button" onClick={onRetry}>{t('ledger.retry')}</button></div>}
       {error && <p role="alert" className={styles.error}>{error === 'invalid' ? t('ledger.invalid') : t('ledger.saveError')}</p>}
       {state.status === 'ready' && (
         <>
           <div className={styles.filters}>
-            <label>{t('ledger.search')}<input type="search" value={query} onChange={(event) => onQuery(event.currentTarget.value)} /></label>
-            <label>{t('ledger.accountFilter')}
-              <select value={accountId} onChange={(event) => onAccount(event.currentTarget.value)}>
-                <option value="">{t('ledger.allAccounts')}</option>
-                {state.ledger.accounts.map((account) => <option key={account.id} value={account.id}>{account.name}{account.status === 'ARCHIVED' ? ` (${t('ledger.archived')})` : ''}</option>)}
-              </select>
+            <label className={styles.search}>
+              <span className={styles.srOnly}>{t('ledger.search')}</span>
+              <input type="search" value={query} placeholder={t('ledger.searchPlaceholder')} onChange={(event) => onQuery(event.currentTarget.value)} />
             </label>
-            <label>{t('ledger.periodFilter')}
-              <select value={scope} onChange={(event) => onScope(event.currentTarget.value === 'current' ? 'current' : 'all')}>
-                <option value="all">{t('ledger.allPeriods')}</option>
-                <option value="current">{t('ledger.currentPeriod')}</option>
-              </select>
-            </label>
+            <div className={styles.filterRow}>
+              <label className={styles.account}>
+                <span className={styles.srOnly}>{t('ledger.accountFilter')}</span>
+                <select value={accountId} onChange={(event) => onAccount(event.currentTarget.value)}>
+                  <option value="">{t('ledger.allAccounts')}</option>
+                  {state.ledger.accounts.map((account) => <option key={account.id} value={account.id}>{account.name}{account.status === 'ARCHIVED' ? ` (${t('ledger.archived')})` : ''}</option>)}
+                </select>
+              </label>
+              <div role="group" aria-label={t('ledger.periodFilter')} className={styles.segmented}>
+                <button type="button" aria-pressed={scope === 'current'} onClick={() => onScope('current')}>{t('ledger.month')}</button>
+                <button type="button" aria-pressed={scope === 'all'} onClick={() => onScope('all')}>{t('ledger.everything')}</button>
+              </div>
+            </div>
+            <p className={styles.footer}>
+              <span>{t('ledger.count', { count: state.ledger.entries.length })}</span>
+              <span>{t('ledger.total')} <strong>{formatMoney(state.ledger.total.cents, locale)}</strong></span>
+            </p>
           </div>
           {searching && <p role="status">{t('ledger.searching')}</p>}
-          <div className={styles.list} aria-busy={searching}>
-            {!searching && state.ledger.entries.length === 0 && <p>{t('ledger.empty')}</p>}
-            {state.ledger.entries.map(({ transaction, accountName, editable }) => (
-              <article key={transaction.id} className={styles.card}>
-                <header className={styles.entry}>
-                  <div>
-                    <h2>{transaction.description || t('ledger.noDescription')}</h2>
-                    <p><time dateTime={transaction.bookedAt.toISOString()}>{formatCalendarDate(transaction.bookedAt, locale)}</time> · {accountName ?? t('ledger.unknownAccount', { id: transaction.accountId })}</p>
-                  </div>
-                  <strong>{formatMoney(transaction.amount.cents, locale)}</strong>
+          <div className={styles.days} aria-busy={searching}>
+            {!searching && state.ledger.entries.length === 0 && <p className={styles.empty}>{t('ledger.empty')}</p>}
+            {state.ledger.days.map((day) => (
+              <section key={day.date} className={styles.day} aria-labelledby={`day-${day.date}`}>
+                <header>
+                  <h2 id={`day-${day.date}`}><time dateTime={day.date}>{formatCalendarDate(day.entries[0].transaction.bookedAt, locale)}</time></h2>
+                  <span>{formatMoney(day.total.cents, locale)}</span>
                 </header>
-                {!editable && <p>{t('ledger.historical')}</p>}
-                {editable && editing === transaction.id && (
-                  <ExpenseEditor transaction={transaction} accountName={accountName} accounts={state.ledger.accounts} busy={busy || searching}
-                    onSave={(input) => onEdit(transaction.id, input)} onCancel={() => setEditing(null)} />
-                )}
-                {editable && editing !== transaction.id && (deleting === transaction.id ? (
-                  <div>
-                    <p>{t('ledger.confirmDelete')}</p>
-                    <div className={styles.actions}>
-                      <button type="button" disabled={busy || searching} onClick={() => {
-                        void onDelete(transaction.id).then((success) => { if (success) setDeleting(null) })
-                      }}>{t('ledger.confirm')}</button>
-                      <button type="button" className={styles.secondary} disabled={busy || searching} onClick={() => setDeleting(null)}>{t('ledger.cancel')}</button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className={styles.actions}>
-                    <button type="button" disabled={busy || searching} onClick={() => { setEditing(transaction.id); setDeleting(null) }}>{t('ledger.edit')}</button>
-                    <button type="button" className={styles.secondary} disabled={busy || searching} onClick={() => { setDeleting(transaction.id); setEditing(null) }}>{t('ledger.delete')}</button>
-                  </div>
-                ))}
-              </article>
+                <ul className={styles.list}>
+                  {day.entries.map(({ transaction, accountName, editable }) => {
+                    const name = transaction.description || t('ledger.noDescription')
+                    const open = expanded === transaction.id
+                    const content = (
+                      <>
+                        <span className={styles.text}>
+                          <span className={styles.name}>{name}</span>
+                          <span className={styles.meta}>{accountName ?? t('ledger.unknownAccount', { id: transaction.accountId })}</span>
+                        </span>
+                        <span className={styles.amount}>{formatMoney(transaction.amount.cents, locale)}</span>
+                      </>
+                    )
+                    return (
+                      <li key={transaction.id} className={styles.card}>
+                        {editable ? (
+                          <button type="button" className={styles.entry} aria-expanded={open} onClick={() => toggle(transaction.id)}>
+                            {content}
+                            <span className={styles.srOnly}>{t('ledger.actions', { name })}</span>
+                          </button>
+                        ) : (
+                          <div className={styles.entry}>{content}</div>
+                        )}
+                        {!editable && <p className={styles.note}>{t('ledger.historical')}</p>}
+                        {editable && open && (
+                          <div className={styles.panel}>
+                            {editing === transaction.id ? (
+                              <ExpenseEditor transaction={transaction} accountName={accountName} accounts={state.ledger.accounts} busy={disabled}
+                                onSave={(input) => onEdit(transaction.id, input)} onCancel={() => setEditing(null)} />
+                            ) : deleting === transaction.id ? (
+                              <>
+                                <p>{t('ledger.confirmDelete')}</p>
+                                <div className={styles.actions}>
+                                  <button type="button" disabled={disabled} onClick={() => {
+                                    void onDelete(transaction.id).then((success) => { if (success) setDeleting(null) })
+                                  }}>{t('ledger.confirm')}</button>
+                                  <button type="button" className={styles.secondary} disabled={disabled} onClick={() => setDeleting(null)}>{t('ledger.cancel')}</button>
+                                </div>
+                              </>
+                            ) : (
+                              <div className={styles.actions}>
+                                <button type="button" disabled={disabled} onClick={() => setEditing(transaction.id)}>{t('ledger.edit')}</button>
+                                <button type="button" className={styles.secondary} disabled={disabled} onClick={() => setDeleting(transaction.id)}>{t('ledger.delete')}</button>
+                              </div>
+                            )}
+                          </div>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ul>
+              </section>
             ))}
           </div>
         </>

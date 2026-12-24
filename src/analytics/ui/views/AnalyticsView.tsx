@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { Bar, BarChart, CartesianGrid, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from 'recharts'
+import { Bar, BarChart, Cell, LabelList, ReferenceLine, ResponsiveContainer, XAxis, YAxis } from 'recharts'
 import type { SavingsMonth } from '../../domain/SurplusEvolution'
 import type { HistoryWindow } from '../../domain/HistoricalMonths'
 import type { Calibration } from '../../application/GetAccountCalibration'
@@ -34,7 +34,7 @@ export function AnalyticsView({ state, window, onWindowChange, onRetry }: Analyt
 
   return (
     <section className={styles.analytics}>
-      <h1>{t('title')}</h1>
+      <h1 className={styles.srOnly}>{t('title')}</h1>
       <label className={styles.windowSelector}>
         {t('window.label')}
         <select value={window} onChange={(event) => {
@@ -76,42 +76,49 @@ export function AnalyticsView({ state, window, onWindowChange, onRetry }: Analyt
 function SavingsHistory({ months, locale }: { months: readonly SavingsMonth[]; locale: string }) {
   const { t } = useTranslation('analytics')
   const chartData = months.map((month) => ({
-    period: month.period.toKey(),
+    period: formatMonth(month.period.year, month.period.month, locale, 'short'),
     surplus: month.surplus.cents,
   }))
   const percent = new Intl.NumberFormat(locale, { style: 'unit', unit: 'percent', maximumFractionDigits: 2 })
 
   return (
     <>
-      <div className={styles.chart} aria-hidden="true">
+      <div className={`${styles.chart} ${styles.savingsChart}`} aria-hidden="true">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={chartData} accessibilityLayer={false} margin={{ top: 8, right: 8, bottom: 0, left: 0 }}>
-            <CartesianGrid stroke="var(--line)" vertical={false} />
-            <XAxis dataKey="period" tick={{ fill: 'var(--muted)', fontSize: 11 }} minTickGap={20} />
-            <YAxis width={100} tickFormatter={(value: number) => formatMoney(value, locale)} tick={{ fill: 'var(--muted)', fontSize: 11 }} />
-            <ReferenceLine y={0} stroke="var(--ink)" />
-            <Bar dataKey="surplus" fill="var(--sage)" radius={[6, 6, 0, 0]} />
+          <BarChart data={chartData} accessibilityLayer={false} margin={{ top: 28, right: 4, bottom: 0, left: 4 }}>
+            <XAxis dataKey="period" axisLine={{ stroke: 'var(--line)' }} tickLine={false} tick={{ fill: 'var(--muted)', fontSize: 12, fontWeight: 700 }} minTickGap={8} />
+            <YAxis hide />
+            <ReferenceLine y={0} stroke="var(--line)" />
+            <Bar dataKey="surplus" radius={[8, 8, 0, 0]} maxBarSize={64}>
+              {chartData.map((entry, index) => (
+                <Cell key={entry.period} className={index === chartData.length - 1 ? styles.barStrong : styles.barMuted} />
+              ))}
+              <LabelList dataKey="surplus" position="top" fill="var(--ink)" className={styles.barLabel} formatter={(value) => typeof value === 'number' ? formatMoney(value, locale) : ''} />
+            </Bar>
           </BarChart>
         </ResponsiveContainer>
       </div>
-      <div className={styles.tableWrapper}>
-        <table className={styles.table}>
-          <caption>{t('savings.tableCaption')}</caption>
-          <thead>
-            <tr><th scope="col">{t('savings.month')}</th><th scope="col">{t('savings.surplus')}</th><th scope="col">{t('savings.rate')}</th></tr>
-          </thead>
-          <tbody>
-            {months.map((month) => (
-              <tr key={month.period.toKey()}>
-                <th scope="row">{formatMonth(month.period.year, month.period.month, locale)}</th>
-                <td>{formatMoney(month.surplus.cents, locale)}</td>
-                <td>{month.savingsRate === null ? t('savings.noRate') : percent.format(month.savingsRate)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className={styles.description}>{t('savings.rateExplanation')}</p>
+      <details className={styles.details}>
+        <summary>{t('savings.tableCaption')}</summary>
+        <div className={styles.tableWrapper}>
+          <table className={styles.table}>
+            <caption className={styles.srOnly}>{t('savings.tableCaption')}</caption>
+            <thead>
+              <tr><th scope="col">{t('savings.month')}</th><th scope="col">{t('savings.surplus')}</th><th scope="col">{t('savings.rate')}</th></tr>
+            </thead>
+            <tbody>
+              {months.map((month) => (
+                <tr key={month.period.toKey()}>
+                  <th scope="row">{formatMonth(month.period.year, month.period.month, locale)}</th>
+                  <td>{formatMoney(month.surplus.cents, locale)}</td>
+                  <td>{month.savingsRate === null ? t('savings.noRate') : percent.format(month.savingsRate)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className={styles.description}>{t('savings.rateExplanation')}</p>
+      </details>
     </>
   )
 }

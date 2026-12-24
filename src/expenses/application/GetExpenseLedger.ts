@@ -1,12 +1,30 @@
 import type { Account } from '../../budgeting/domain/Account'
 import type { AccountRepository } from '../../budgeting/domain/AccountRepository'
 import type { BudgetRepository } from '../../budgeting/domain/BudgetRepository'
+import { Money } from '../../shared/domain/Money'
 import type { ExpenseRepository } from '../domain/ExpenseRepository'
 import type { Transaction } from '../domain/Transaction'
 
+export interface LedgerEntry { transaction: Transaction; accountName: string | null; editable: boolean }
+
 export interface ExpenseLedger {
   accounts: Account[]
-  entries: { transaction: Transaction; accountName: string | null; editable: boolean }[]
+  entries: LedgerEntry[]
+  total: Money
+  days: { date: string; total: Money; entries: LedgerEntry[] }[]
+}
+
+function groupByDay(entries: readonly LedgerEntry[]): ExpenseLedger['days'] {
+  const days = new Map<string, LedgerEntry[]>()
+  for (const entry of entries) {
+    const date = entry.transaction.bookedAt.toISOString().slice(0, 10)
+    days.set(date, [...(days.get(date) ?? []), entry])
+  }
+  return [...days].map(([date, items]) => ({ date, total: sum(items), entries: items }))
+}
+
+function sum(entries: readonly LedgerEntry[]): Money {
+  return entries.reduce((total, entry) => total.add(entry.transaction.amount), Money.zero())
 }
 
 export class GetExpenseLedger {
@@ -34,6 +52,6 @@ export class GetExpenseLedger {
           editable: current !== null && transaction.period.equals(current.period),
         }
       })
-    return { accounts, entries }
+    return { accounts, entries, total: sum(entries), days: groupByDay(entries) }
   }
 }

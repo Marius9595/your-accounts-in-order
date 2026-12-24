@@ -24,7 +24,14 @@
     "save": "Guardar",
     "cancel": "Cancelar",
     "confirmDelete": "¿Eliminar este gasto del mes abierto?",
-    "confirm": "Confirmar eliminación"
+    "confirm": "Confirmar eliminación",
+    "count_one": "{{count}} movimiento",
+    "count_other": "{{count}} movimientos",
+    "total": "Total:",
+    "month": "Mes",
+    "everything": "Todo",
+    "searchPlaceholder": "Buscar, p. ej. farmacia, gasolinera…",
+    "actions": "Acciones de {{name}}"
   },
   "quick": {
     "open": "Registrar gasto",

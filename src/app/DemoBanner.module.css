@@ -1,12 +1,17 @@
 .banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
   max-width: var(--shell-max);
   margin: 0 auto;
   padding: max(var(--space-3), env(safe-area-inset-top)) max(var(--space-4), env(safe-area-inset-right)) var(--space-3) max(var(--space-4), env(safe-area-inset-left));
-  background: var(--paper-raised);
-  border-bottom: 2px solid var(--brass);
-  font: .9rem/1.5 system-ui, sans-serif;
+  background: var(--warn-soft);
+  color: var(--brass);
+  font: .85rem/1.45 var(--font-ui);
 }
-.banner p { margin: 0 0 var(--space-2); }
-.banner p[role="alert"] { margin-top: var(--space-2); color: var(--danger); }
-.banner button { min-height: 44px; padding: var(--space-2) var(--space-3); }
+.banner p { flex: 1 1 220px; margin: 0; }
+.banner p[role="alert"] { color: var(--danger); }
+.banner button { min-height: 40px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-raised); color: var(--ink); font-weight: 650; cursor: pointer; }
+.banner button:disabled { opacity: .6; cursor: wait; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }

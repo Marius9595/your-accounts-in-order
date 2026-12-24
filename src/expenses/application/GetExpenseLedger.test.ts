@@ -36,6 +36,26 @@ describe('GetExpenseLedger', () => {
     expect(noMatches.entries).toEqual([])
   })
 
+  it('totals the matching expenses overall and per calendar day', async () => {
+    const accounts = new InMemoryAccountRepository()
+    const budgets = new InMemoryBudgetRepository(accounts)
+    const expenses = new InMemoryExpenseRepository()
+    const period = FiscalMonth.of(2026, 12)
+    await budgets.initialize(OpenBudget.create(period, [], [], [Account.residual('other')]))
+    await expenses.save(Transaction.create('a', Money.fromCents(1000), 'other', period, new Date('2026-12-21T12:00:00Z'), 'Pharmacy'))
+    await expenses.save(Transaction.create('b', Money.fromCents(250), 'other', period, new Date('2026-12-21T12:00:00Z'), 'Bread'))
+    await expenses.save(Transaction.create('c', Money.fromCents(4000), 'other', period, new Date('2026-12-19T12:00:00Z'), 'Market'))
+    const ledger = new GetExpenseLedger(budgets, accounts, expenses)
+
+    const result = await ledger.execute('', undefined, 'current')
+
+    expect(result.total.cents).toBe(5250)
+    expect(result.days.map((day) => [day.date, day.total.cents, day.entries.length])).toEqual([
+      ['2026-12-21', 1250, 2],
+      ['2026-12-19', 4000, 1],
+    ])
+  })
+
   it('does not present orphaned or closed expenses as editable without an open budget', async () => {
     const accounts = new InMemoryAccountRepository()
     const budgets = new InMemoryBudgetRepository(accounts)

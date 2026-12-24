@@ -31,7 +31,17 @@
     "spentOfBudget": "Gastado {{spent}} de {{allocated}}",
     "progressLabel": "Progreso de {{account}}",
     "noProgress": "No se puede calcular el progreso con una asignación cero o negativa.",
-    "accountOverBudget": "Esta cuenta tiene saldo negativo."
+    "accountOverBudget": "Esta cuenta tiene saldo negativo.",
+    "ofInitial": "de {{initial}} ({{percent}} usado)",
+    "ofInitialOnly": "de {{initial}}",
+    "usedLabel": "Disponible usado",
+    "bankShort": "En banco",
+    "accountsCount": "Cuentas ({{count}})",
+    "manageShort": "Gestionar",
+    "auto": "Auto",
+    "previousMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "spentShort": "{{spent}} / {{allocated}}"
   },
   "commitments": {
     "title": "Fijos",
@@ -52,7 +62,9 @@
     "remove": "Eliminar",
     "confirmRemove": "¿Eliminar este ingreso del mes abierto?",
     "confirm": "Confirmar eliminación",
-    "cancel": "Cancelar"
+    "cancel": "Cancelar",
+    "add": "+ Ingreso",
+    "edit": "Editar {{name}}"
   },
   "obligations": {
     "title": "Compromisos fijos",
@@ -77,7 +89,18 @@
     "remainingPayments": "Cuotas restantes",
     "remainingLiability": "Deuda restante",
     "create": "Añadir compromiso",
-    "confirmRemove": "¿Eliminar este compromiso del mes abierto?"
+    "confirmRemove": "¿Eliminar este compromiso del mes abierto?",
+    "add": "+ Fijo",
+    "pendingCount_one": "{{count}} recibo por salir",
+    "pendingCount_other": "{{count}} recibos por salir",
+    "ofTotal": "de {{total}} totales",
+    "monthly": "Mensual",
+    "installments_one": "{{count}} cuota",
+    "installments_other": "{{count}} cuotas",
+    "paidToggle": "Pagado: {{name}}",
+    "filterHorizonShort": "Filtrar plazo:",
+    "pendingPlural": "Pendientes",
+    "paidPlural": "Pagados"
   },
   "accountsCatalog": {
     "title": "Gestionar cuentas",
@@ -123,6 +146,10 @@
     "refresh": "Actualizar resumen",
     "closing": "Cerrando mes…",
     "confirm": "Confirmar cierre",
-    "success": "Mes cerrado. Se ha abierto {{month}}."
+    "success": "Mes cerrado. Se ha abierto {{month}}.",
+    "transition": "{{from}} → {{to}}",
+    "nextOpens": "Al abrir {{month}}:",
+    "clonesBudget": "Se copian los ingresos, los fijos y las cuentas activas.",
+    "fixedPending": "Los fijos vuelven a Pendiente y los pagos a plazos restan una cuota."
   }
 }

@@ -5,9 +5,9 @@ export function formatMoney(cents: number, locale: string, currency = 'EUR'): st
   }).format(cents / 100)
 }
 
-export function formatMonth(year: number, month: number, locale: string): string {
+export function formatMonth(year: number, month: number, locale: string, length: 'long' | 'short' = 'long'): string {
   return new Intl.DateTimeFormat(locale, {
-    month: 'long',
-    year: 'numeric',
+    month: length,
+    year: length === 'long' ? 'numeric' : '2-digit',
   }).format(new Date(year, month - 1, 1))
 }
