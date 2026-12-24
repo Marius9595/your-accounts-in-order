@@ -29,6 +29,34 @@ describe('ManageAccounts', () => {
     )
   })
 
+  it('edits names and limits of several accounts at once and rejects the whole edition if any value is invalid', async () => {
+    const accounts = new InMemoryAccountRepository()
+    const budgets = new InMemoryBudgetRepository(accounts)
+    await budgets.initialize(OpenBudget.create(FiscalMonth.of(2026, 12), [], [], [
+      Account.residual('other', 'Other'),
+      Account.capped('food', 'Food', Money.fromCents(25000)),
+      Account.capped('fuel', 'Fuel', Money.fromCents(10000)),
+    ]))
+    const manage = new ManageAccounts(accounts, new InMemoryAccountBudgetRepository(budgets))
+
+    await manage.editMany(new Map([
+      ['other', { name: 'Misc' }],
+      ['food', { name: 'Groceries', limit: Money.fromCents(26000) }],
+      ['fuel', { name: 'Fuel', limit: Money.fromCents(11000) }],
+    ]))
+    const invalid = manage.editMany(new Map([
+      ['food', { name: 'Food', limit: Money.fromCents(1) }],
+      ['fuel', { name: 'Fuel', limit: Money.fromCents(-1) }],
+    ]))
+
+    await expect(invalid).rejects.toThrow(RangeError)
+    expect((await budgets.getCurrent())?.accounts).toEqual([
+      Account.residual('other', 'Misc'),
+      Account.capped('food', 'Groceries', Money.fromCents(26000)),
+      Account.capped('fuel', 'Fuel', Money.fromCents(11000)),
+    ])
+  })
+
   it('does not save a new name if the new limit is invalid', async () => {
     const accounts = new InMemoryAccountRepository()
     const budgets = new InMemoryBudgetRepository(accounts)

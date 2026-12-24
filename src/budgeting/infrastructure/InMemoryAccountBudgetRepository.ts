@@ -15,4 +15,11 @@ export class InMemoryAccountBudgetRepository implements AccountBudgetRepository 
       return update(account)
     }, false)
   }
+
+  async changeMany(changes: ReadonlyMap<string, (account: Account) => Account>): Promise<Account[]> {
+    return this.budgets.changeAccounts(new Map([...changes].map(([id, update]) => [id, (account: Account | undefined) => {
+      if (!account) throw new RangeError(`Unknown account: ${id}`)
+      return update(account)
+    }])), false)
+  }
 }

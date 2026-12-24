@@ -11,19 +11,28 @@ export class InMemoryBudgetRepository implements BudgetRepository {
   constructor(private readonly accounts = new InMemoryAccountRepository()) {}
 
   changeAccount(id: string, update: (account: Account | undefined) => Account, isNew: boolean): Account {
+    return this.changeAccounts(new Map([[id, update]]), isNew)[0]
+  }
+
+  changeAccounts(changes: ReadonlyMap<string, (account: Account | undefined) => Account>, isNew: boolean): Account[] {
     const records = [...this.budgets.values()].filter((record) => record.state === 'OPEN')
     if (records.length !== 1) throw new Error('Expected exactly one open budget')
-    const existing = this.accounts.findAccount(id)
-    if (isNew && existing) throw new Error('Account already exists')
-    const updated = update(existing)
-    if (updated.id !== id || (existing && (updated.allocation.kind !== existing.allocation.kind || updated.isSavings !== existing.isSavings))) {
-      throw new Error('Account identity cannot change')
+    let budget = openBudgetFromRecord(records[0])
+    const updatedAccounts: Account[] = []
+    for (const [id, update] of changes) {
+      const existing = this.accounts.findAccount(id)
+      if (isNew && existing) throw new Error('Account already exists')
+      const updated = update(existing)
+      if (updated.id !== id || (existing && (updated.allocation.kind !== existing.allocation.kind || updated.isSavings !== existing.isSavings))) {
+        throw new Error('Account identity cannot change')
+      }
+      budget = budget.withAccount(updated, isNew)
+      updatedAccounts.push(updated)
     }
-    const budget = openBudgetFromRecord(records[0]).withAccount(updated, isNew)
     const record = budgetToRecord(budget)
-    this.accounts.storeAccount(updated)
+    updatedAccounts.forEach((account) => this.accounts.storeAccount(account))
     this.budgets.set(record.periodKey, record)
-    return updated
+    return updatedAccounts
   }
 
   async initialize(budget: OpenBudget): Promise<void> {

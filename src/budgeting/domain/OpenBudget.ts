@@ -99,6 +99,17 @@ export class OpenBudget {
     return OpenBudget.create(this.period, this.incomes, this.obligations, accounts)
   }
 
+  withLimits(limits: ReadonlyMap<string, Money>): OpenBudget {
+    for (const id of limits.keys()) {
+      if (!this.accounts.some((account) => account.id === id)) throw new RangeError(`Unknown account: ${id}`)
+    }
+    const accounts = this.accounts.map((account) => {
+      const limit = limits.get(account.id)
+      return limit === undefined ? account : account.withLimit(limit)
+    })
+    return OpenBudget.create(this.period, this.incomes, this.obligations, accounts)
+  }
+
   accountBalance(accountId: string, transactions: readonly BudgetTransaction[]): Money {
     return this.accountBreakdown(accountId, transactions).balance
   }

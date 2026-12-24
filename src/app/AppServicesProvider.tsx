@@ -14,8 +14,11 @@ import { DexieAccountBudgetRepository } from '../budgeting/infrastructure/DexieA
 import { DexieExpenseRepository } from '../expenses/infrastructure/DexieExpenseRepository'
 import { DexieExpenseEntryRepository } from '../expenses/infrastructure/DexieExpenseEntryRepository'
 import { DexieBankBufferRepository } from '../budgeting/infrastructure/DexieBankBufferRepository'
+import { DexieAccountOrderRepository } from '../budgeting/infrastructure/DexieAccountOrderRepository'
+import { ReorderAccounts } from '../budgeting/application/ReorderAccounts'
 import { GetCurrentBudget } from '../budgeting/application/GetCurrentBudget'
 import { GetDashboard } from '../budgeting/application/GetDashboard'
+import { GetAccountsCatalog } from '../budgeting/application/GetAccountsCatalog'
 import { InitializeBudget } from '../budgeting/application/InitializeBudget'
 import { ManageAccounts } from '../budgeting/application/ManageAccounts'
 import { ManageObligations } from '../budgeting/application/ManageObligations'
@@ -41,6 +44,8 @@ interface Services {
   clock: Clock
   getCurrentBudget: GetCurrentBudget
   getDashboard: GetDashboard
+  getAccountsCatalog: GetAccountsCatalog
+  reorderAccounts: ReorderAccounts
   initializeBudget: InitializeBudget
   manageAccounts: ManageAccounts
   manageObligations: ManageObligations
@@ -87,6 +92,7 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
     const expenses = new DexieExpenseRepository(financeDb)
     const expenseEntries = new DexieExpenseEntryRepository(financeDb)
     const bankBuffer = new DexieBankBufferRepository(financeDb)
+    const accountOrder = new DexieAccountOrderRepository(financeDb)
     const clock = new SystemClock()
     const idGenerator = new CryptoIdGenerator()
     const backupStore = new DexieBackupStore(financeDb)
@@ -95,7 +101,9 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
       idGenerator,
       clock,
       getCurrentBudget: new GetCurrentBudget(budgets),
-      getDashboard: new GetDashboard(budgets, expenses, bankBuffer),
+      getDashboard: new GetDashboard(budgets, expenses, bankBuffer, accountOrder),
+      getAccountsCatalog: new GetAccountsCatalog(budgets, accounts, expenses, accountOrder),
+      reorderAccounts: new ReorderAccounts(accountOrder),
       initializeBudget: new InitializeBudget(budgets, clock, idGenerator),
       manageAccounts: new ManageAccounts(accounts, new DexieAccountBudgetRepository(financeDb)),
       manageObligations: new ManageObligations(budgets),

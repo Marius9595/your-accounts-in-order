@@ -65,6 +65,34 @@ describe.each(implementations)('AccountBudgetRepository ($name)', ({ create }) =
     expect(currentBudget?.accounts.find((item) => item.id === account.id)).toEqual(stored)
   })
 
+  it('changes several accounts at once or none of them', async () => {
+    const budget = OpenBudget.create(FiscalMonth.of(2026, 12), [], [], [
+      Account.residual('other', 'Other'),
+      Account.capped('food', 'Food', Money.fromCents(25000)),
+      Account.capped('fuel', 'Fuel', Money.fromCents(10000)),
+    ])
+    await fixture.budgets.initialize(budget)
+
+    await fixture.accountBudget.changeMany(new Map([
+      ['food', (account: Account) => account.withLimit(Money.fromCents(30000))],
+      ['fuel', (account: Account) => account.withLimit(Money.fromCents(12000))],
+    ]))
+    const changed = await fixture.budgets.getCurrent()
+    const failing = fixture.accountBudget.changeMany(new Map([
+      ['food', (account: Account) => account.withLimit(Money.fromCents(1))],
+      ['other', (account: Account) => account.withLimit(Money.fromCents(1))],
+    ]))
+
+    await expect(failing).rejects.toThrow()
+    expect(changed?.accounts.map((account) => account.allocation)).toEqual([
+      { kind: 'RESIDUAL' },
+      { kind: 'CAPPED', limit: Money.fromCents(30000) },
+      { kind: 'CAPPED', limit: Money.fromCents(12000) },
+    ])
+    expect(await fixture.budgets.getCurrent()).toEqual(changed)
+    expect((await fixture.accounts.get('food'))?.allocation).toEqual({ kind: 'CAPPED', limit: Money.fromCents(30000) })
+  })
+
   it('does not modify closed snapshots when archiving and reactivating', async () => {
     const period = FiscalMonth.of(2026, 11)
     const account = Account.capped('food', 'Food', Money.fromCents(25000))

@@ -30,6 +30,13 @@ export class ManageAccounts {
     })
   }
 
+  async editMany(edits: ReadonlyMap<string, { name: string; limit?: Money }>): Promise<Account[]> {
+    return this.accountBudget.changeMany(new Map([...edits].map(([id, { name, limit }]) => [id, (account: Account) => {
+      const renamed = account.rename(name)
+      return limit === undefined ? renamed : renamed.withLimit(limit)
+    }])))
+  }
+
   async archive(id: string): Promise<Account> {
     return this.accountBudget.change(id, (account) => account.archive())
   }

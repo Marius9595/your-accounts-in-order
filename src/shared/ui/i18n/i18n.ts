@@ -133,6 +133,33 @@ declare module 'i18next' {
           save: string
           archive: string
           reactivate: string
+          heading: string
+          add: string
+          cancel: string
+          move: string
+          moveHint: string
+          auto: string
+          savingsBadge: string
+          spentOf: string
+          available: string
+          edit: string
+          nameOf: string
+          limitOf: string
+          assignedLabel: string
+          autoHint: string
+          savingsHint: string
+          archivedHint: string
+          distribution: {
+            title: string
+            initial: string
+            assigned: string
+            residual: string
+            hint: string
+            pending: string
+            overAllocated: string
+            invalid: string
+            save: string
+          }
         }
         monthClosing: {
           title: string
