@@ -89,7 +89,9 @@
     "themeError": "Could not save or load the theme. Check browser storage.",
     "system": "System",
     "light": "Light",
-    "dark": "Dark"
+    "dark": "Dark",
+    "version": "Version {{version}}",
+    "changelog": "What's new"
   },
   "storagePersistence": {
     "title": "Local storage protection",

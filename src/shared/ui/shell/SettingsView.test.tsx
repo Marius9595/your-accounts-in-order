@@ -44,3 +44,18 @@ describe('SettingsView theme', () => {
     expect(log).toHaveBeenCalled()
   })
 })
+
+describe('SettingsView version', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('shows the app version with a link to the changelog', async () => {
+    vi.stubGlobal('localStorage', { getItem: () => null })
+
+    const html = await render()
+
+    expect(html).toContain(`Versión ${__APP_VERSION__}`)
+    expect(html).toContain('href="https://github.com/Marius9595/your-accounts-in-order/blob/main/CHANGELOG.md"')
+  })
+})

@@ -1,10 +1,32 @@
 # Your Accounts in Order
 
-Aplicación web instalable (PWA) para presupuestos mensuales de base cero con cuentas virtuales, en español e inglés.
+[![CI](https://github.com/Marius9595/your-accounts-in-order/actions/workflows/ci.yml/badge.svg)](https://github.com/Marius9595/your-accounts-in-order/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/github/package-json/v/Marius9595/your-accounts-in-order)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-An installable web app (PWA) for monthly zero-based budgeting with virtual accounts, in Spanish and English.
+Aplicación web instalable (PWA), de código abierto y centrada en la privacidad, para presupuestos mensuales de base cero con cuentas virtuales, en español e inglés.
+
+An open source, privacy-first installable web app (PWA) for monthly zero-based budgeting with virtual accounts, in Spanish and English.
 
 **[Abrir la aplicación](https://your-accounts-in-order.vercel.app/es/cuentas) · [Open the app](https://your-accounts-in-order.vercel.app/en/accounts)**
+
+## Por qué / Why
+
+Cada euro de ingresos recibe un propósito antes de gastarse: se reparte entre cuentas virtuales (comida, ocio, ahorro…) y cada gasto se apunta contra una de ellas. Al cerrar el mes, el resultado queda congelado y el histórico ayuda a ajustar el siguiente. Todo ocurre en tu dispositivo: sin cuentas de usuario, sin servidor y sin conexión con tu banco.
+
+Every unit of income gets a purpose before it is spent: it is split into virtual accounts (groceries, leisure, savings…) and each expense is recorded against one of them. Closing the month freezes the result, and the history helps tune the next one. Everything happens on your device: no user accounts, no server and no connection to your bank.
+
+## Funcionalidades / Features
+
+- **Presupuesto de base cero / Zero-based budgeting:** cuentas virtuales, ingresos, compromisos fijos y gastos, con cierre mensual atómico. / virtual accounts, income, fixed commitments and expenses, with atomic monthly closing.
+- **Conciliación manual / Manual reconciliation:** saldo bancario esperado con colchón fijo configurable. / expected bank balance with a configurable fixed buffer.
+- **Histórico / History:** evolución del ahorro, calibrador de cuentas, radar de liquidez y ritmo de gasto. / savings evolution, account calibrator, liquidity radar and spending pace.
+- **Tus datos, tu control / Your data, your control:** copias JSON restaurables, exportación CSV e [importación desde hojas de cálculo](docs/importing-data.md). / restorable JSON backups, CSV export and [spreadsheet import](docs/importing-data.md).
+- **Instalable y sin conexión / Installable and offline:** PWA con modo demo, tema claro/oscuro y navegación móvil. / PWA with demo mode, light/dark theme and mobile navigation.
+
+El detalle de cada funcionalidad y sus límites está en el [changelog](CHANGELOG.md).
+
+Each feature's details and limitations are described in the [changelog](CHANGELOG.md).
 
 ## Primeros pasos / Getting started
 
@@ -21,12 +43,6 @@ Los datos financieros se guardan en IndexedDB en el navegador. La app no tiene s
 Financial data is stored in the browser's IndexedDB. The app has no data server and does not connect to your bank. Keep JSON backups in a safe place outside the device: they are unencrypted, and the browser can clear local storage even when persistent storage is granted. Only JSON can restore data; CSV is for viewing.
 
 Coming from a spreadsheet? See [how to import your data](docs/importing-data.md#english), with the JSON schema and a prompt for an AI assistant to do the conversion.
-
-## Desarrollo / Development
-
-Con Node.js 24, ejecuta `npm ci` y `npm run dev` para iniciar la app en local. GitHub Actions ejecuta `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:integration` y `npm run build` en cada push y pull request.
-
-With Node.js 24, run `npm ci` and `npm run dev` to start the app locally. GitHub Actions runs `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:integration`, and `npm run build` on every push and pull request.
 
 ## Modo demo / Demo mode
 
@@ -46,67 +62,23 @@ touching personal data. Closing the tab without exiting may leave the example
 database in browser storage; duplicated tabs can share it, so exiting in one
 affects the others.
 
-## Estado actual / Current status
+## Arquitectura / Architecture
 
-La interfaz Papel Editorial usa superficies cálidas, títulos con serifa y cifras monoespaciadas con fuentes del dispositivo, sin descargas de fuentes. La navegación móvil tiene cuatro pestañas con la acción «Apuntar» gasto en el centro, y Ajustes está en la cabecera.
+React 19, TypeScript, Vite, Dexie (IndexedDB), i18next y Recharts. El negocio se organiza en módulos con dominio puro, aplicación e infraestructura: `budgeting`, `expenses`, `analytics` (solo lectura) y el kernel `shared`. ESLint hace cumplir los límites entre capas; consulta las [guías de ingeniería](docs/engineering-guidelines.md).
 
-The Editorial Paper interface uses warm surfaces, serif headings, and monospaced figures with system fonts, without font downloads. Mobile navigation has four tabs with the “Add” expense action in the middle, and Settings in the header.
+React 19, TypeScript, Vite, Dexie (IndexedDB), i18next and Recharts. Business logic is organized into modules with a pure domain, application and infrastructure layers: `budgeting`, `expenses`, `analytics` (read-only) and the `shared` kernel. ESLint enforces layer boundaries; see the [engineering guidelines](docs/engineering-guidelines.md).
 
-El panel permite gestionar presupuestos, cuentas, ingresos, compromisos y gastos. El cierre es atómico. Desde Ajustes se pueden exportar y restaurar copias JSON de los datos financieros. El idioma y tema del navegador no forman parte de la copia. También se pueden descargar CSV independientes para gastos y resúmenes mensuales: usan UTF-8, separador y decimal según el idioma, y los nombres históricos de las cuentas.
+## Desarrollo / Development
 
-The app manages budgets, accounts, income, commitments and expenses. Closing is atomic. Settings can export and restore JSON backups of financial data. Browser language and theme are not part of the backup. Separate expense and monthly summary CSV files use UTF-8, language-specific separators and decimals, and historical account names.
+Con Node.js 24, ejecuta `npm ci` y `npm run dev` para iniciar la app en local. GitHub Actions ejecuta `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:integration` y `npm run build` en cada push y pull request.
 
-El saldo bancario esperado se compara manualmente con el del banco. En Ajustes se puede configurar el colchón fijo bancario, incluido en el saldo esperado y en las copias JSON, sin alterar el presupuesto disponible.
+With Node.js 24, run `npm ci` and `npm run dev` to start the app locally. GitHub Actions runs `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:integration`, and `npm run build` on every push and pull request.
 
-Compare the expected bank balance with your bank's balance manually. Settings supports a fixed bank buffer, included in the expected bank balance and JSON backups without changing the available budget.
+## Versiones / Releases
 
-En Cuentas se pueden consultar los meses cerrados en modo de solo lectura. El saldo bancario histórico no se muestra porque el colchón bancario no se guarda por mes.
+El proyecto sigue [versionado semántico](https://semver.org/lang/es/). La versión de `package.json` se muestra en Ajustes y cada cambio se registra en el [changelog](CHANGELOG.md). El proceso de publicación está en la [guía de contribución](CONTRIBUTING.md#publicar-una-versión).
 
-Accounts can display closed months read-only. Historical bank balances are not shown because the bank buffer is not stored per month.
-
-Las barras de Cuentas muestran el gasto frente a la asignación. Con asignación cero o negativa se muestran los importes sin calcular un porcentaje.
-
-Account progress bars show spending against the allocation. For zero or negative allocations, amounts are shown without calculating a percentage.
-
-Cada presupuesto abierto tiene una cuenta protegida de ahorro intencional: empieza en 0 €, admite gastos y mantiene su asignación al abrir el mes siguiente. La asignación expresa una intención, no ahorro real.
-
-Each open budget has a protected intentional savings account: it starts at €0, accepts expenses, and carries its allocation into the next month. Its allocation expresses an intention, not actual savings.
-
-Histórico muestra la evolución del ahorro con un gráfico y una tabla accesible. Usa exclusivamente el excedente cerrado; no suma la asignación de ahorro. La tasa divide ese excedente entre los ingresos del mes, conserva los déficits y no se calcula cuando los ingresos son cero.
-
-History shows savings evolution in a chart and an accessible table. It uses only the closed surplus; it does not add the savings allocation. The rate divides that surplus by the month's income, retains deficits, and is unavailable when income is zero.
-
-Se han comprobado la instalación y el guardado sin conexión en dispositivos móviles reales. Cuando haya una actualización, guarda primero los cambios pendientes en todas las pestañas: al pulsar «Actualizar» la aplicación se recarga. El despliegue HTTPS en Vercel usa `vercel.json` para que los enlaces directos en español e inglés carguen la app.
-
-Installation and offline saving have been checked on real mobile devices. When an update is available, save pending changes in all tabs first: selecting “Update” reloads the app. The HTTPS deployment on Vercel uses `vercel.json` so direct links in Spanish and English load the app.
-
-Se ha comprobado en un navegador de escritorio aislado el cierre con datos ficticios y la recuperación íntegra de una copia JSON tras borrar la base de datos de prueba.
-
-Closing with fictional data and complete JSON recovery after deleting the test database have been verified in an isolated desktop browser.
-
-El calibrador de cuentas de Histórico compara la asignación del mes abierto con el gasto medio de los últimos 3, 6 o 12 meses naturales cerrados. Usa solo meses disponibles donde la cuenta figura activa en el snapshot, incluyendo los meses sin gasto; indica cuántos se utilizaron y redondea la media al céntimo. El snapshot solo refleja el estado de la cuenta al cierre.
-
-The account calibrator in History compares the open month's allocation against average spending over the last 3, 6 or 12 closed calendar months. Only available months where the account is active in the snapshot are counted, including months with no spending; the result includes the number used and rounds the average to the nearest cent. The snapshot only records the account's status at closing.
-
-El radar de liquidez de Histórico proyecta el primer mes en que desaparece cada cuota y agrupa la liquidez liberada por mes. Considera la cuota del mes abierto entre las restantes, esté pagada o pendiente, y presupone cierres mensuales sucesivos e ingresos y compromisos recurrentes constantes: es una proyección, no un saldo bancario ni una garantía de pago.
-
-The liquidity radar in History projects the first month after each installment ends and groups the monthly liquidity released. It counts the open month's installment among the remaining payments, whether paid or pending, and assumes successive monthly closings and constant income and recurring commitments: this is a projection, not a bank balance or payment guarantee.
-
-El ritmo de gasto de Histórico compara el gasto hasta el día local actual con el disponible inicial del mes y con la media de porcentajes de los últimos 3, 6 o 12 meses naturales cerrados disponibles. En meses más cortos usa su último día; excluye los meses con disponible inicial no positivo e indica cuántos se utilizaron o excluyeron. No calcula el porcentaje actual si su base no es positiva ni si el mes abierto no coincide con el mes natural.
-
-The spending pace in History compares spending through the current local day against the month's initial disposable income and the mean of monthly percentages over the available last 3, 6 or 12 closed calendar months. For shorter months it uses their last day; months with non-positive initial disposable income are excluded, and the result reports counts used and excluded. It does not calculate the current percentage when its base is non-positive or the open budget is not the current calendar month.
-
-El tema claro, oscuro o del sistema se guarda localmente y se aplica antes de mostrar la aplicación. La preferencia del sistema sigue los cambios de apariencia del dispositivo.
-
-The light, dark or system theme is stored locally and applied before the app is displayed. The system preference follows the device's appearance changes.
-
-En Ajustes se muestra si el navegador concedió almacenamiento persistente y se puede reintentar la solicitud. Esto no sustituye las copias de seguridad: no protege del borrado manual ni de la pérdida del dispositivo.
-
-Settings shows whether the browser granted persistent storage and allows retrying the request. This is not a substitute for backups: it does not protect against manual deletion or device loss.
-
-Los textos que podrían interpretarse como fórmulas se preceden de un apóstrofo. Los importes se exportan con precisión de céntimos, pero Excel puede redondear números de más de 15 dígitos significativos.
-
-Text that could be interpreted as a formula is prefixed with an apostrophe. Amounts are exported to exact cents, but Excel may round numbers exceeding 15 significant digits.
+The project follows [Semantic Versioning](https://semver.org/). The `package.json` version is shown in Settings, and every change is recorded in the [changelog](CHANGELOG.md). The release process is described in the [contributing guide](CONTRIBUTING.md#releasing-a-version).
 
 ## Contribuciones y licencia / Contributing and license
 

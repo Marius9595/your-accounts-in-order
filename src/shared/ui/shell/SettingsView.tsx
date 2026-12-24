@@ -6,6 +6,8 @@ import styles from './SettingsView.module.css'
 
 type Theme = 'system' | 'light' | 'dark'
 
+const changelogUrl = 'https://github.com/Marius9595/your-accounts-in-order/blob/main/CHANGELOG.md'
+
 function initialTheme(): { value: Theme; storageError: boolean } {
   try {
     const saved = localStorage.getItem('theme')
@@ -66,6 +68,11 @@ export function SettingsView() {
         </select>
       </label>
       {theme.storageError && <p role="alert">{t('settings.themeError')}</p>}
+      <p>
+        {t('settings.version', { version: __APP_VERSION__ })}
+        {' · '}
+        <a href={changelogUrl} target="_blank" rel="noreferrer">{t('settings.changelog')}</a>
+      </p>
     </section>
   )
 }

@@ -89,7 +89,9 @@
     "themeError": "No se ha podido guardar o recuperar el tema. Comprueba el almacenamiento del navegador.",
     "system": "Sistema",
     "light": "Claro",
-    "dark": "Oscuro"
+    "dark": "Oscuro",
+    "version": "Versión {{version}}",
+    "changelog": "Novedades"
   },
   "storagePersistence": {
     "title": "Protección del almacenamiento local",
