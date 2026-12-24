@@ -2,6 +2,7 @@ import type { Money } from '../../shared/domain/Money'
 import type { FiscalMonth } from '../../shared/domain/FiscalMonth'
 import type { ExpenseRepository } from '../../expenses/domain/ExpenseRepository'
 import type { BankBufferRepository } from '../domain/BankBufferRepository'
+import type { AccountOrderRepository } from '../domain/AccountOrderRepository'
 import type { BudgetRepository } from '../domain/BudgetRepository'
 import { OpenBudget } from '../domain/OpenBudget'
 import { ClosedBudget } from '../domain/ClosedBudget'
@@ -30,6 +31,7 @@ export class GetDashboard {
     private readonly budgets: BudgetRepository,
     private readonly expenses: ExpenseRepository,
     private readonly bankBuffer: BankBufferRepository,
+    private readonly orders: AccountOrderRepository,
   ) {}
 
   async execute(selectedPeriod?: FiscalMonth): Promise<Dashboard | null> {
@@ -48,9 +50,10 @@ export class GetDashboard {
     const snapshot = isHistorical
       ? OpenBudget.create(budget.period, budget.incomes, budget.obligations, budget.accounts)
       : budget
-    const [transactions, buffer] = await Promise.all([
+    const [transactions, buffer, order] = await Promise.all([
       this.expenses.listByPeriod(snapshot.period),
       isHistorical ? Promise.resolve(null) : this.bankBuffer.get(),
+      this.orders.get(),
     ])
 
     return {
@@ -65,7 +68,7 @@ export class GetDashboard {
       usedProgress: progressOf(snapshot.totalVariableExpenses(transactions), snapshot.disposableIncome()),
       bankBalance: buffer === null ? null : snapshot.expectedBankBalance(transactions, buffer),
       overAllocated: snapshot.isOverAllocated(),
-      accounts: snapshot.accounts
+      accounts: order.arrange(snapshot.accounts, (account) => account.id)
         .filter((account) => isHistorical || account.status === 'ACTIVE')
         .map((account) => {
           const breakdown = snapshot.accountBreakdown(account.id, transactions)

@@ -34,7 +34,8 @@
     "actions": "Actions for {{name}}"
   },
   "quick": {
-    "open": "Record expense",
+    "open": "Add expense",
+    "openShort": "Add",
     "title": "New expense",
     "close": "Close",
     "loading": "Loading budget…",

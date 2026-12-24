@@ -9,6 +9,7 @@ import { Account } from '../../budgeting/domain/Account'
 import { Income } from '../../budgeting/domain/Income'
 import { GetDashboard } from '../../budgeting/application/GetDashboard'
 import { InMemoryBankBufferRepository } from '../../budgeting/infrastructure/InMemoryBankBufferRepository'
+import { InMemoryAccountOrderRepository } from '../../budgeting/infrastructure/InMemoryAccountOrderRepository'
 import { RegisterExpense } from './RegisterExpense'
 import { UpdateExpense } from './UpdateExpense'
 import { DeleteExpense } from './DeleteExpense'
@@ -25,7 +26,7 @@ describe('Expense use cases', () => {
       { now: () => new Date('2026-12-20T12:00:00Z') },
       { generate: () => 'tx-1' },
     )
-    const dashboard = new GetDashboard(budgets, expenses, new InMemoryBankBufferRepository())
+    const dashboard = new GetDashboard(budgets, expenses, new InMemoryBankBufferRepository(), new InMemoryAccountOrderRepository())
 
     await register.execute(Money.fromCents(1250), 'other', period, 'Lunch')
     const result = await dashboard.execute()

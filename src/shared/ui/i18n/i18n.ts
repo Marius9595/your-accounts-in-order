@@ -228,6 +228,7 @@ declare module 'i18next' {
         }
         quick: {
           open: string
+          openShort: string
           title: string
           close: string
           loading: string

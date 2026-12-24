@@ -22,6 +22,19 @@ export function AppShell({ quickExpense }: { quickExpense?: ReactNode }) {
     ['analytics', 'nav.analytics', 'M4 19h16 M7 15v-4 M12 15V5 M17 15V8'],
   ] as const
 
+  const renderLink = ([routeId, label, icon]: (typeof links)[number]) => (
+    <NavLink
+      key={routeId}
+      to={localizedPath(locale, routeId)}
+      className={({ isActive }) => `${styles.link}${isActive ? ` ${styles.active}` : ''}`}
+    >
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <path d={icon} />
+      </svg>
+      <span>{t(label)}</span>
+    </NavLink>
+  )
+
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
@@ -34,21 +47,11 @@ export function AppShell({ quickExpense }: { quickExpense?: ReactNode }) {
       <main className={styles.main}>
         <Outlet />
       </main>
-      <nav className={styles.nav} aria-label={t('nav.dashboard')}>
-        {links.map(([routeId, label, icon]) => (
-          <NavLink
-            key={routeId}
-            to={localizedPath(locale, routeId)}
-            className={({ isActive }) => `${styles.link}${isActive ? ` ${styles.active}` : ''}`}
-          >
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-              <path d={icon} />
-            </svg>
-            <span>{t(label)}</span>
-          </NavLink>
-        ))}
+      <nav className={`${styles.nav}${quickExpense ? ` ${styles.withAction}` : ''}`} aria-label={t('nav.dashboard')}>
+        {links.slice(0, 2).map(renderLink)}
+        {quickExpense}
+        {links.slice(2).map(renderLink)}
       </nav>
-      {quickExpense}
     </div>
   )
 }

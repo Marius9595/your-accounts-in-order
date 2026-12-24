@@ -1,4 +1,5 @@
 import { accountFromRecord, closedBudgetFromRecord, openBudgetFromRecord } from '../budgeting/infrastructure/budgetMapper'
+import { parseAccountOrder } from '../budgeting/infrastructure/DexieAccountOrderRepository'
 import { OpenBudget } from '../budgeting/domain/OpenBudget'
 import { transactionFromRecord } from '../expenses/infrastructure/expenseMapper'
 import { Money } from '../shared/domain/Money'
@@ -113,5 +114,12 @@ function validateData(data: BackupData): void {
     }
     if (item.key === 'locale' && item.value !== 'es' && item.value !== 'en') throw new InvalidBackupError('Invalid locale')
     if (item.key === 'theme' && !['system', 'light', 'dark'].includes(item.value)) throw new InvalidBackupError('Invalid theme')
+    if (item.key === 'accountOrder') {
+      try {
+        parseAccountOrder(item.value)
+      } catch {
+        throw new InvalidBackupError('Invalid account order')
+      }
+    }
   }
 }

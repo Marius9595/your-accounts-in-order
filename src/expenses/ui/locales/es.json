@@ -34,7 +34,8 @@
     "actions": "Acciones de {{name}}"
   },
   "quick": {
-    "open": "Registrar gasto",
+    "open": "Apuntar gasto",
+    "openShort": "Apuntar",
     "title": "Nuevo gasto",
     "close": "Cerrar",
     "loading": "Cargando presupuesto…",

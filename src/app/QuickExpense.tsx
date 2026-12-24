@@ -21,7 +21,10 @@ export function QuickExpense() {
 
   return (
     <>
-      <button type="button" className={styles.floating} aria-label={t('quick.open')} onClick={() => setOpen(true)}>+</button>
+      <button type="button" className={styles.trigger} aria-label={t('quick.open')} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+        <span className={styles.plus} aria-hidden="true">+</span>
+        <span aria-hidden="true">{t('quick.openShort')}</span>
+      </button>
       {open && <QuickExpenseDialog onClose={() => setOpen(false)} />}
     </>
   )

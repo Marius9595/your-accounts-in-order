@@ -4,9 +4,11 @@ import { Money } from '../../shared/domain/Money'
 import { Transaction } from '../../expenses/domain/Transaction'
 import { InMemoryExpenseRepository } from '../../expenses/infrastructure/InMemoryExpenseRepository'
 import { Account } from '../domain/Account'
+import { AccountOrder } from '../domain/AccountOrder'
 import { FixedObligation } from '../domain/FixedObligation'
 import { Income } from '../domain/Income'
 import { OpenBudget } from '../domain/OpenBudget'
+import { InMemoryAccountOrderRepository } from '../infrastructure/InMemoryAccountOrderRepository'
 import { InMemoryBankBufferRepository } from '../infrastructure/InMemoryBankBufferRepository'
 import { InMemoryBudgetRepository } from '../infrastructure/InMemoryBudgetRepository'
 import { GetDashboard } from './GetDashboard'
@@ -18,6 +20,7 @@ describe('GetDashboard', () => {
       new InMemoryBudgetRepository(),
       new InMemoryExpenseRepository(),
       new InMemoryBankBufferRepository(),
+      new InMemoryAccountOrderRepository(),
     )
 
     const result = await dashboard.execute()
@@ -48,7 +51,7 @@ describe('GetDashboard', () => {
     await expenses.save(Transaction.create('food-expense', Money.fromCents(11327), 'food', period, new Date('2026-12-10T12:00:00Z'), 'Food'))
     await expenses.save(Transaction.create('other-expense', Money.fromCents(49931), 'other', period, new Date('2026-12-11T12:00:00Z'), 'Other'))
     await expenses.save(Transaction.create('older', Money.fromCents(10000), 'food', period.previous(), new Date('2026-11-10T12:00:00Z'), 'Old'))
-    const dashboard = new GetDashboard(budgets, expenses, bankBuffer)
+    const dashboard = new GetDashboard(budgets, expenses, bankBuffer, new InMemoryAccountOrderRepository())
 
     const result = await dashboard.execute()
 
@@ -73,7 +76,7 @@ describe('GetDashboard', () => {
       [FixedObligation.recurring('rent', 'Rent', Money.fromCents(20000))],
       [Account.residual('other'), Account.capped('food', 'Food', Money.fromCents(30000))]))
     await expenses.save(Transaction.create('food', Money.fromCents(20000), 'food', period, new Date('2026-12-10T12:00:00Z'), 'Food'))
-    const dashboard = new GetDashboard(budgets, expenses, new InMemoryBankBufferRepository())
+    const dashboard = new GetDashboard(budgets, expenses, new InMemoryBankBufferRepository(), new InMemoryAccountOrderRepository())
 
     const result = await dashboard.execute()
 
@@ -82,11 +85,24 @@ describe('GetDashboard', () => {
     expect(result?.accounts.map((account) => [account.id, account.isResidual])).toEqual([['other', true], ['food', false]])
   })
 
+  it('lists the accounts in the order chosen by the user', async () => {
+    const period = FiscalMonth.of(2026, 12)
+    const budgets = new InMemoryBudgetRepository()
+    await budgets.saveOpen(OpenBudget.create(period, [], [], [Account.residual('other'), Account.capped('food', 'Food', Money.zero())]))
+    const orders = new InMemoryAccountOrderRepository()
+    await orders.save(AccountOrder.of(['food']))
+    const dashboard = new GetDashboard(budgets, new InMemoryExpenseRepository(), new InMemoryBankBufferRepository(), orders)
+
+    const result = await dashboard.execute()
+
+    expect(result?.accounts.map((account) => account.id)).toEqual(['food', 'other'])
+  })
+
   it('omits the used share when there is no positive initial available amount', async () => {
     const period = FiscalMonth.of(2026, 12)
     const budgets = new InMemoryBudgetRepository()
     await budgets.saveOpen(OpenBudget.create(period, [], [], [Account.residual('other')]))
-    const dashboard = new GetDashboard(budgets, new InMemoryExpenseRepository(), new InMemoryBankBufferRepository())
+    const dashboard = new GetDashboard(budgets, new InMemoryExpenseRepository(), new InMemoryBankBufferRepository(), new InMemoryAccountOrderRepository())
 
     const result = await dashboard.execute()
 
@@ -99,7 +115,7 @@ describe('GetDashboard', () => {
     const expenses = new InMemoryExpenseRepository()
     const repository = new InMemoryBankBufferRepository()
     await budgets.initialize(OpenBudget.create(period, [Income.create('salary', 'Salary', Money.fromCents(100000))], [], [Account.residual('other')]))
-    const dashboard = new GetDashboard(budgets, expenses, repository)
+    const dashboard = new GetDashboard(budgets, expenses, repository, new InMemoryAccountOrderRepository())
     const buffer = new ManageBankBuffer(repository)
 
     await buffer.change('200,50')
@@ -126,7 +142,7 @@ describe('GetDashboard', () => {
     await budgets.saveOpen(OpenBudget.create(period.next(), [Income.create('salary', 'Salary', Money.fromCents(200000))],
       [], [Account.residual('other'), account.rename('New name').withLimit(Money.fromCents(50000))]))
     await bankBuffer.save(Money.fromCents(90000))
-    const dashboard = new GetDashboard(budgets, expenses, bankBuffer)
+    const dashboard = new GetDashboard(budgets, expenses, bankBuffer, new InMemoryAccountOrderRepository())
 
     const historical = await dashboard.execute(period)
     const current = await dashboard.execute()
@@ -166,7 +182,7 @@ describe('GetDashboard', () => {
     await expenses.save(Transaction.create('food', Money.fromCents(5000), 'food', period, date, 'Food'))
     await expenses.save(Transaction.create('fuel', Money.fromCents(1750), 'fuel', period, date, 'Fuel'))
     await expenses.save(Transaction.create('empty', Money.fromCents(100), 'empty', period, date, 'Other'))
-    const dashboard = new GetDashboard(budgets, expenses, new InMemoryBankBufferRepository())
+    const dashboard = new GetDashboard(budgets, expenses, new InMemoryBankBufferRepository(), new InMemoryAccountOrderRepository())
 
     const result = await dashboard.execute()
 
@@ -184,7 +200,7 @@ describe('GetDashboard', () => {
     const period = FiscalMonth.of(2026, 12)
     const budgets = new InMemoryBudgetRepository()
     await budgets.saveOpen(OpenBudget.create(period, [], [], [Account.residual('other')]))
-    const dashboard = new GetDashboard(budgets, new InMemoryExpenseRepository(), new InMemoryBankBufferRepository())
+    const dashboard = new GetDashboard(budgets, new InMemoryExpenseRepository(), new InMemoryBankBufferRepository(), new InMemoryAccountOrderRepository())
 
     const result = dashboard.execute(period.previous())
 

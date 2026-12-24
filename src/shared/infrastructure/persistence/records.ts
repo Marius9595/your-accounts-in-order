@@ -40,6 +40,6 @@ export interface TransactionRecord {
 }
 
 export interface SettingRecord {
-  key: 'bankBuffer' | 'theme' | 'locale'
+  key: 'bankBuffer' | 'theme' | 'locale' | 'accountOrder'
   value: string
 }

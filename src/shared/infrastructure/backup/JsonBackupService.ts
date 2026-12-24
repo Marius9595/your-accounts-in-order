@@ -83,7 +83,7 @@ function transaction(value: unknown): TransactionRecord {
 
 function setting(value: unknown): SettingRecord {
   const record = object(value, ['key', 'value'])
-  if (record.key !== 'bankBuffer' && record.key !== 'theme' && record.key !== 'locale') throw new InvalidBackupError('Invalid setting key')
+  if (record.key !== 'bankBuffer' && record.key !== 'theme' && record.key !== 'locale' && record.key !== 'accountOrder') throw new InvalidBackupError('Invalid setting key')
   return { key: record.key, value: text(record.value) }
 }
 
