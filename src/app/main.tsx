@@ -9,7 +9,8 @@ import { detectInitialLocale } from './router'
 import { registerPwa } from '../shared/infrastructure/pwa/registerSw'
 import { requestStoragePersistence } from '../shared/infrastructure/pwa/storagePersistence'
 
-const locale: Locale = detectInitialLocale()
+const [, lang] = window.location.pathname.split('/')
+const locale: Locale = lang === 'es' || lang === 'en' ? lang : detectInitialLocale()
 void i18n.changeLanguage(locale)
 document.documentElement.lang = locale
 

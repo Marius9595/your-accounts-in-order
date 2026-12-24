@@ -1,11 +1,15 @@
 import { useEffect, type ReactNode } from 'react'
 import { NavLink, Outlet, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { localizedPath } from '../routing/routes'
+import { localizedPath, type RouteId } from '../routing/routes'
 import type { Locale } from '../i18n/i18n'
 import styles from './AppShell.module.css'
 
-export function AppShell({ quickExpense }: { quickExpense?: ReactNode }) {
+export function AppShell({ quickExpense, guide, highlight }: {
+  quickExpense?: ReactNode
+  guide?: ReactNode
+  highlight?: RouteId
+}) {
   const { t, i18n } = useTranslation('common')
   const { lang } = useParams<{ lang: string }>()
   const locale: Locale = lang === 'en' ? 'en' : 'es'
@@ -26,6 +30,7 @@ export function AppShell({ quickExpense }: { quickExpense?: ReactNode }) {
     <NavLink
       key={routeId}
       to={localizedPath(locale, routeId)}
+      data-tour-highlight={highlight === routeId || undefined}
       className={({ isActive }) => `${styles.link}${isActive ? ` ${styles.active}` : ''}`}
     >
       <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -45,7 +50,10 @@ export function AppShell({ quickExpense }: { quickExpense?: ReactNode }) {
         </NavLink>
       </header>
       <main className={styles.main}>
-        <Outlet />
+        {guide}
+        <div data-tour-highlight={highlight === 'accountsCatalog' || highlight === 'monthClosing' || undefined}>
+          <Outlet />
+        </div>
       </main>
       <nav className={`${styles.nav}${quickExpense ? ` ${styles.withAction}` : ''}`} aria-label={t('nav.dashboard')}>
         {links.slice(0, 2).map(renderLink)}

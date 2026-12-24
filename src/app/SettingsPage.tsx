@@ -1,7 +1,11 @@
-import { useRef, useState, type ChangeEvent } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useLocation } from 'react-router-dom'
+import backupSchema from '../../docs/import/schema.json?raw'
+import backupExample from '../../docs/import/example.json?raw'
 import { InvalidBackupError } from '../shared/infrastructure/backup/JsonBackupService'
 import { SettingsView } from '../shared/ui/shell/SettingsView'
+import { restoreBackupHash } from '../shared/ui/routing/routes'
 import { useCurrentLocale } from '../shared/ui/routing/useLocalizedNav'
 import { useAppServices, useExpenseChanges } from './AppServicesProvider'
 import { BankBufferSettings } from './BankBufferSettings'
@@ -20,15 +24,21 @@ function downloadFile(contents: string, type: string, filename: string) {
 export function SettingsPage() {
   const { t } = useTranslation('common')
   const locale = useCurrentLocale()
+  const { hash } = useLocation()
   const { backup, csv } = useAppServices()
   const { notify } = useExpenseChanges()
   const fileInput = useRef<HTMLInputElement>(null)
+  const restoreTitle = useRef<HTMLHeadingElement>(null)
   const [file, setFile] = useState<File | null>(null)
   const [acknowledged, setAcknowledged] = useState(false)
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState<'exportError' | 'invalid' | 'restoreError' | 'restored' | null>(null)
   const [csvError, setCsvError] = useState(false)
   const [bufferRevision, setBufferRevision] = useState(0)
+
+  useEffect(() => {
+    if (hash === restoreBackupHash) restoreTitle.current?.focus()
+  }, [hash])
 
   async function download() {
     setBusy(true)
@@ -100,7 +110,12 @@ export function SettingsPage() {
         <h2>{t('backup.title')}</h2>
         <p>{t('backup.description')}</p>
         <button type="button" disabled={busy} onClick={() => { void download() }}>{t('backup.export')}</button>
-        <h3>{t('backup.restoreTitle')}</h3>
+        <h3 id={restoreBackupHash.slice(1)} ref={restoreTitle} tabIndex={-1}>{t('backup.restoreTitle')}</h3>
+        <p>{t('backup.format')}</p>
+        <div className={styles.formats}>
+          <button type="button" onClick={() => downloadFile(backupSchema, 'application/schema+json', 'backup-v1.schema.json')}>{t('backup.schema')}</button>
+          <button type="button" onClick={() => downloadFile(backupExample, 'application/json', 'backup-v1.example.json')}>{t('backup.example')}</button>
+        </div>
         <p>{t('backup.warning')}</p>
         <label>{t('backup.file')}<input ref={fileInput} type="file" accept=".json,application/json" disabled={busy} onChange={chooseFile} /></label>
         {file && (

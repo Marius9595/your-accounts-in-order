@@ -22,3 +22,5 @@ export const routeSlugs: Record<RouteId, Record<Locale, string>> = {
 export function localizedPath(locale: Locale, routeId: RouteId): string {
   return `/${locale}/${routeSlugs[routeId][locale]}`
 }
+
+export const restoreBackupHash = '#restore-backup'

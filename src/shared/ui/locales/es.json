@@ -4,6 +4,7 @@
     "start": "Probar con datos de ejemplo",
     "description": "Explora la aplicación con datos ficticios. Podrás eliminarlos y crear tu presupuesto personal.",
     "startError": "No se ha podido iniciar la demo. Tus datos personales no se han modificado.",
+    "loading": "Preparando la aplicación…",
     "sessionError": "No se ha podido recuperar la sesión de demostración. Comprueba el almacenamiento del navegador y vuelve a intentarlo.",
     "retry": "Recargar",
     "banner": "Modo demo: estás viendo datos ficticios separados de tus datos personales.",
@@ -12,6 +13,51 @@
     "confirm": "Eliminar demo y empezar",
     "cancel": "Seguir probando",
     "discardError": "No se ha podido eliminar la demo. Vuelve a intentarlo.",
+    "dismissError": "No se ha podido guardar el estado del recorrido. Vuelve a intentarlo.",
+    "tour": {
+      "progress": "Recorrido · paso {{current}} de {{total}}",
+      "back": "Anterior",
+      "next": "Siguiente",
+      "skip": "Saltar recorrido",
+      "start": "Empezar desde cero",
+      "import": "Importar mis datos",
+      "welcome": {
+        "title": "Te damos la bienvenida a Mis Cuentas",
+        "description": "Estás en una demo con datos ficticios. Puedes probar la app durante el recorrido: lo que cambies aquí no afecta a tus datos personales."
+      },
+      "dashboard": {
+        "title": "Consulta tu presupuesto mensual",
+        "description": "En Cuentas ves cuánto te queda para gastar y cómo va cada cuenta presupuestaria. Usa el selector de mes para revisar meses anteriores."
+      },
+      "accounts": {
+        "title": "Organiza tus cuentas presupuestarias",
+        "description": "Crea cuentas virtuales para categorías como comida u ocio y asigna un importe a cada una. No son cuentas bancarias."
+      },
+      "commitments": {
+        "title": "Anota ingresos y pagos fijos",
+        "description": "En Fijos puedes añadir ingresos, pagos recurrentes y cuotas. Marca un pago como pagado cuando ya lo hayas hecho."
+      },
+      "quickExpense": {
+        "title": "Registra un gasto al momento",
+        "description": "Prueba el botón +: indica el importe y elige de qué cuenta presupuestaria sale el gasto."
+      },
+      "expenses": {
+        "title": "Revisa los gastos que has anotado",
+        "description": "En Gastos puedes buscar y filtrar movimientos, corregirlos o eliminarlos."
+      },
+      "analytics": {
+        "title": "Entiende cómo evoluciona tu presupuesto",
+        "description": "En Histórico puedes consultar el ritmo de gasto, la evolución del ahorro y si tus asignaciones se ajustan a lo que gastas."
+      },
+      "closing": {
+        "title": "Revisa y cierra el mes",
+        "description": "Desde Cuentas abre Cerrar mes para revisar el resultado y preparar el siguiente presupuesto."
+      },
+      "finish": {
+        "title": "Ya puedes empezar con tus datos",
+        "description": "Puedes crear tu presupuesto desde cero o subir un archivo .json con el formato de copia de seguridad v1. En Ajustes encontrarás el esquema y un ejemplo. Ambas opciones eliminan solo los datos de la demo."
+      }
+    },
     "sample": {
       "residual": "Varios o imprevistos",
       "savings": "Ahorro intencional",
@@ -72,6 +118,9 @@
     "description": "Descarga una copia de tus presupuestos, cuentas, gastos y ajustes financieros locales. Guárdala en un lugar seguro: contiene información financiera sin cifrar.",
     "export": "Descargar copia JSON",
     "restoreTitle": "Restaurar copia",
+    "format": "Sube un archivo .json con el formato de copia de seguridad v1 de Mis Cuentas. No se admiten archivos Excel ni CSV directamente.",
+    "schema": "Descargar esquema JSON",
+    "example": "Descargar ejemplo JSON",
     "warning": "Restaurar sustituirá todos los datos locales de esta aplicación. Descarga primero una copia actual y cierra las demás pestañas de la aplicación.",
     "file": "Archivo JSON",
     "acknowledge": "Entiendo que la restauración reemplazará los datos locales actuales.",

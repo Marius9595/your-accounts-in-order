@@ -8,9 +8,9 @@ An installable web app (PWA) for monthly zero-based budgeting with virtual accou
 
 ## Primeros pasos / Getting started
 
-Abre Cuentas y elige crear un presupuesto o probar la demo con datos ficticios. Puedes instalar la app desde el menú del navegador y usarla sin conexión tras la primera carga online.
+La primera vez, si todavía no tienes datos personales en ese navegador, la app abre una demo con un recorrido guiado. Al final puedes crear tu presupuesto desde cero o importar un archivo JSON en el formato de copia v1. Puedes instalar la app desde el menú del navegador y usarla sin conexión tras la primera carga online.
 
-Open Accounts and choose to create a budget or try the demo with fictional data. You can install the app from the browser menu and use it offline after the first online load.
+On your first visit, if you have no personal data in that browser, the app opens a demo with a guided tour. At the end you can start a budget from scratch or import a JSON file in the v1 backup format. You can install the app from the browser menu and use it offline after the first online load.
 
 ## Privacidad y copias / Privacy and backups
 
@@ -30,15 +30,17 @@ With Node.js 24, run `npm ci` and `npm run dev` to start the app locally. GitHub
 
 ## Modo demo / Demo mode
 
-En una instalación sin presupuesto, Cuentas ofrece una demo opcional con datos
-ficticios. Se guarda en una base IndexedDB separada y permanece al recargar la
+Puedes saltar el recorrido o seguir explorando. Si sales sin crear un presupuesto,
+puedes volver a probar la demo desde Cuentas. Los datos ficticios se guardan en
+una base IndexedDB separada que permanece al recargar la
 misma pestaña. «Salir de la demo» pide confirmación y elimina esa base sin tocar
 los datos personales. Si se cierra la pestaña sin salir, el navegador puede
 conservar la base de ejemplo; las pestañas duplicadas pueden compartirla, por lo
 que salir en una afecta a las demás.
 
-On an installation without a budget, Accounts offers an optional demo with
-fictional data. It uses a separate IndexedDB database and survives a reload in
+You can skip the tour or keep exploring. If you leave without creating a budget,
+you can try the demo again from Accounts. Fictional data uses a separate
+IndexedDB database that survives a reload in
 the same tab. “Exit demo” asks for confirmation and deletes that database without
 touching personal data. Closing the tab without exiting may leave the example
 database in browser storage; duplicated tabs can share it, so exiting in one

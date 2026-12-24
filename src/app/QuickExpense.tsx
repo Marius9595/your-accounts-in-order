@@ -15,13 +15,14 @@ function localDate(date: Date): string {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
 }
 
-export function QuickExpense() {
+export function QuickExpense({ highlighted }: { highlighted?: boolean }) {
   const { t } = useTranslation('expenses')
   const [open, setOpen] = useState(false)
 
   return (
     <>
-      <button type="button" className={styles.trigger} aria-label={t('quick.open')} aria-haspopup="dialog" onClick={() => setOpen(true)}>
+      <button type="button" className={styles.trigger} aria-label={t('quick.open')} aria-haspopup="dialog"
+        data-tour-highlight={highlighted || undefined} onClick={() => setOpen(true)}>
         <span className={styles.plus} aria-hidden="true">+</span>
         <span aria-hidden="true">{t('quick.openShort')}</span>
       </button>

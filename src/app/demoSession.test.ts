@@ -29,6 +29,39 @@ describe.skipIf(import.meta.env.REPOSITORY_INTEGRATION_TESTS !== 'true')('Demo s
     demoSession = await import('./demoSession')
   })
 
+  it('starts the demo only on the first visit and resumes it on reload', async () => {
+    const personal = new Database(`personal-test-${crypto.randomUUID()}`)
+    const local = storage()
+    const session = storage()
+    const data = createDemoData(new Date(2028, 0, 3, 12), labels)
+    const open = () => demoSession.openInitialDemo(local, session, personal, () => demoSession.startDemo(session, crypto.randomUUID(), data))
+
+    const name = await open()
+    if (name === null) throw new Error('Expected the first visit to start a demo')
+    const resumed = await open()
+    await demoSession.discardDemo(session, new Database(name))
+    const afterExit = await open()
+
+    expect(resumed).toBe(name)
+    expect(afterExit).toBeNull()
+    expect(await personal.budgets.count()).toBe(0)
+    await personal.delete()
+  })
+
+  it('keeps an existing user in personal mode even if only financial settings have been saved', async () => {
+    const personal = new Database(`personal-test-${crypto.randomUUID()}`)
+    await personal.settings.add({ key: 'bankBuffer', value: '10000' })
+    const session = storage()
+
+    const name = await demoSession.openInitialDemo(storage(), session, personal, () => {
+      throw new Error('Returning users should not enter the demo')
+    })
+
+    expect(name).toBeNull()
+    expect(await personal.settings.get('bankBuffer')).toEqual({ key: 'bankBuffer', value: '10000' })
+    await personal.delete()
+  })
+
   it('creates and deletes isolated example data without changing personal data', async () => {
     const personal = new Database(`personal-test-${crypto.randomUUID()}`)
     const saved = createDemoData(new Date(2027, 0, 3, 12), labels)

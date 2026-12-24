@@ -9,6 +9,8 @@ Si llevas tus cuentas en una hoja de cálculo (Excel, Google Sheets…) puedes t
 - Esquema: [`import/schema.json`](import/schema.json) (JSON Schema draft-07)
 - Ejemplo válido con un mes cerrado y uno abierto: [`import/example.json`](import/example.json)
 
+También puedes descargar ambos archivos desde **Ajustes → Restaurar copia**. La opción **Importar mis datos** al final del recorrido te lleva allí después de salir de la demo.
+
 > [!WARNING]
 > Restaurar **sustituye todos los datos** de la app. Si ya tienes datos, descarga antes una copia desde **Ajustes → Descargar copia JSON**.
 
@@ -61,6 +63,8 @@ If you track your finances in a spreadsheet (Excel, Google Sheets…), you can b
 
 - Schema: [`import/schema.json`](import/schema.json) (JSON Schema draft-07; descriptions are in Spanish)
 - Valid example with one closed and one open month: [`import/example.json`](import/example.json)
+
+You can also download both files from **Settings → Restore backup**. Choose **Import my data** at the end of the tour to go there after leaving the demo.
 
 > [!WARNING]
 > Restoring **replaces all data** in the app. If you already have data, download a backup first from **Settings → Download JSON backup**.

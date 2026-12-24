@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, useState, type PropsWithChildren } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type PropsWithChildren } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FinanceDb } from '../shared/infrastructure/persistence/FinanceDb'
 import { SystemClock } from '../shared/infrastructure/system/SystemClock'
@@ -36,8 +36,8 @@ import { GetBurnRate } from '../analytics/application/GetBurnRate'
 import { GetSavingsEvolution } from '../analytics/application/GetSavingsEvolution'
 import { validateBackup } from './validateBackup'
 import { FinanceCsvExporter } from './FinanceCsvExporter'
-import { createDemoData, type DemoLabels } from './createDemoData'
-import { discardDemo, readDemoName, startDemo } from './demoSession'
+import { createDemoData } from './createDemoData'
+import { discardDemo, dismissDemoTour, isDemoTourDismissed, openInitialDemo, startDemo } from './demoSession'
 
 interface Services {
   idGenerator: IdGenerator
@@ -70,22 +70,24 @@ const ServicesContext = createContext<Services | null>(null)
 const ExpenseChangesContext = createContext<{ revision: number; notify(): void } | null>(null)
 const DemoContext = createContext<{
   name: string | null
-  start(labels: DemoLabels): Promise<void>
+  tourVisible: boolean
+  start(): Promise<void>
+  dismissTour(): void
   discard(): Promise<void>
 } | null>(null)
+
+type DemoState =
+  | { status: 'loading' }
+  | { status: 'error' }
+  | { status: 'ready'; name: string | null; tourVisible: boolean }
 
 export function AppServicesProvider({ children }: PropsWithChildren) {
   const { t } = useTranslation('common')
   const [revision, setRevision] = useState(0)
-  const [demo, setDemo] = useState<{ name: string | null; error: boolean }>(() => {
-    try {
-      return { name: readDemoName(sessionStorage), error: false }
-    } catch (error: unknown) {
-      console.error('Unable to load demo session', error)
-      return { name: null, error: true }
-    }
-  })
-  const financeDb = useMemo(() => demo.name ? new FinanceDb(demo.name) : personalDb, [demo.name])
+  const [demo, setDemo] = useState<DemoState>({ status: 'loading' })
+  const startup = useRef<Promise<DemoState> | null>(null)
+  const name = demo.status === 'ready' ? demo.name : null
+  const financeDb = useMemo(() => name ? new FinanceDb(name) : personalDb, [name])
   const services = useMemo<Services>(() => {
     const budgets = new DexieBudgetRepository(financeDb)
     const accounts = new DexieAccountRepository(financeDb)
@@ -124,26 +126,59 @@ export function AppServicesProvider({ children }: PropsWithChildren) {
     }
   }, [financeDb])
 
-  async function beginDemo(labels: DemoLabels) {
-    if (demo.name !== null) throw new Error('Demo is already active')
-    const data = createDemoData(services.clock.now(), labels)
-    const name = await startDemo(sessionStorage, crypto.randomUUID(), data)
-    setDemo({ name, error: false })
+  const { clock, idGenerator } = services
+  const createDemo = useCallback(async () => {
+    const data = createDemoData(clock.now(), {
+      residual: t('demo.sample.residual'), savings: t('demo.sample.savings'), food: t('demo.sample.food'),
+      leisure: t('demo.sample.leisure'), salary: t('demo.sample.salary'), rent: t('demo.sample.rent'),
+      loan: t('demo.sample.loan'), expense: t('demo.sample.expense'),
+    })
+    return startDemo(sessionStorage, idGenerator.generate(), data)
+  }, [clock, idGenerator, t])
+
+  useEffect(() => {
+    let active = true
+    startup.current ??= Promise.resolve().then(() => openInitialDemo(localStorage, sessionStorage, personalDb, createDemo)).then((name) => ({
+      status: 'ready',
+      name,
+      tourVisible: name !== null && !isDemoTourDismissed(sessionStorage, name),
+    }))
+    void startup.current.then(
+      (state) => { if (active) setDemo((current) => current.status === 'loading' ? state : current) },
+      (error: unknown) => {
+        if (!active) return
+        console.error('Unable to load demo session', error)
+        setDemo((current) => current.status === 'loading' ? { status: 'error' } : current)
+      },
+    )
+    return () => { active = false }
+  }, [createDemo])
+
+  async function beginDemo() {
+    if (name !== null) throw new Error('Demo is already active')
+    setDemo({ status: 'ready', name: await createDemo(), tourVisible: true })
   }
 
   async function endDemo() {
-    if (demo.name === null) throw new Error('No demo is active')
+    if (name === null) throw new Error('No demo is active')
     await discardDemo(sessionStorage, financeDb)
-    setDemo({ name: null, error: false })
+    setDemo({ status: 'ready', name: null, tourVisible: false })
   }
 
-  if (demo.error) {
+  function dismissTour() {
+    if (name === null) throw new Error('No demo is active')
+    dismissDemoTour(sessionStorage, name)
+    setDemo({ status: 'ready', name, tourVisible: false })
+  }
+
+  if (demo.status === 'loading') return <p role="status">{t('demo.loading')}</p>
+  if (demo.status === 'error') {
     return <div role="alert"><p>{t('demo.sessionError')}</p><button type="button" onClick={() => window.location.reload()}>{t('demo.retry')}</button></div>
   }
 
   return (
     <ServicesContext.Provider value={services}>
-      <DemoContext.Provider value={{ name: demo.name, start: beginDemo, discard: endDemo }}>
+      <DemoContext.Provider value={{ name, tourVisible: demo.tourVisible, start: beginDemo, dismissTour, discard: endDemo }}>
         <ExpenseChangesContext.Provider value={{ revision, notify: () => setRevision((value) => value + 1) }}>
           {children}
         </ExpenseChangesContext.Provider>

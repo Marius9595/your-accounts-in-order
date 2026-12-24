@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { useTranslation } from 'react-i18next'
 import type { Dashboard } from '../budgeting/application/GetDashboard'
 import { DashboardView } from '../budgeting/ui/views/DashboardView'
 import { FiscalMonth } from '../shared/domain/FiscalMonth'
@@ -13,7 +12,6 @@ type DashboardState =
 export function DashboardPage() {
   const { getDashboard, initializeBudget } = useAppServices()
   const demo = useDemoSession()
-  const { t } = useTranslation('common')
   const { revision } = useExpenseChanges()
   const [state, setState] = useState<DashboardState>({ status: 'loading' })
   const [initializing, setInitializing] = useState(false)
@@ -74,11 +72,7 @@ export function DashboardPage() {
     setInitializing(true)
     setDemoFailed(false)
     try {
-      await demo.start({
-        residual: t('demo.sample.residual'), savings: t('demo.sample.savings'), food: t('demo.sample.food'),
-        leisure: t('demo.sample.leisure'), salary: t('demo.sample.salary'), rent: t('demo.sample.rent'),
-        loan: t('demo.sample.loan'), expense: t('demo.sample.expense'),
-      })
+      await demo.start()
     } catch (error: unknown) {
       console.error('Unable to start demo', error)
       setDemoFailed(true)

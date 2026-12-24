@@ -5,7 +5,38 @@ import { validateBackup } from './validateBackup'
 export type DemoStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>
 
 const sessionKey = 'your-accounts-demo-database'
+const firstVisitKey = 'your-accounts-first-visit'
+const dismissedTourKey = 'your-accounts-dismissed-demo-tour'
 const demoNamePattern = /^your-accounts-in-order-demo-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
+
+export async function openInitialDemo(
+  local: DemoStorage,
+  session: DemoStorage,
+  personal: FinanceDb,
+  create: () => Promise<string>,
+): Promise<string | null> {
+  const active = readDemoName(session)
+  if (local.getItem(firstVisitKey) !== null) return active
+
+  let name = active
+  if (name === null) {
+    const hasPersonalData = await personal.transaction('r', personal.budgets, personal.accounts, personal.transactions, personal.settings, async () => {
+      const counts = await Promise.all([personal.budgets.count(), personal.accounts.count(), personal.transactions.count(), personal.settings.count()])
+      return counts.some((count) => count > 0)
+    })
+    if (!hasPersonalData) name = await create()
+  }
+  local.setItem(firstVisitKey, 'seen')
+  return name
+}
+
+export function isDemoTourDismissed(storage: DemoStorage, name: string): boolean {
+  return storage.getItem(dismissedTourKey) === name
+}
+
+export function dismissDemoTour(storage: DemoStorage, name: string): void {
+  storage.setItem(dismissedTourKey, name)
+}
 
 export function readDemoName(storage: DemoStorage): string | null {
   const name = storage.getItem(sessionKey)

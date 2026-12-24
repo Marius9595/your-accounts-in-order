@@ -11,6 +11,8 @@ import { AccountsCatalogPage } from './AccountsCatalogPage'
 import { MonthClosingPage } from './MonthClosingPage'
 import { ExpensesLedgerPage } from './ExpensesLedgerPage'
 import { QuickExpense } from './QuickExpense'
+import { useDemoSession } from './AppServicesProvider'
+import { DemoExperience } from './DemoExperience'
 
 const AnalyticsPage = lazy(() => import('./AnalyticsPage').then((module) => ({ default: module.AnalyticsPage })))
 
@@ -20,7 +22,8 @@ function AnalyticsRoute() {
 }
 
 function LanguageLayout() {
-  return <AppShell quickExpense={<QuickExpense />} />
+  const demo = useDemoSession()
+  return demo.name === null ? <AppShell quickExpense={<QuickExpense />} /> : <DemoExperience />
 }
 
 export function detectInitialLocale(): Locale {

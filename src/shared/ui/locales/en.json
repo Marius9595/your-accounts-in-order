@@ -4,6 +4,7 @@
     "start": "Try with example data",
     "description": "Explore the app with fictional data. You can delete it and create your personal budget.",
     "startError": "Could not start the demo. Your personal data has not been changed.",
+    "loading": "Getting the app ready…",
     "sessionError": "Could not recover the demo session. Check browser storage and try again.",
     "retry": "Reload",
     "banner": "Demo mode: you are viewing fictional data separate from your personal data.",
@@ -12,6 +13,51 @@
     "confirm": "Delete demo and start",
     "cancel": "Keep exploring",
     "discardError": "Could not delete the demo. Try again.",
+    "dismissError": "Could not save your tour preference. Try again.",
+    "tour": {
+      "progress": "Tour · step {{current}} of {{total}}",
+      "back": "Back",
+      "next": "Next",
+      "skip": "Skip tour",
+      "start": "Start from scratch",
+      "import": "Import my data",
+      "welcome": {
+        "title": "Welcome to Your Accounts in Order",
+        "description": "You’re in a demo with fictional data. Try things out as you go: changes here won’t affect your personal data."
+      },
+      "dashboard": {
+        "title": "Check your monthly budget",
+        "description": "In Accounts, see how much you have left to spend and how each budget account is doing. Use the month selector to review earlier months."
+      },
+      "accounts": {
+        "title": "Organize your budget accounts",
+        "description": "Create virtual accounts for categories like food or leisure and allocate an amount to each one. These are not bank accounts."
+      },
+      "commitments": {
+        "title": "Track income and fixed payments",
+        "description": "In Fixed, you can add income, recurring payments and installments. Mark a payment as paid once you’ve made it."
+      },
+      "quickExpense": {
+        "title": "Log an expense on the go",
+        "description": "Try the + button: enter an amount and choose which budget account the expense comes out of."
+      },
+      "expenses": {
+        "title": "Review the expenses you’ve logged",
+        "description": "In Expenses, you can search and filter transactions, correct them or delete them."
+      },
+      "analytics": {
+        "title": "See how your budget is doing",
+        "description": "In History, review how fast you’re spending, how much you’re saving and how your allocations compare with actual spending."
+      },
+      "closing": {
+        "title": "Review and close the month",
+        "description": "From Accounts, open Close month to review the result and prepare the next month’s budget."
+      },
+      "finish": {
+        "title": "You’re ready to use your own data",
+        "description": "Start a budget from scratch or upload a .json file in the v1 backup format. You’ll find the schema and an example in Settings. Both options delete only the demo data."
+      }
+    },
     "sample": {
       "residual": "Other",
       "savings": "Intentional savings",
@@ -72,6 +118,9 @@
     "description": "Download a copy of your local budgets, accounts, expenses and financial settings. Keep it safe: it contains unencrypted financial information.",
     "export": "Download JSON backup",
     "restoreTitle": "Restore backup",
+    "format": "Upload a .json file in the Your Accounts in Order v1 backup format. Excel and CSV files are not supported directly.",
+    "schema": "Download JSON schema",
+    "example": "Download JSON example",
     "warning": "Restoring replaces all local data in this app. First download a current backup and close the app in other tabs.",
     "file": "JSON file",
     "acknowledge": "I understand that restoring will replace the current local data.",

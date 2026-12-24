@@ -1,5 +1,7 @@
 .backup { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); margin-top: var(--space-5); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-raised); }
 .backup h2, .backup h3, .backup p { margin: 0; }
+.backup h3 { scroll-margin-block: 74px var(--nav-height); }
+.formats { display: flex; flex-wrap: wrap; gap: var(--space-2); }
 .backup label { display: grid; min-width: 0; gap: var(--space-2); }
 .backup input[type="file"] { width: 100%; min-width: 0; }
 .backup .acknowledgement { display: flex; align-items: flex-start; font-family: system-ui, sans-serif; font-size: .9rem; }
