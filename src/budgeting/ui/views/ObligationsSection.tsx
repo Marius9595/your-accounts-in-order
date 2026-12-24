@@ -131,14 +131,26 @@ export function ObligationsSection({ budget, busy, onCreate, onEdit, onSetPaid, 
     (horizon === 'ALL' || obligation.horizon() === horizon)
     && (settlement === 'ALL' || obligation.settlementStatus === settlement),
   )
+  const totals = horizons.map((item) => ({ item, cents: budget.totalObligationsByHorizon(item).cents }))
 
   return (
     <section aria-labelledby="obligations-title" className={obligationStyles.section}>
       <h2 id="obligations-title">{t('obligations.title')}</h2>
-      <p>{t('obligations.pendingTotal')}: <strong>{formatMoney(budget.totalPendingPayments().cents, locale)}</strong></p>
-      <dl className={obligationStyles.totals}>
-        {horizons.map((item) => <div key={item}><dt>{t(horizonKeys[item])}</dt><dd>{formatMoney(budget.totalObligationsByHorizon(item).cents, locale)}</dd></div>)}
+      <dl className={obligationStyles.summary}>
+        <div><dt>{t('obligations.pendingTotal')}</dt><dd>{formatMoney(budget.totalPendingPayments().cents, locale)}</dd></div>
+        <div><dt>{t('dashboard.paid')}</dt><dd>{formatMoney(budget.paidObligations().cents, locale)}</dd></div>
       </dl>
+      <section className={obligationStyles.distribution} aria-labelledby="obligations-distribution">
+        <h3 id="obligations-distribution">{t('obligations.distribution')}</h3>
+        {totals.some(({ cents }) => cents > 0) && (
+          <div className={obligationStyles.bar} aria-hidden="true">
+            {totals.map(({ item, cents }) => <span key={item} data-horizon={item} style={{ flexGrow: cents }} />)}
+          </div>
+        )}
+        <dl className={obligationStyles.totals}>
+          {totals.map(({ item, cents }) => <div key={item} data-horizon={item}><dt>{t(horizonKeys[item])}</dt><dd>{formatMoney(cents, locale)}</dd></div>)}
+        </dl>
+      </section>
       <div className={obligationStyles.filters}>
         <label>{t('obligations.filterHorizon')}
           <select value={horizon} onChange={(event) => {

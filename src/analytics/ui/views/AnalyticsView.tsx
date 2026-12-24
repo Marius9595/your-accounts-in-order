@@ -56,7 +56,6 @@ export function AnalyticsView({ state, window, onWindowChange, onRetry }: Analyt
         </div>
       )}
       {state.status === 'ready' && (<>
-        <CalibrationSection calibration={state.calibration} window={window} locale={locale} />
         <section className={styles.card} aria-labelledby="savings-title">
           <h2 id="savings-title">{t('savings.title')}</h2>
           <p className={styles.description}>{t('savings.description')}</p>
@@ -66,8 +65,9 @@ export function AnalyticsView({ state, window, onWindowChange, onRetry }: Analyt
               ? <p>{t('savings.empty')}</p>
               : <SavingsHistory months={state.savings} locale={locale} />}
         </section>
-        <LiquiditySection liquidity={state.liquidity} locale={locale} />
         <BurnRateSection burnRate={state.burnRate} locale={locale} />
+        <CalibrationSection calibration={state.calibration} window={window} locale={locale} />
+        <LiquiditySection liquidity={state.liquidity} locale={locale} />
       </>)}
     </section>
   )
@@ -90,7 +90,7 @@ function SavingsHistory({ months, locale }: { months: readonly SavingsMonth[]; l
             <XAxis dataKey="period" tick={{ fill: 'var(--muted)', fontSize: 11 }} minTickGap={20} />
             <YAxis width={100} tickFormatter={(value: number) => formatMoney(value, locale)} tick={{ fill: 'var(--muted)', fontSize: 11 }} />
             <ReferenceLine y={0} stroke="var(--ink)" />
-            <Bar dataKey="surplus" fill="var(--sage)" />
+            <Bar dataKey="surplus" fill="var(--sage)" radius={[6, 6, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </div>

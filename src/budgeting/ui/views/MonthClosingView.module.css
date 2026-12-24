@@ -3,12 +3,15 @@
 .closing h1 { margin-top: var(--space-3); font-size: 2rem; }
 .closing h2 { font-size: 1.15rem; }
 .closing a { color: var(--ink); }
-.card { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-raised); }
-.card strong { font-size: 1.2rem; }
+.card { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper-raised); }
+.card strong { font: 700 1.1rem var(--font-number); overflow-wrap: anywhere; }
+.surplus { background: var(--accent-soft); color: var(--accent); }
+.deficit { background: var(--danger-soft); color: var(--danger); }
+.surplus strong, .deficit strong { font-size: clamp(1.6rem, 7vw, 2.4rem); }
 .card ul { margin: 0; padding-left: var(--space-5); }
 .warning { color: var(--danger); }
-.acknowledgement { display: flex; align-items: flex-start; gap: var(--space-2); font-family: system-ui, sans-serif; font-size: .9rem; }
-.acknowledgement input { flex: 0 0 auto; width: 24px; height: 24px; }
-.closing button { justify-self: start; min-height: 44px; padding: var(--space-2) var(--space-4); border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--ink); color: var(--paper); cursor: pointer; }
+.acknowledgement { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; font-size: .9rem; }
+.acknowledgement input { flex: 0 0 auto; width: 24px; height: 24px; accent-color: var(--accent); }
+.closing button { min-height: 48px; padding: var(--space-2) var(--space-4); border: 1px solid var(--accent); border-radius: var(--radius-md); background: var(--accent); color: var(--accent-text); cursor: pointer; font-weight: 700; }
 .closing button:disabled { opacity: .6; cursor: not-allowed; }
-.closing .secondary { background: transparent; color: var(--ink); }
+.closing .secondary { border-color: var(--line); background: var(--paper-subtle); color: var(--ink); }

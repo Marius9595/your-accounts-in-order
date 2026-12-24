@@ -1,14 +1,15 @@
 .floating {
   position: fixed;
   z-index: 11;
-  right: max(var(--space-4), env(safe-area-inset-right));
+  right: max(var(--space-4), env(safe-area-inset-right), calc((100% - var(--shell-max)) / 2 + var(--space-4)));
   bottom: calc(var(--nav-height) + var(--space-4));
   width: 56px;
   height: 56px;
   border: 0;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--paper);
+  border-radius: var(--radius-md);
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 18%);
   font-size: 2rem;
   line-height: 1;
   cursor: pointer;
@@ -22,21 +23,29 @@
   margin: 0 auto;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   background: var(--paper-raised);
   color: var(--ink);
+  box-shadow: 0 -12px 36px rgb(0 0 0 / 18%);
 }
 .dialog::backdrop { background: rgb(0 0 0 / 55%); }
-.sheet { display: grid; gap: var(--space-3); padding: var(--space-4) max(var(--space-4), env(safe-area-inset-right)) max(var(--space-4), env(safe-area-inset-bottom)) max(var(--space-4), env(safe-area-inset-left)); }
-.heading { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+.sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding: var(--space-4) max(var(--space-4), env(safe-area-inset-right)) max(var(--space-4), env(safe-area-inset-bottom)) max(var(--space-4), env(safe-area-inset-left)); }
+.heading { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); }
 .heading h2, .sheet p { margin: 0; }
 .close { border: 0; background: transparent; color: var(--ink); min-width: 44px; min-height: 44px; font-size: 2rem; cursor: pointer; }
-.form { display: grid; gap: var(--space-3); }
-.form label { display: grid; gap: var(--space-1); font-family: system-ui, sans-serif; font-size: .85rem; }
-.form input, .form select { width: 100%; min-width: 0; min-height: 44px; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); }
-.form p { font-family: system-ui, sans-serif; font-size: .85rem; color: var(--muted); }
-.save { min-height: 44px; padding: var(--space-2) var(--space-4); border: 1px solid var(--ink); border-radius: var(--radius-sm); background: var(--ink); color: var(--paper); cursor: pointer; }
-.save:disabled, .close:disabled { opacity: .6; cursor: wait; }
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.form label { display: grid; gap: var(--space-2); font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.form input, .form select, .form textarea { width: 100%; min-width: 0; min-height: 48px; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--paper-subtle); color: var(--ink); font-size: 1rem; font-weight: 400; letter-spacing: normal; text-transform: none; }
+.form input[name="amount"] { min-height: 76px; border: 2px solid var(--accent); text-align: center; font-size: 1.875rem; font-weight: 700; }
+.form select { min-height: 64px; background: var(--paper-raised); font-weight: 600; }
+.form textarea { resize: none; font-size: .875rem; line-height: 1.4; }
+.form .date { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3); min-height: 56px; padding-inline: var(--space-4) var(--space-2); border-radius: var(--radius-md); background: var(--paper-subtle); font-size: .9rem; letter-spacing: normal; text-transform: none; }
+.date input { width: auto; border: 0; background: transparent; text-align: right; }
+.form p { font-family: var(--font-ui); font-size: .85rem; color: var(--muted); }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.save, .cancel { min-height: 48px; padding: var(--space-2); border: 0; border-radius: var(--radius-md); background: var(--accent); color: var(--accent-text); cursor: pointer; font-weight: 700; }
+.cancel { background: var(--paper-subtle); color: var(--ink); }
+.save:disabled, .close:disabled, .cancel:disabled { opacity: .6; cursor: wait; }
 .error { color: var(--danger); }
 @media (prefers-reduced-motion: no-preference) {
   .floating { transition: transform 120ms ease; }

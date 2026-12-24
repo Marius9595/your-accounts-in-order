@@ -97,10 +97,13 @@ function QuickExpenseDialog({ onClose }: { onClose(): void }) {
                 ))}
               </select>
             </label>
-            <label>{t('quick.date')}<input name="date" type="date" defaultValue={state.today} required disabled={busy} /></label>
-            <label>{t('quick.description')}<input name="description" maxLength={200} disabled={busy} /></label>
+            <label>{t('quick.description')}<textarea name="description" rows={2} maxLength={200} disabled={busy} /></label>
+            <label className={styles.date}>{t('quick.date')}<input name="date" type="date" defaultValue={state.today} required disabled={busy} /></label>
             <p>{t('quick.period', { period: state.budget.period.toKey() })}</p>
-            <button type="submit" className={styles.save} disabled={busy}>{t('quick.save')}</button>
+            <div className={styles.actions}>
+              <button type="button" className={styles.cancel} disabled={busy} onClick={onClose}>{t('ledger.cancel')}</button>
+              <button type="submit" className={styles.save} disabled={busy}>{t('quick.save')}</button>
+            </div>
           </form>
         )}
       </div>

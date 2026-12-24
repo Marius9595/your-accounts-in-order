@@ -57,6 +57,7 @@
   "obligations": {
     "title": "Fixed commitments",
     "pendingTotal": "Total pending payment",
+    "distribution": "Breakdown by term",
     "fixed": "Fixed",
     "shortTerm": "Short term",
     "mediumTerm": "Medium term",

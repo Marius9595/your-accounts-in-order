@@ -42,6 +42,10 @@ affects the others.
 
 ## Estado actual / Current status
 
+La interfaz Papel Editorial usa superficies cálidas, títulos con serifa y cifras monoespaciadas con fuentes del dispositivo, sin descargas de fuentes. La navegación móvil mantiene cuatro pestañas y Ajustes está en la cabecera.
+
+The Editorial Paper interface uses warm surfaces, serif headings, and monospaced figures with system fonts, without font downloads. Mobile navigation keeps four tabs, with Settings in the header.
+
 El panel permite gestionar presupuestos, cuentas, ingresos, compromisos y gastos. El cierre es atómico. Desde Ajustes se pueden exportar y restaurar copias JSON de los datos financieros. El idioma y tema del navegador no forman parte de la copia. También se pueden descargar CSV independientes para gastos y resúmenes mensuales: usan UTF-8, separador y decimal según el idioma, y los nombres históricos de las cuentas.
 
 The app manages budgets, accounts, income, commitments and expenses. Closing is atomic. Settings can export and restore JSON backups of financial data. Browser language and theme are not part of the backup. Separate expense and monthly summary CSV files use UTF-8, language-specific separators and decimals, and historical account names.

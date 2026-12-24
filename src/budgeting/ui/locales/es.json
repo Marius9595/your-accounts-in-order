@@ -57,6 +57,7 @@
   "obligations": {
     "title": "Compromisos fijos",
     "pendingTotal": "Total pendiente de pago",
+    "distribution": "Distribución por plazo",
     "fixed": "Fijo",
     "shortTerm": "Corto plazo",
     "mediumTerm": "Medio plazo",

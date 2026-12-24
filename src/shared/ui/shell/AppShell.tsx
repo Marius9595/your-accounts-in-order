@@ -16,29 +16,35 @@ export function AppShell({ quickExpense }: { quickExpense?: ReactNode }) {
   }, [i18n, locale])
 
   const links = [
-    ['dashboard', 'nav.dashboard'],
-    ['commitments', 'nav.commitments'],
-    ['expenses', 'nav.expenses'],
-    ['analytics', 'nav.analytics'],
-    ['settings', 'nav.settings'],
+    ['dashboard', 'nav.dashboard', 'M4 6h16v13H4z M4 10h16 M14 14h3'],
+    ['commitments', 'nav.commitments', 'M20 6 9 17l-5-5'],
+    ['expenses', 'nav.expenses', 'M4 6h16 M4 12h16 M4 18h12'],
+    ['analytics', 'nav.analytics', 'M4 19h16 M7 15v-4 M12 15V5 M17 15V8'],
   ] as const
 
   return (
     <div className={styles.shell}>
       <header className={styles.header}>
         <span className={styles.brand}>{t('appName')}</span>
+        <NavLink to={localizedPath(locale, 'settings')} className={styles.settings}>
+          <span aria-hidden="true">⚙</span>
+          {t('nav.settings')}
+        </NavLink>
       </header>
       <main className={styles.main}>
         <Outlet />
       </main>
       <nav className={styles.nav} aria-label={t('nav.dashboard')}>
-        {links.map(([routeId, label]) => (
+        {links.map(([routeId, label, icon]) => (
           <NavLink
             key={routeId}
             to={localizedPath(locale, routeId)}
             className={({ isActive }) => `${styles.link}${isActive ? ` ${styles.active}` : ''}`}
           >
-            {t(label)}
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <path d={icon} />
+            </svg>
+            <span>{t(label)}</span>
           </NavLink>
         ))}
       </nav>

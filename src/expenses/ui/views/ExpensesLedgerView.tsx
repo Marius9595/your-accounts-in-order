@@ -111,9 +111,13 @@ export function ExpensesLedgerView({
             {!searching && state.ledger.entries.length === 0 && <p>{t('ledger.empty')}</p>}
             {state.ledger.entries.map(({ transaction, accountName, editable }) => (
               <article key={transaction.id} className={styles.card}>
-                <h2>{transaction.description || t('ledger.noDescription')}</h2>
-                <p>{formatCalendarDate(transaction.bookedAt, locale)} · {accountName ?? t('ledger.unknownAccount', { id: transaction.accountId })}</p>
-                <strong>{formatMoney(transaction.amount.cents, locale)}</strong>
+                <header className={styles.entry}>
+                  <div>
+                    <h2>{transaction.description || t('ledger.noDescription')}</h2>
+                    <p><time dateTime={transaction.bookedAt.toISOString()}>{formatCalendarDate(transaction.bookedAt, locale)}</time> · {accountName ?? t('ledger.unknownAccount', { id: transaction.accountId })}</p>
+                  </div>
+                  <strong>{formatMoney(transaction.amount.cents, locale)}</strong>
+                </header>
                 {!editable && <p>{t('ledger.historical')}</p>}
                 {editable && editing === transaction.id && (
                   <ExpenseEditor transaction={transaction} accountName={accountName} accounts={state.ledger.accounts} busy={busy || searching}

@@ -1,5 +1,7 @@
 * { box-sizing: border-box; }
 html, body, #root { min-height: 100%; }
 body { margin: 0; }
+h1, h2 { font-family: var(--font-display); }
 button, input, select, textarea { font: inherit; }
+input[inputmode="decimal"], input[type="date"] { font-family: var(--font-number); }
 :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }

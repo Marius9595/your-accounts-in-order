@@ -68,6 +68,7 @@ declare module 'i18next' {
         obligations: {
           title: string
           pendingTotal: string
+          distribution: string
           fixed: string
           shortTerm: string
           mediumTerm: string

@@ -37,7 +37,7 @@ function ClosingSummary({ preview, busy, error, onConfirm, onReload }: {
   return (
     <>
       <p>{t('monthClosing.period', { month: formatMonth(preview.period.year, preview.period.month, locale) })}</p>
-      <section className={styles.card}>
+      <section className={`${styles.card} ${report.surplus.isNegative() ? styles.deficit : styles.surplus}`}>
         <h2>{report.surplus.isNegative() ? t('monthClosing.deficit') : t('monthClosing.surplus')}</h2>
         <strong>{formatMoney(report.surplus.cents, locale)}</strong>
         <p>{report.surplus.isNegative() ? t('monthClosing.deficitExplanation') : t('monthClosing.surplusExplanation')}</p>

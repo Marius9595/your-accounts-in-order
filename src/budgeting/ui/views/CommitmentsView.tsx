@@ -70,6 +70,8 @@ export function CommitmentsView({
       {state.status === 'ready' && state.budget && (
         <>
           <p>{formatMonth(state.budget.period.year, state.budget.period.month, locale)}</p>
+          <ObligationsSection budget={state.budget} busy={busy} onCreate={onCreateObligation}
+            onEdit={onEditObligation} onSetPaid={onSetPaid} onRemove={onRemoveObligation} />
           <section aria-labelledby="income-title">
             <h2 id="income-title">{t('commitments.incomes')}</h2>
             <p>{t('commitments.totalIncome')}: <strong>{formatMoney(state.budget.totalIncome().cents, locale)}</strong></p>
@@ -106,8 +108,6 @@ export function CommitmentsView({
             <label>{t('commitments.amount')}<input name="amount" inputMode="decimal" defaultValue="0.00" required maxLength={20} disabled={busy} /></label>
             <button type="submit" disabled={busy}>{t('commitments.create')}</button>
           </form>
-          <ObligationsSection budget={state.budget} busy={busy} onCreate={onCreateObligation}
-            onEdit={onEditObligation} onSetPaid={onSetPaid} onRemove={onRemoveObligation} />
         </>
       )}
     </section>

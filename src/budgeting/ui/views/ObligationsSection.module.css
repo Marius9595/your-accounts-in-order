@@ -1,9 +1,24 @@
 .section { display: grid; gap: var(--space-3); }
-.totals { display: grid; gap: var(--space-2); margin: 0; }
-.totals div { display: flex; justify-content: space-between; gap: var(--space-3); }
-.totals dd { margin: 0; font-weight: bold; }
+.summary, .totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(126px, 100%), 1fr)); gap: var(--space-2); margin: 0; }
+.summary > div { min-width: 0; padding: var(--space-3); border-radius: var(--radius-lg); background: var(--accent-soft); color: var(--accent); }
+.summary > div:first-child { background: var(--warn-soft); color: var(--brass); }
+.summary dt { text-transform: uppercase; font-size: .73rem; font-weight: 700; letter-spacing: .04em; }
+.summary dd { margin: var(--space-1) 0 0; font: 700 clamp(1rem, 4vw, 1.65rem) var(--font-number); overflow-wrap: anywhere; }
+.distribution { display: grid; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper-raised); }
+.distribution h3 { font: 700 1rem var(--font-display); }
+.bar { display: flex; height: .55rem; overflow: hidden; border-radius: var(--radius-sm); }
+.bar > span { flex-basis: 0; background: var(--term); }
+[data-horizon="FIXED"] { --term: var(--accent); }
+[data-horizon="SHORT_TERM"] { --term: var(--brass); }
+[data-horizon="MEDIUM_TERM"] { --term: #4F82AB; }
+[data-horizon="LONG_TERM"] { --term: #9561A3; }
+.totals div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-2); }
+.totals dt { color: var(--muted); font-size: .82rem; }
+.totals dt::before { content: ""; display: inline-block; width: .55rem; height: .55rem; margin-inline-end: var(--space-1); border-radius: 50%; background: var(--term); }
+.totals dd { margin: 0; font: 700 .85rem var(--font-number); overflow-wrap: anywhere; }
 .filters { display: grid; gap: var(--space-3); }
 .filters label { display: grid; gap: var(--space-1); font-family: system-ui, sans-serif; font-size: .85rem; }
 .filters select, .section select { width: 100%; min-height: 44px; padding: var(--space-2); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); color: var(--ink); }
 .section .paid { display: flex; align-items: center; gap: var(--space-2); }
-.section .paid input { width: 24px; min-height: 24px; height: 24px; }
+.section .paid { min-height: 44px; cursor: pointer; }
+.section .paid input { width: 24px; min-height: 24px; height: 24px; accent-color: var(--accent); }
