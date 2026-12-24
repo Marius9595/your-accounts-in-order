@@ -1,0 +1,53 @@
+{
+  "format": "your-accounts-in-order",
+  "version": 1,
+  "data": {
+    "budgets": [
+      {
+        "periodKey": "2026-11",
+        "state": "CLOSED",
+        "incomes": [{ "id": "inc-nomina-2026-11", "name": "Nómina", "amountCents": 200000 }],
+        "obligations": [
+          { "id": "obl-alquiler-2026-11", "name": "Alquiler", "monthlyAmountCents": 70000, "schedule": { "kind": "RECURRING" }, "settlementStatus": "PAID" },
+          { "id": "obl-movil-2026-11", "name": "Móvil a plazos", "monthlyAmountCents": 3000, "schedule": { "kind": "INSTALLMENT", "remainingPayments": 5 }, "settlementStatus": "PAID" }
+        ],
+        "accounts": [
+          { "id": "acc-comida", "name": "Comida", "status": "ACTIVE", "allocation": { "kind": "CAPPED", "limitCents": 30000 } },
+          { "id": "acc-varios", "name": "Varios o imprevistos", "status": "ACTIVE", "allocation": { "kind": "RESIDUAL" } },
+          { "id": "acc-ahorro", "name": "Ahorro intencional", "status": "ACTIVE", "allocation": { "kind": "CAPPED", "limitCents": 15000 }, "role": "SAVINGS" }
+        ],
+        "surplusCents": 103750,
+        "closedAtIso": "2026-11-30T23:00:00.000Z"
+      },
+      {
+        "periodKey": "2026-12",
+        "state": "OPEN",
+        "incomes": [{ "id": "inc-nomina-2026-12", "name": "Nómina", "amountCents": 200000 }],
+        "obligations": [
+          { "id": "obl-alquiler-2026-12", "name": "Alquiler", "monthlyAmountCents": 70000, "schedule": { "kind": "RECURRING" }, "settlementStatus": "PAID" },
+          { "id": "obl-movil-2026-12", "name": "Móvil a plazos", "monthlyAmountCents": 3000, "schedule": { "kind": "INSTALLMENT", "remainingPayments": 4 }, "settlementStatus": "PENDING" }
+        ],
+        "accounts": [
+          { "id": "acc-comida", "name": "Comida", "status": "ACTIVE", "allocation": { "kind": "CAPPED", "limitCents": 30000 } },
+          { "id": "acc-varios", "name": "Varios o imprevistos", "status": "ACTIVE", "allocation": { "kind": "RESIDUAL" } },
+          { "id": "acc-ahorro", "name": "Ahorro intencional", "status": "ACTIVE", "allocation": { "kind": "CAPPED", "limitCents": 15000 }, "role": "SAVINGS" }
+        ],
+        "surplusCents": 0,
+        "closedAtIso": null
+      }
+    ],
+    "accounts": [
+      { "id": "acc-comida", "name": "Comida", "status": "ACTIVE", "allocation": { "kind": "CAPPED", "limitCents": 30000 } },
+      { "id": "acc-varios", "name": "Varios o imprevistos", "status": "ACTIVE", "allocation": { "kind": "RESIDUAL" } },
+      { "id": "acc-ahorro", "name": "Ahorro intencional", "status": "ACTIVE", "allocation": { "kind": "CAPPED", "limitCents": 15000 }, "role": "SAVINGS" }
+    ],
+    "transactions": [
+      { "id": "tx-2026-11-0001", "amountCents": 23250, "accountId": "acc-comida", "periodKey": "2026-11", "bookedAtIso": "2026-11-10T12:00:00.000Z", "description": "Mercadona" },
+      { "id": "tx-2026-12-0001", "amountCents": 4599, "accountId": "acc-comida", "periodKey": "2026-12", "bookedAtIso": "2026-12-03T12:00:00.000Z", "description": "Frutería" }
+    ],
+    "settings": [
+      { "key": "bankBuffer", "value": "50000" },
+      { "key": "accountOrder", "value": "[\"acc-comida\",\"acc-varios\",\"acc-ahorro\"]" }
+    ]
+  }
+}

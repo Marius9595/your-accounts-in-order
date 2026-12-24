@@ -44,6 +44,16 @@ describe.each(implementations)('JSON backup ($name)', ({ create }) => {
 
   afterEach(async () => { await cleanup() })
 
+  it('restores the import example published in the documentation', async () => {
+    const { default: example } = await import('../../docs/import/example.json?raw')
+
+    await service.restore(example)
+
+    const restored = JSON.parse(await service.export()).data
+    expect(restored.budgets.map((budget: { periodKey: string; state: string }) => [budget.periodKey, budget.state])).toEqual([['2026-11', 'CLOSED'], ['2026-12', 'OPEN']])
+    expect(restored.transactions).toHaveLength(2)
+  })
+
   it('restores a complete export, replacing all existing data', async () => {
     const data = sample()
     await service.restore(json(data))

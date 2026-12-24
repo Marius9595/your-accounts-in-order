@@ -16,7 +16,11 @@ Open Accounts and choose to create a budget or try the demo with fictional data.
 
 Los datos financieros se guardan en IndexedDB en el navegador. La app no tiene servidor de datos ni se conecta a tu banco. Guarda copias JSON en un lugar seguro fuera del dispositivo: no están cifradas y el navegador puede borrar el almacenamiento local aunque haya concedido almacenamiento persistente. Solo JSON permite restaurar los datos; CSV es para consulta.
 
+¿Vienes de una hoja de cálculo? Consulta [cómo importar tus datos](docs/importing-data.md#español) con el esquema JSON y un prompt para que una IA haga la conversión.
+
 Financial data is stored in the browser's IndexedDB. The app has no data server and does not connect to your bank. Keep JSON backups in a safe place outside the device: they are unencrypted, and the browser can clear local storage even when persistent storage is granted. Only JSON can restore data; CSV is for viewing.
+
+Coming from a spreadsheet? See [how to import your data](docs/importing-data.md#english), with the JSON schema and a prompt for an AI assistant to do the conversion.
 
 ## Desarrollo / Development
 
@@ -42,9 +46,9 @@ affects the others.
 
 ## Estado actual / Current status
 
-La interfaz Papel Editorial usa superficies cálidas, títulos con serifa y cifras monoespaciadas con fuentes del dispositivo, sin descargas de fuentes. La navegación móvil mantiene cuatro pestañas y Ajustes está en la cabecera.
+La interfaz Papel Editorial usa superficies cálidas, títulos con serifa y cifras monoespaciadas con fuentes del dispositivo, sin descargas de fuentes. La navegación móvil tiene cuatro pestañas con la acción «Apuntar» gasto en el centro, y Ajustes está en la cabecera.
 
-The Editorial Paper interface uses warm surfaces, serif headings, and monospaced figures with system fonts, without font downloads. Mobile navigation keeps four tabs, with Settings in the header.
+The Editorial Paper interface uses warm surfaces, serif headings, and monospaced figures with system fonts, without font downloads. Mobile navigation has four tabs with the “Add” expense action in the middle, and Settings in the header.
 
 El panel permite gestionar presupuestos, cuentas, ingresos, compromisos y gastos. El cierre es atómico. Desde Ajustes se pueden exportar y restaurar copias JSON de los datos financieros. El idioma y tema del navegador no forman parte de la copia. También se pueden descargar CSV independientes para gastos y resúmenes mensuales: usan UTF-8, separador y decimal según el idioma, y los nombres históricos de las cuentas.
 

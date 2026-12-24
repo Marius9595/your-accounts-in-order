@@ -1,0 +1,204 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://your-accounts-in-order.vercel.app/schemas/backup-v1.json",
+  "title": "Mis Cuentas – copia de seguridad / importación v1",
+  "description": "Formato que acepta Ajustes > Restaurar copia. Todos los importes son enteros en CÉNTIMOS de euro (12,34 € = 1234). Reglas cruzadas que el esquema no puede expresar: (1) exactamente un presupuesto OPEN, que debe ser el mes más reciente; el resto CLOSED y de meses anteriores a él. (2) El catálogo data.accounts tiene exactamente una cuenta RESIDUAL (ACTIVE) y exactamente una con role SAVINGS. (3) Cada presupuesto contiene exactamente una cuenta SAVINGS y una RESIDUAL; cada cuenta de un presupuesto existe en el catálogo con el mismo id, allocation.kind y role. (4) Las cuentas del presupuesto OPEN son idénticas a las del catálogo (nombre, estado, límite) y toda cuenta ACTIVE del catálogo está en él. (5) Cada transacción apunta a un periodKey con presupuesto y a un accountId de ese presupuesto, y su bookedAtIso cae (en UTC) dentro de ese mes. (6) En cada presupuesto CLOSED: surplusCents = suma(incomes.amountCents) - suma(obligations.monthlyAmountCents) - suma(amountCents de sus transacciones). (7) Ids únicos: presupuestos por periodKey, cuentas, transacciones, settings por key, e ingresos/fijos/cuentas dentro de cada presupuesto.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "version", "data"],
+  "properties": {
+    "format": { "const": "your-accounts-in-order" },
+    "version": { "const": 1 },
+    "data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["budgets", "accounts", "transactions", "settings"],
+      "properties": {
+        "budgets": {
+          "description": "Un presupuesto por mes. Exactamente uno OPEN (el mes más reciente); los anteriores, CLOSED.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/budget" }
+        },
+        "accounts": {
+          "description": "Catálogo de cuentas presupuestarias (sobres virtuales, no cuentas bancarias). Debe coincidir con las cuentas del presupuesto OPEN.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/account" }
+        },
+        "transactions": {
+          "description": "Gastos variables apuntados contra una cuenta presupuestaria.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/transaction" }
+        },
+        "settings": {
+          "type": "array",
+          "items": { "$ref": "#/definitions/setting" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "id": {
+      "description": "Identificador estable y único, p. ej. 'acc-comida', 'inc-nomina-2026-11', 'tx-2026-11-0001'.",
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "name": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "cents": {
+      "description": "Importe en céntimos de euro (entero).",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "periodKey": {
+      "description": "Mes presupuestario en formato YYYY-MM.",
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])$"
+    },
+    "isoInstant": {
+      "description": "Fecha-hora en UTC con milisegundos, exactamente como Date.toISOString(): 2026-11-15T12:00:00.000Z. Para fechas sin hora usa las 12:00Z.",
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$"
+    },
+    "account": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "status", "allocation"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "$ref": "#/definitions/name" },
+        "status": { "enum": ["ACTIVE", "ARCHIVED"] },
+        "allocation": {
+          "description": "CAPPED: importe asignado al mes. RESIDUAL: la cuenta 'Auto' que recibe lo no asignado (exactamente una, siempre ACTIVE, sin limitCents).",
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "limitCents"],
+              "properties": { "kind": { "const": "CAPPED" }, "limitCents": { "$ref": "#/definitions/cents" } }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind"],
+              "properties": { "kind": { "const": "RESIDUAL" } }
+            }
+          ]
+        },
+        "role": {
+          "description": "Solo en la cuenta de ahorro intencional (exactamente una). Omitir en el resto.",
+          "const": "SAVINGS"
+        }
+      }
+    },
+    "income": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "amountCents"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "$ref": "#/definitions/name" },
+        "amountCents": { "$ref": "#/definitions/cents" }
+      }
+    },
+    "obligation": {
+      "description": "Gasto fijo del mes (alquiler, suscripciones, cuotas de préstamo...).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "monthlyAmountCents", "schedule", "settlementStatus"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "name": { "$ref": "#/definitions/name" },
+        "monthlyAmountCents": { "$ref": "#/definitions/cents" },
+        "schedule": {
+          "oneOf": [
+            {
+              "description": "Fijo indefinido.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind"],
+              "properties": { "kind": { "const": "RECURRING" } }
+            },
+            {
+              "description": "Plazos: cuotas que quedan incluyendo la de este mes.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["kind", "remainingPayments"],
+              "properties": {
+                "kind": { "const": "INSTALLMENT" },
+                "remainingPayments": { "type": "integer", "minimum": 1 }
+              }
+            }
+          ]
+        },
+        "settlementStatus": {
+          "description": "PAID si ya se cobró en el banco este mes. En meses cerrados, normalmente PAID.",
+          "enum": ["PENDING", "PAID"]
+        }
+      }
+    },
+    "budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["periodKey", "state", "incomes", "obligations", "accounts", "surplusCents", "closedAtIso"],
+      "properties": {
+        "periodKey": { "$ref": "#/definitions/periodKey" },
+        "state": { "enum": ["OPEN", "CLOSED"] },
+        "incomes": { "type": "array", "items": { "$ref": "#/definitions/income" } },
+        "obligations": { "type": "array", "items": { "$ref": "#/definitions/obligation" } },
+        "accounts": {
+          "description": "Cuentas con el importe asignado ESE mes.",
+          "type": "array",
+          "items": { "$ref": "#/definitions/account" }
+        },
+        "surplusCents": {
+          "description": "OPEN: 0. CLOSED: ingresos - fijos - gastos variables del mes (puede ser negativo).",
+          "type": "integer"
+        },
+        "closedAtIso": {
+          "description": "OPEN: null. CLOSED: instante del cierre (p. ej. último día del mes, 23:00Z).",
+          "oneOf": [{ "type": "null" }, { "$ref": "#/definitions/isoInstant" }]
+        }
+      },
+      "oneOf": [
+        { "properties": { "state": { "const": "OPEN" }, "surplusCents": { "const": 0 }, "closedAtIso": { "type": "null" } } },
+        { "properties": { "state": { "const": "CLOSED" }, "closedAtIso": { "type": "string" } } }
+      ]
+    },
+    "transaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "amountCents", "accountId", "periodKey", "bookedAtIso", "description"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "amountCents": { "description": "Importe del gasto en céntimos (positivo).", "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "accountId": { "$ref": "#/definitions/id" },
+        "periodKey": { "$ref": "#/definitions/periodKey" },
+        "bookedAtIso": { "$ref": "#/definitions/isoInstant" },
+        "description": { "type": "string", "maxLength": 200 }
+      }
+    },
+    "setting": {
+      "oneOf": [
+        {
+          "description": "Colchón bancario en céntimos, como texto. Ej.: \"50000\".",
+          "type": "object", "additionalProperties": false, "required": ["key", "value"],
+          "properties": { "key": { "const": "bankBuffer" }, "value": { "type": "string", "pattern": "^-?\\d+$" } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["key", "value"],
+          "properties": { "key": { "const": "locale" }, "value": { "enum": ["es", "en"] } }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["key", "value"],
+          "properties": { "key": { "const": "theme" }, "value": { "enum": ["system", "light", "dark"] } }
+        },
+        {
+          "description": "Orden de las cuentas: array JSON de ids serializado como texto. Ej.: \"[\\\"acc-comida\\\",\\\"acc-ocio\\\"]\".",
+          "type": "object", "additionalProperties": false, "required": ["key", "value"],
+          "properties": { "key": { "const": "accountOrder" }, "value": { "type": "string" } }
+        }
+      ]
+    }
+  }
+}
